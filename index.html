@@ -89,37 +89,43 @@ input[type=range]{width:40%}
 body.u2on #hud,body.u2on #dlg,body.u2on #atk,body.u2on #skl,body.u2on #jmp,body.u2on #dsh,body.u2on #spr,body.u2on #act,body.u2on #hb2,body.u2on #jb,body.u2on #bbar,body.u2on #trk{display:none!important}
 .u2el,.u2el *{font-family:UT,'Press Start 2P','VT323',monospace!important;box-sizing:border-box;border-radius:0!important;letter-spacing:.02em}
 .u2box{background:#000;border:4px solid #fff;color:#fff;box-shadow:none}
-.u2btn{background:#000;border:4px solid #fff;color:#fff;padding:7px 12px;font-size:clamp(11px,1.5vw,15px);cursor:pointer;pointer-events:auto;transition:color .08s,border-color .08s;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-shadow:none;line-height:1.1}
+.u2btn{background:#000;border:4px solid #fff;color:#fff;padding:6px 11px;font-size:clamp(10px,1.4vw,14px);cursor:pointer;pointer-events:auto;transition:color .08s,border-color .08s;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-shadow:none;line-height:1.1}
 .u2btn:hover,.u2btn:focus-visible{color:#FFFF00;border-color:#FFFF00;outline:none}
 .u2btn.locked{color:#888;border-color:#777}
 .u2btn.locked:hover{color:#ff8080;border-color:#ff8080}
 .u2btn.alert{border-color:#FFFF00;color:#FFFF00;animation:u2pulse 1.1s steps(2) infinite}
 @keyframes u2pulse{0%,100%{color:#FFFF00;border-color:#FFFF00}50%{color:#fff;border-color:#fff}}
-#u2hud{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .7s}
+#u2hud{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .65s}
 #u2hud.show{opacity:1}
-#u2tl{position:absolute;left:12px;top:12px;width:min(330px,46vw);padding:10px 12px;pointer-events:none}
-#u2topinfo{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:clamp(12px,1.65vw,17px);margin-bottom:7px;flex-wrap:wrap}
+#u2tl{position:absolute;left:10px;top:10px;width:min(335px,47vw);padding:9px 11px;pointer-events:none}
+#u2topinfo{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:clamp(11px,1.55vw,16px);margin-bottom:6px;flex-wrap:wrap}
 #u2gold{color:#FFFF00}
-.u2barrow{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;margin-top:5px;font-size:clamp(10px,1.3vw,13px)}
-.u2barbg{height:18px;border:2px solid #fff;background:#333;position:relative;overflow:hidden}
+.u2barrow{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:7px;margin-top:4px;font-size:clamp(9.5px,1.25vw,12.5px)}
+.u2barbg{height:16px;border:2px solid #fff;background:#333;position:relative;overflow:hidden}
 .u2barbg.hp{background:#FF0000}
 .u2barbg.sp{background:#102a30}
-.u2barbg.xp{background:#222;height:12px}
-.u2barfill{height:100%;width:100%;transition:width .14s linear}
+.u2barbg.xp{background:#222;height:11px}
+.u2barfill{height:100%;width:100%;transition:width .12s linear}
 #u2hpf{background:#FFFF00}
 #u2spf{background:#00FFFF}
 #u2xpf{background:#FFFFFF}
-#u2qbox{margin-top:8px;padding:7px 10px;font-size:clamp(10px,1.25vw,12.5px);line-height:1.45;color:#fff;display:none}
+#u2party{display:flex;gap:5px;margin-top:7px;pointer-events:auto;flex-wrap:wrap}
+.u2pbtn{background:#000;border:2px solid #fff;color:#fff;font-size:9px;padding:4px 6px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.u2pbtn.act{border-color:#FFFF00;color:#FFFF00}
+.u2pbtn.dead{border-color:#FF0000;color:#ff6666;opacity:.75}
+#u2qbox{margin-top:7px;padding:6px 9px;font-size:clamp(9.5px,1.2vw,12px);line-height:1.4;color:#fff;display:none}
 #u2qbox.on{display:block}
 #u2qbox .qy{color:#FFFF00}
-#u2tr{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none}
-#u2tr .u2row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#u2zone{padding:5px 10px;font-size:clamp(10px,1.3vw,13px);color:#FFFF00}
+#u2tr{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+#u2tr .u2row{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#u2zone{padding:4px 9px;font-size:clamp(9.5px,1.25vw,12.5px);color:#FFFF00}
+#u2areapop{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:12;padding:8px 20px;background:#000;border:4px solid #fff;color:#FFFF00;font-size:clamp(13px,2vw,22px);letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+#u2areapop.on{opacity:1}
 #u2prompt{position:absolute;left:50%;bottom:106px;transform:translateX(-50%);padding:8px 16px;font-size:clamp(11px,1.45vw,15px);color:#FFFF00;display:none;cursor:pointer;pointer-events:auto;white-space:nowrap;z-index:7}
 #u2prompt.on{display:flex;align-items:center;gap:8px;animation:u2bob 1s ease-in-out infinite}
 @keyframes u2bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
-#u2hotbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none;max-width:96vw}
-.u2slot{position:relative;width:clamp(62px,8vw,82px);height:clamp(68px,8.4vw,84px);background:#000;border:4px solid #fff;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;cursor:pointer;pointer-events:auto;overflow:hidden;font-size:clamp(8px,1vw,10.5px);line-height:1.18}
+#u2hotbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:7px;pointer-events:none;max-width:96vw}
+.u2slot{position:relative;width:clamp(60px,7.8vw,80px);height:clamp(64px,8.1vw,82px);background:#000;border:4px solid #fff;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;cursor:pointer;pointer-events:auto;overflow:hidden;font-size:clamp(8px,1vw,10px);line-height:1.15}
 .u2slot.sel{border-color:#FFFF00;color:#FFFF00}
 .u2slot.sel .u2sk{color:#FFFF00}
 .u2slot.lock{color:#777;border-color:#666}
@@ -127,18 +133,20 @@ body.u2on #hud,body.u2on #dlg,body.u2on #atk,body.u2on #skl,body.u2on #jmp,body.
 .u2slot .u2hrt{position:absolute;top:2px;right:4px;width:11px;height:10px;display:none;image-rendering:pixelated}
 .u2slot.sel .u2hrt{display:block}
 .u2slot .u2sn{margin-top:8px;word-break:break-word;padding:0 1px}
-.u2slot .u2sc{font-size:8px;color:#00FFFF;margin-top:3px}
+.u2slot .u2sc{font-size:8px;color:#00FFFF;margin-top:2px}
 .u2cd{position:absolute;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;color:#FFFF00;font-size:clamp(12px,1.5vw,16px);pointer-events:none}
 .u2cd.on{display:flex}
-#u2mact{position:absolute;right:14px;bottom:108px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#u2mact{position:absolute;right:12px;bottom:104px;display:flex;flex-direction:column;gap:7px;pointer-events:none;align-items:flex-end}
 #u2atkbtn{width:68px;height:68px;font-size:12px;border-color:#FFFF00;color:#FFFF00}
-#u2dlg{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(880px,95vw);min-height:150px;background:#000;border:4px solid #fff;padding:16px 20px;display:none;gap:18px;align-items:flex-start;z-index:25;pointer-events:auto;cursor:pointer}
+#u2piebtn{font-size:11px;padding:6px 10px;border-color:#00FF66;color:#00FF66;display:none}
+#u2piebtn.on{display:inline-flex}
+#u2dlg{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(880px,95vw);min-height:132px;background:#000;border:4px solid #fff;padding:15px 18px;display:none;gap:14px;align-items:flex-start;z-index:25;pointer-events:auto;cursor:pointer}
 #u2dlg.on{display:flex}
-#u2pf{position:static!important;inset:auto!important;display:block;width:104px!important;height:104px!important;flex:0 0 104px;border:3px solid #fff;background:#000;image-rendering:pixelated}
+#u2pf{position:absolute!important;left:12px!important;top:-106px!important;right:auto!important;bottom:auto!important;display:block;width:96px!important;height:96px!important;border:4px solid #fff;background:#000;image-rendering:pixelated;z-index:26}
 #u2pf.hide{display:none!important}
-#u2dbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+#u2dbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 #u2dsp{font-size:clamp(12px,1.4vw,15px);color:#FFFF00;min-height:1em}
-#u2dtx{font-size:clamp(14px,2vw,21px);line-height:1.45;color:#fff;white-space:pre-wrap;min-height:2.9em}
+#u2dtx{font-size:clamp(14px,2vw,21px);line-height:1.45;color:#fff;white-space:pre-wrap;min-height:2.7em}
 #u2dnext{position:absolute;right:14px;bottom:8px;color:#FFFF00;font-size:11px;display:none;animation:u2pulse .8s steps(2) infinite}
 #u2dnext.on{display:block}
 #u2choices{display:flex;flex-direction:column;gap:6px;margin-top:6px;align-items:flex-start}
@@ -146,7 +154,7 @@ body.u2on #hud,body.u2on #dlg,body.u2on #atk,body.u2on #skl,body.u2on #jmp,body.
 .u2ch:hover,.u2ch:focus-visible{color:#FFFF00;border-color:#FFFF00;outline:none}
 .u2ch .u2chh{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:14px;height:13px;display:none;image-rendering:pixelated}
 .u2ch:hover .u2chh,.u2ch:focus-visible .u2chh{display:block}
-#u2modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:26;display:none;align-items:center;justify-content:center;padding:16px;pointer-events:auto}
+#u2modal{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:26;display:none;align-items:center;justify-content:center;padding:16px;pointer-events:auto}
 #u2modal.on{display:flex}
 #u2mcard{width:min(640px,95vw);max-height:90vh;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
 #u2mcard h3{margin:0;color:#FFFF00;font-size:clamp(15px,2.2vw,22px);text-align:center;border-bottom:4px solid #fff;padding-bottom:10px}
@@ -158,7 +166,7 @@ body.u2on #hud,body.u2on #dlg,body.u2on #atk,body.u2on #skl,body.u2on #jmp,body.
 @keyframes u2hspin{0%{transform:scaleX(1) scale(1)}50%{transform:scaleX(.2) scale(1.16)}100%{transform:scaleX(1) scale(1)}}
 #u2cutban{position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:24;padding:10px 22px;background:#000;border:4px solid #fff;color:#FFFF00;font-size:clamp(14px,2.3vw,24px);text-align:center;display:none;pointer-events:none;white-space:pre}
 #u2cutban.on{display:block}
-#u2bossbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(460px,78vw);padding:8px 12px;z-index:6;display:none;pointer-events:none;text-align:center}
+#u2bossbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(460px,78vw);padding:7px 11px;z-index:6;display:none;pointer-events:none;text-align:center}
 #u2bossbar.on{display:block}
 #u2bossnm{font-size:clamp(11px,1.4vw,14px);color:#FFFF00;margin-bottom:5px}
 #u2bossbg{height:18px;border:2px solid #fff;background:#FF0000;position:relative}
@@ -166,17 +174,24 @@ body.u2on #hud,body.u2on #dlg,body.u2on #atk,body.u2on #skl,body.u2on #jmp,body.
 #u2bosst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#000;font-weight:bold}
 #u2dmg{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 .u2fnum{position:fixed;font-size:clamp(14px,2vw,22px);font-weight:bold;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
-#u2toast{position:fixed;top:88px;left:50%;transform:translateX(-50%);padding:7px 14px;font-size:clamp(11px,1.3vw,13px);color:#FFFF00;z-index:28;display:none;pointer-events:none;white-space:nowrap}
+#u2toast{position:fixed;top:86px;left:50%;transform:translateX(-50%);padding:7px 14px;font-size:clamp(11px,1.3vw,13px);color:#FFFF00;z-index:28;display:none;pointer-events:none;white-space:nowrap}
 #u2toast.on{display:block}
-#u2camhint{position:absolute;left:12px;bottom:106px;font-size:9px;color:#ccc;background:#000b;border:2px solid #fff6;padding:3px 6px;pointer-events:none}
+#u2camhint{position:absolute;left:10px;bottom:104px;font-size:9px;color:#ccc;background:#000b;border:2px solid #fff6;padding:3px 6px;pointer-events:none}
 #u2joy{position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;border:3px solid #fff9;background:#0005;display:none;z-index:6;pointer-events:none}
 #u2joyk{position:absolute;left:28px;top:28px;width:40px;height:40px;background:#fff9;border:2px solid #000}
+#u2fx{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 42%,rgba(255,235,200,.06) 0%,rgba(120,70,220,.05) 45%,rgba(0,0,0,.38) 100%);mix-blend-mode:screen;opacity:0;transition:opacity .5s}
+body.u2on #u2fx{opacity:1}
+body.u2on canvas:first-of-type{filter:saturate(1.18) contrast(1.06) drop-shadow(0 0 10px rgba(170,120,255,.16))}
+#u2go{position:fixed;inset:0;z-index:35;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+#u2go.on{display:flex}
+#u2gotxt{font-size:clamp(18px,3.2vw,34px);color:#fff;min-height:2.2em;line-height:1.4}
+#u2gocv{position:static!important;inset:auto!important;width:220px!important;height:200px!important;image-rendering:pixelated}
 @media(max-width:700px){
- #u2tl{width:54vw;padding:7px 8px}
- #u2pf{width:76px!important;height:76px!important;flex:0 0 76px}
- #u2dlg{padding:12px;gap:12px;min-height:126px}
+ #u2tl{width:54vw;padding:6px 7px}
+ #u2pf{width:74px!important;height:74px!important;top:-82px!important}
+ #u2dlg{padding:11px;min-height:116px}
  #u2camhint{display:none}
- #u2mact{bottom:96px;right:8px}
+ #u2mact{bottom:94px;right:8px}
  #u2atkbtn{width:56px;height:56px}
 }
 </style></head><body>
@@ -1446,6 +1461,14 @@ for(const ev of ['pagehide','visibilitychange','beforeunload'])addEventListener(
 var U2ON=0;
 let U2=null;
 const U2_SOULS={
+ original:{id:'original',name:'ORIGINAL',rarity:'Common',color:'#FFE25A',hex:0xffe25a,weight:0,
+  desc:'Golden spark strikes & agile bursts.',
+  skills:[
+   {k:'Z',n:'Spark Bolt',cd:1.0,sp:10,dmg:1.35,ty:'shot',r:22,cnt:1,desc:'Golden spark projectile.'},
+   {k:'X',n:'Gold Slash',cd:2.2,sp:16,dmg:1.75,ty:'slash',r:5.2,desc:'Crisp golden arc slash.'},
+   {k:'C',n:'Star Burst',cd:4.2,sp:24,dmg:2.0,ty:'ring',r:6.8,desc:'Shockwave of golden stars.'},
+   {k:'V',n:'Hope Surge',cd:7.0,sp:34,dmg:2.5,ty:'healring',amt:.2,r:7.5,desc:'Heals 20% HP & bursts.'}
+  ]},
  patience:{id:'patience',name:'PATIENCE',rarity:'Common',color:'#00FFFF',hex:0x00ffff,weight:25,
   desc:'Cyan slashes & time-slowing strikes.',
   skills:[
@@ -1487,235 +1510,222 @@ const U2_SOULS={
    {k:'V',n:'Meteor Fist',cd:7.8,sp:42,dmg:4.4,ty:'meteor',r:10.0,desc:'Triple explosive impacts.'}
   ]},
  determination:{id:'determination',name:'DETERMINATION',rarity:'Mythical',color:'#FF2244',hex:0xff2244,weight:5,rainbow:1,
-  desc:'Rainbow slashes & unstoppable beam.',
+  desc:'Mythical rainbow slashes & DT Hyper Beam.',
   skills:[
-   {k:'Z',n:'Red Slash',cd:1.1,sp:12,dmg:2.45,ty:'slash',r:7.0,rb:1,desc:'Crimson-rainbow wave slash.'},
-   {k:'X',n:'Prism Volley',cd:2.6,sp:22,dmg:2.0,ty:'shot',r:28,cnt:7,rb:1,desc:'7 rainbow SOUL spears.'},
-   {k:'C',n:'Save Surge',cd:6.5,sp:28,dmg:2.9,ty:'healring',amt:.3,r:9.5,rb:1,desc:'Heals 30% & bursts rainbow.'},
-   {k:'V',n:'DT Beam',cd:8.5,sp:44,dmg:5.6,ty:'beam',r:32,rb:1,desc:'Colossal rainbow beam!'}
+   {k:'Z',n:'DT Rainbow Slash',cd:1.0,sp:12,dmg:2.65,ty:'slash',r:7.5,rb:1,desc:'Mythic crimson-rainbow slash.'},
+   {k:'X',n:'Prism Barrage',cd:2.4,sp:20,dmg:2.2,ty:'shot',r:30,cnt:7,rb:1,desc:'7 piercing rainbow SOUL spears.'},
+   {k:'C',n:'SAVE Surge',cd:6.0,sp:26,dmg:3.2,ty:'healring',amt:.35,r:10.0,rb:1,desc:'Heals 35% & rainbow blast.'},
+   {k:'V',n:'DT Hyper Beam',cd:8.0,sp:42,dmg:6.2,ty:'beam',r:34,rb:1,desc:'Colossal rainbow determination beam!'}
   ]}};
-const U2_SOUL_LIST=Object.values(U2_SOULS);
+const U2_SOUL_ROLLS=Object.values(U2_SOULS).filter(s=>s.weight>0);
 const U2_QUESTS=[
  {id:'q1',lv:1,mob:'froggit',need:5,xp:150,g:100,name:'Defeat 5 Froggits',short:'Froggits',
-  intro:'* The Froggits in the first hall are hopping wildly today.\n* Defeat 5 Froggits, my child, and return to me.'},
+  intro:'The Froggits in the first hall are hopping wildly today.\n* Defeat 5 Froggits, my child, and return to me.'},
  {id:'q2',lv:10,mob:'whimsun',need:6,xp:450,g:250,name:'Defeat 6 Whimsuns',short:'Whimsuns',
-  intro:'* Deeper inside the Ruins, nervous Whimsuns flutter about.\n* Defeat 6 Whimsuns to grow stronger.'},
+  intro:'Deeper inside the Ruins, nervous Whimsuns flutter about.\n* Defeat 6 Whimsuns to grow stronger.'},
  {id:'q3',lv:18,mob:'moldsmal',need:8,xp:900,g:500,name:'Defeat 8 Moldsmals',short:'Moldsmals',
-  intro:'* In the leafy garden beyond the shrine, wobbly Moldsmals gather.\n* Defeat 8 Moldsmals, my child.'}
+  intro:'In the leafy garden beyond the shrine, wobbly Moldsmals gather.\n* Defeat 8 Moldsmals, my child.'}
 ];
 const U2_EXP_NEED=lv=>Math.round(60+(lv-1)*45+Math.pow(lv-1,1.35)*12);
-function u2DefaultSave(){return{lv:1,xp:0,g:0,pts:0,st:{melee:0,def:0,wpn:0,soul:0},soul:null,q:null,qp:0,kills:0,introDone:0,done:0,pieUsed:0,area:'mt',x:0,z:44}}
-function u2State(){if(!SV.u2s||typeof SV.u2s!='object')SV.u2s=u2DefaultSave();const d=u2DefaultSave();for(const k in d)if(SV.u2s[k]===undefined)SV.u2s[k]=d[k];if(!SV.u2s.st)SV.u2s.st=d.st;for(const k in d.st)if(SV.u2s.st[k]===undefined)SV.u2s.st[k]=0;return SV.u2s}
+function u2DefaultSave(){return{lv:1,xp:0,g:0,pts:0,st:{melee:0,def:0,wpn:0,soul:0},soul:'original',q:null,qp:0,kills:0,inHole:0,introDone:0,homeSlept:0,pies:0,askLeave:0,done:0,hasPhone:0}}
+function u2State(){if(!SV.u2s||typeof SV.u2s!='object')SV.u2s=u2DefaultSave();const d=u2DefaultSave();for(const k in d)if(SV.u2s[k]===undefined)SV.u2s[k]=d[k];if(!SV.u2s.st)SV.u2s.st=d.st;for(const k in d.st)if(SV.u2s.st[k]===undefined)SV.u2s.st[k]=0;if(!SV.u2s.soul)SV.u2s.soul='original';return SV.u2s}
 
-/* ---------- Ruins.mp3 music manager (safe direct HTMLAudio, loops forever) ---------- */
+/* ---------- Ruins.mp3 music manager ---------- */
 const U2_MUS={a:null,want:0,muted:0};
 function u2MusicInit(){if(U2_MUS.a)return U2_MUS.a;const a=new Audio('Ruins.mp3');a.loop=true;a.preload='auto';a.addEventListener('ended',()=>{if(U2_MUS.want&&U2ON){a.currentTime=0;a.play().catch(()=>{})}});U2_MUS.a=a;return a}
 window.u2MusicSync=()=>{const a=U2_MUS.a;if(!a)return;const v=(!U2ON||!U2_MUS.want||U2_MUS.muted||SV.set.mus<=0)?0:SV.set.mus;a.volume=cl(v,0,1);a.muted=(v===0);if(v>0&&a.paused)a.play().catch(()=>{});if(v===0&&!U2_MUS.want&&!a.paused)a.pause()};
 function u2MusicStart(){U2_MUS.want=1;const a=u2MusicInit();a.loop=true;window.u2MusicSync();a.play().catch(()=>{})}
 function u2MusicStop(){U2_MUS.want=0;if(U2_MUS.a){U2_MUS.a.pause();try{U2_MUS.a.currentTime=0}catch(e){}}}
 
-/* ---------- procedural pixel textures ---------- */
+/* ---------- PBR Procedural Textures ---------- */
 const u2Tex=(w,h,fn,rx=1,ry=1,pix=1)=>{const c=cvs(w,h,fn),tx=new T.CanvasTexture(c);if(rx>1||ry>1){tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(rx,ry)}if(pix){tx.magFilter=T.NearestFilter;tx.minFilter=T.LinearMipMapLinearFilter}tx.needsUpdate=true;return tx};
-function u2BrickTex(rx=1,ry=1,tint='#4c255c'){return u2Tex(64,64,x=>{x.fillStyle='#1f0d28';x.fillRect(0,0,64,64);const pal=[tint,'#3f1d4d','#572b69','#462154'];for(let r=0;r<4;r++){const off=(r%2)*16;for(let c=-1;c<3;c++){x.fillStyle=pal[(r*3+c+5)%4];x.fillRect(c*32+off+2,r*16+2,28,12);x.fillStyle='rgba(255,215,255,.1)';x.fillRect(c*32+off+2,r*16+2,28,2);x.fillStyle='rgba(10,0,20,.25)';x.fillRect(c*32+off+2,r*16+12,28,2)}}},rx,ry)}
-function u2FloorTex(rx=1,ry=1){return u2Tex(64,64,x=>{x.fillStyle='#2e1a38';x.fillRect(0,0,64,64);const pal=['#583b66','#4f345c','#614170','#4a3057'];for(let r=0;r<4;r++)for(let c=0;c<4;c++){x.fillStyle=pal[(r*7+c*3)%4];x.fillRect(c*16+1,r*16+1,14,14);if((r+c*5)%7===0){x.fillStyle='#4b2f57';x.fillRect(c*16+4,r*16+5,4,3)}}},rx,ry)}
+function u2BrickTex(rx=1,ry=1,tint='#4c255c'){return u2Tex(64,64,x=>{x.fillStyle='#1f0d28';x.fillRect(0,0,64,64);const pal=[tint,'#3f1d4d','#572b69','#462154'];for(let r=0;r<4;r++){const off=(r%2)*16;for(let c=-1;c<3;c++){x.fillStyle=pal[(r*3+c+5)%4];x.fillRect(c*32+off+2,r*16+2,28,12);x.fillStyle='rgba(255,215,255,.1)';x.fillRect(c*32+off+2,r*16+2,28,2);x.fillStyle='rgba(10,0,20,.28)';x.fillRect(c*32+off+2,r*16+12,28,2)}}},rx,ry)}
+function u2RoughTex(rx=1,ry=1){return u2Tex(64,64,x=>{for(let y=0;y<64;y+=4)for(let z=0;z<64;z+=4){const v=145+((y*17+z*31)%65);x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(z,y,4,4)}},rx,ry)}
+function u2FloorTex(rx=1,ry=1){return u2Tex(64,64,x=>{x.fillStyle='#2e1a38';x.fillRect(0,0,64,64);const pal=['#583b66','#4f345c','#614170','#4a3057'];for(let r=0;r<4;r++)for(let c=0;c<4;c++){x.fillStyle=pal[(r*7+c*3)%4];x.fillRect(c*16+1,r*16+1,14,14);if((r+c*5)%7===0){x.fillStyle='#41284c';x.fillRect(c*16+4,r*16+5,4,3)}}},rx,ry)}
 function u2WoodTex(rx=1,ry=1){return u2Tex(64,64,x=>{x.fillStyle='#4f2c1b';x.fillRect(0,0,64,64);const p=['#8c5530','#7b4827','#9a6037'];for(let r=0;r<8;r++){x.fillStyle=p[r%3];x.fillRect(0,r*8+1,64,6);x.fillStyle='#432415';x.fillRect((r*23)%64,r*8,2,8)}},rx,ry)}
 function u2WallPaperTex(rx=1,ry=1){return u2Tex(64,64,x=>{x.fillStyle='#d8c3a5';x.fillRect(0,0,64,64);for(let i=0;i<64;i+=8){x.fillStyle=i%16?'#cbb191':'#e0cfb5';x.fillRect(i,0,4,64)}x.fillStyle='#5c3a21';x.fillRect(0,52,64,12);x.fillStyle='#784d2c';x.fillRect(0,52,64,2)},rx,ry)}
 function u2DeltaRuneTex(fg='#ffffff',bg=null){return u2Tex(128,128,x=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,128,128)}else x.clearRect(0,0,128,128);x.fillStyle=fg;
- // Winged circle
- x.beginPath();x.arc(64,34,15,0,Math.PI*2);x.fill();
- x.beginPath();x.moveTo(46,34);x.lineTo(10,16);x.lineTo(18,32);x.lineTo(10,44);x.lineTo(36,48);x.lineTo(48,40);x.fill();
- x.beginPath();x.moveTo(82,34);x.lineTo(118,16);x.lineTo(110,32);x.lineTo(118,44);x.lineTo(92,48);x.lineTo(80,40);x.fill();
- // Three triangles: left up, right up, center down
+ x.beginPath();x.arc(64,32,14,0,Math.PI*2);x.fill();
+ x.beginPath();x.moveTo(46,32);x.lineTo(8,14);x.lineTo(18,30);x.lineTo(8,42);x.lineTo(36,46);x.lineTo(48,38);x.fill();
+ x.beginPath();x.moveTo(82,32);x.lineTo(120,14);x.lineTo(110,30);x.lineTo(120,42);x.lineTo(92,46);x.lineTo(80,38);x.fill();
  x.beginPath();x.moveTo(26,90);x.lineTo(44,58);x.lineTo(62,90);x.fill();
  x.beginPath();x.moveTo(66,90);x.lineTo(84,58);x.lineTo(102,90);x.fill();
  x.beginPath();x.moveTo(46,96);x.lineTo(82,96);x.lineTo(64,122);x.fill();
 },1,1,0)}
 function u2HeartDataUrl(col='#FF0000',rb=0){const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'];return cvs(9,8,x=>{x.clearRect(0,0,9,8);rows.forEach((r,y)=>[...r].forEach((ch,xx)=>{if(ch=='#'){if(rb){const g=['#ff2244','#ff8800','#ffff00','#00ff66','#00ffff','#6666ff','#ff44ff'];x.fillStyle=g[(xx+y)%g.length]}else x.fillStyle=col;x.fillRect(xx,y,1,1)}}))}).toDataURL()}
 
-/* ---------- Undertale crisp pixel portraits (96x96) ---------- */
+/* ---------- Crisp Pixel Portraits (96x96) ---------- */
 function u2DrawPortrait(cvEl,who,mood='happy'){const x=cvEl.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#000';x.fillRect(0,0,96,96);
  const r=(px,py,w,h,c='#fff')=>{x.fillStyle=c;x.fillRect(px,py,w,h)};
  if(who==='Flowey'){
-  // 6 yellow petals (rendered crisp monochrome-gold retro style)
-  [[48,16],[72,28],[72,54],[48,66],[24,54],[24,28]].forEach(([px,py])=>{r(px-11,py-11,22,22,'#FFDC00');r(px-9,py-13,18,26,'#FFDC00');r(px-13,py-9,26,18,'#FFDC00')});
-  r(44,64,8,28,'#2ECC40');r(30,78,16,8,'#2ECC40');r(50,78,16,8,'#2ECC40');
-  r(28,22,40,38,'#fff');r(25,26,46,30,'#fff');
+  [[48,16],[72,28],[72,54],[48,66],[24,54],[24,28]].forEach(([px,py])=>{r(px-12,py-12,24,24,'#000');r(px-10,py-10,20,20,'#FFDC00')});
+  r(44,64,8,28,'#78c840');r(30,78,16,8,'#2ECC40');r(50,78,16,8,'#2ECC40');
+  r(26,20,44,42,'#000');r(28,22,40,38,'#fff');
   if(mood==='evil'){
-   r(32,27,13,17,'#000');r(51,27,13,17,'#000');
-   r(37,33,4,4,'#fff');r(55,33,4,4,'#fff');
-   r(29,47,38,11,'#000');
-   for(let i=0;i<6;i++){r(31+i*6,47,4,4,'#fff');r(33+i*6,54,4,4,'#fff')}
-   r(31,24,14,3,'#000');r(51,24,14,3,'#000');
+   r(32,27,13,17,'#000');r(51,27,13,17,'#000');r(37,33,4,4,'#fff');r(55,33,4,4,'#fff');
+   r(29,47,38,11,'#000');for(let i=0;i<6;i++){r(31+i*6,47,4,4,'#fff');r(33+i*6,54,4,4,'#fff')}
+  }else if(mood==='confused'){
+   r(34,27,8,12,'#000');r(54,32,8,7,'#000');r(32,22,12,3,'#000');r(52,27,12,3,'#000');
+   r(38,49,8,3,'#000');r(46,46,6,3,'#000');r(52,49,8,3,'#000');
   }else if(mood==='hurt'){
-   r(34,32,4,4,'#000');r(38,36,4,4,'#000');r(42,32,4,4,'#000');
-   r(54,32,4,4,'#000');r(58,36,4,4,'#000');r(62,32,4,4,'#000');
-   r(42,46,12,10,'#000');r(44,48,8,6,'#fff');
-  }else if(mood==='smug'){
-   r(35,34,10,4,'#000');r(51,34,10,4,'#000');r(37,37,6,4,'#000');r(53,37,6,4,'#000');
-   r(36,49,24,3,'#000');r(58,46,4,4,'#000');
+   r(34,32,4,4,'#000');r(38,36,4,4,'#000');r(42,32,4,4,'#000');r(54,32,4,4,'#000');r(58,36,4,4,'#000');r(62,32,4,4,'#000');r(42,46,12,10,'#000');r(44,48,8,6,'#fff');
   }else{
-   r(36,28,6,14,'#000');r(54,28,6,14,'#000');
-   r(35,46,26,3,'#000');r(32,43,4,4,'#000');r(60,43,4,4,'#000');r(38,49,20,3,'#000');
+   r(36,28,6,14,'#000');r(54,28,6,14,'#000');r(34,46,28,4,'#000');r(38,49,20,5,'#fff');r(38,53,20,3,'#000');
   }
  }else if(who==='Toriel'){
-  // Outer floppy white ears
   r(12,24,14,42,'#fff');r(16,66,10,10,'#fff');r(70,24,14,42,'#fff');r(70,66,10,10,'#fff');
-  // Horns
   r(32,8,8,10,'#EAE6DF');r(28,4,6,8,'#EAE6DF');r(56,8,8,10,'#EAE6DF');r(62,4,6,8,'#EAE6DF');
-  // Head & muzzle
   r(26,16,44,44,'#fff');r(22,26,52,26,'#fff');r(32,56,32,12,'#fff');
-  // Robe collar
-  r(20,70,56,26,'#4B2E83');r(36,70,24,10,'#fff');r(42,80,12,12,'#fff');
-  // Eyes
+  r(20,70,56,26,'#4B2E83');r(34,70,28,12,'#5840ff');
   if(mood==='sad'){
-   r(33,33,10,4,'#7A2021');r(53,33,10,4,'#7A2021');
-   r(31,37,8,6,'#7A2021');r(57,37,8,6,'#7A2021');
-   r(38,54,20,3,'#000');r(36,56,4,3,'#000');r(56,56,4,3,'#000');
+   r(33,33,10,4,'#7A2021');r(53,33,10,4,'#7A2021');r(31,37,8,6,'#7A2021');r(57,37,8,6,'#7A2021');r(38,54,20,3,'#000');
   }else if(mood==='stern'){
-   r(31,31,13,4,'#000');r(52,31,13,4,'#000');
-   r(35,36,7,8,'#7A2021');r(54,36,7,8,'#7A2021');
-   r(39,55,18,3,'#000');
-  }else if(mood==='surprise'){
-   r(34,32,9,11,'#7A2021');r(53,32,9,11,'#7A2021');r(37,34,3,3,'#fff');r(56,34,3,3,'#fff');
-   r(43,52,10,8,'#000');
+   r(31,31,13,4,'#000');r(52,31,13,4,'#000');r(35,36,7,8,'#7A2021');r(54,36,7,8,'#7A2021');r(39,55,18,3,'#000');
   }else{
-   r(34,33,8,10,'#7A2021');r(54,33,8,10,'#7A2021');r(36,34,3,3,'#fff');r(56,34,3,3,'#fff');
-   r(37,52,22,3,'#000');r(35,49,3,4,'#000');r(58,49,3,4,'#000');
+   r(34,33,8,10,'#7A2021');r(54,33,8,10,'#7A2021');r(36,34,3,3,'#fff');r(56,34,3,3,'#fff');r(37,52,22,3,'#000');r(35,49,3,4,'#000');r(58,49,3,4,'#000');
   }
-  // Nose & lashes
-  r(45,45,6,4,'#c99');r(46,49,4,2,'#000');
+  r(45,45,6,4,'#000');
  }else if(who==='Shrine'){
-  // Golden Save Star
-  r(44,12,8,72,'#FFFF00');r(12,44,72,8,'#FFFF00');
-  r(34,34,28,28,'#FFFF00');r(40,40,16,16,'#fff');
+  r(44,12,8,72,'#FFFF00');r(12,44,72,8,'#FFFF00');r(34,34,28,28,'#FFFF00');r(40,40,16,16,'#fff');
  }else{
   const c=NM[who];if(c){x.fillStyle=c.o.sk;x.fillRect(10,12,76,72);x.drawImage(c.fc,10,12,76,72);x.fillStyle=c.o.hr||'#222';x.fillRect(10,12,76,12)}
   else{r(38,16,20,64,'#fff');r(16,38,64,20,'#fff')}
  }
  x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(1,1,94,94)}
 
-/* ---------- 3D FLOWEY (curved green stem, 2 flat leaves, white circle face, 6 yellow oval petals, swappable face texture) ---------- */
+/* ---------- 3D FLOWEY (recreated from Reference Images 1 & 2 + confused expression) ---------- */
 function u2MakeFlowey(){
  const g=new T.Group();
- // Dirt mound
- const mound=mesh(new T.SphereGeometry(.75,12,8,0,Math.PI*2,0,Math.PI/2),M('#5b3a22'),0,0,0,g);mound.scale.set(1.25,.48,1.25);
- for(let i=0;i<5;i++){const a=i*1.25;mesh(new T.DodecahedronGeometry(.13),M('#3d2614'),Math.cos(a)*.55,.06,Math.sin(a)*.55,g)}
- // Curved green cylinder stem (#2ECC40)
+ const mound=mesh(new T.SphereGeometry(.75,12,8,0,Math.PI*2,0,Math.PI/2),M('#1c5a1f'),0,0,0,g);mound.scale.set(1.25,.42,1.25);mound.castShadow=false;
  const stemGrp=new T.Group();g.add(stemGrp);
- const stemCurve=new T.CatmullRomCurve3([V(0,.15,0),V(-.1,.55,.05),V(.06,1.02,.08),V(0,1.42,.12)]);
- const stemGeo=new T.TubeGeometry(stemCurve,10,.11,8,false);
- const stemMat=M('#2ECC40',.08);
- const stem=mesh(stemGeo,stemMat,0,0,0,stemGrp);
- // Two flat green leaf meshes on the sides
- const leafGeo=new T.CylinderGeometry(.38,.38,.05,12);
- const leafL=mesh(leafGeo,M('#2ECC40',.08),-.42,.26,.08,stemGrp);leafL.scale.set(1.25,1,.62);leafL.rotation.set(.15,0,.38);
- const leafR=mesh(leafGeo,M('#2ECC40',.08),.42,.26,.08,stemGrp);leafR.scale.set(1.25,1,.62);leafR.rotation.set(.15,0,-.38);
- // Head assembly
- const head=new T.Group();head.position.set(0,1.58,.14);stemGrp.add(head);
- // Six rounded bright-yellow oval petals (#FFDC00) arranged in a circle
- const petMat=M('#FFDC00',.25);
- const petGeo=new T.SphereGeometry(.34,10,8);
+ // S-shaped curved green stem like Picture 1 & 2
+ const stemCurve=new T.CatmullRomCurve3([V(0,.12,0),V(-.16,.52,.04),V(.14,1.02,.07),V(0,1.46,.1)]);
+ const stemMat=M('#7ec845',.08);
+ mesh(new T.TubeGeometry(stemCurve,10,.13,8,false),stemMat,0,0,0,stemGrp).castShadow=false;
+ // Two base leaves
+ const leafGeo=new T.CylinderGeometry(.38,.38,.05,10);
+ const leafL=mesh(leafGeo,M('#2ECC40',.08),-.44,.22,.08,stemGrp);leafL.scale.set(1.25,1,.62);leafL.rotation.set(.15,0,.38);leafL.castShadow=false;
+ const leafR=mesh(leafGeo,M('#2ECC40',.08),.44,.22,.08,stemGrp);leafR.scale.set(1.25,1,.62);leafR.rotation.set(.15,0,-.38);leafR.castShadow=false;
+ const head=new T.Group();head.position.set(0,1.62,.12);stemGrp.add(head);
+ // 6 bright-yellow petals (#FFDC00) with crisp black backing rim & center crease lines
+ const petMat=M('#FFDC00',.25),outMat=new T.MeshBasicMaterial({color:'#000000'}),petGeo=new T.SphereGeometry(.35,10,8);
  for(let i=0;i<6;i++){
   const a=(i/6)*Math.PI*2;
-  const p=mesh(petGeo,petMat,Math.cos(a)*.62,Math.sin(a)*.62,-.04,head);
-  p.scale.set(1.18,.78,.28);p.rotation.z=a;
+  const bo=mesh(petGeo,outMat,Math.cos(a)*.63,Math.sin(a)*.63,-.06,head);bo.scale.set(1.26,.86,.26);bo.rotation.z=a;bo.castShadow=false;
+  const p=mesh(petGeo,petMat,Math.cos(a)*.62,Math.sin(a)*.62,-.03,head);p.scale.set(1.16,.76,.28);p.rotation.z=a;p.castShadow=false;
  }
- // Green backing cup behind face
- const back=mesh(new T.CylinderGeometry(.48,.22,.22,16),M('#2ECC40'),0,0,-.12,head);back.rotation.x=Math.PI/2;
- // Swappable white circular face canvas texture (#FFFFFF)
+ mesh(new T.CircleGeometry(.57,20),outMat,0,0,.04,head).castShadow=false;
  const fc=cvs(128,128,()=>{}),ft=new T.CanvasTexture(fc);ft.magFilter=T.NearestFilter;
- const faceDisc=mesh(new T.CircleGeometry(.52,20),new T.MeshBasicMaterial({map:ft}),0,0,.09,head);
+ mesh(new T.CircleGeometry(.52,20),new T.MeshBasicMaterial({map:ft}),0,0,.08,head).castShadow=false;
  const drawFace=mood=>{
   const x=fc.getContext('2d');x.fillStyle='#FFFFFF';x.fillRect(0,0,128,128);
   x.fillStyle='#000000';x.strokeStyle='#000000';
   if(mood==='evil'){
-   // Wide hollow eyes with pinpoint glints + jagged sinister grin
-   x.beginPath();x.ellipse(42,46,15,20,0,0,Math.PI*2);x.fill();
-   x.beginPath();x.ellipse(86,46,15,20,0,0,Math.PI*2);x.fill();
-   x.fillStyle='#FFFFFF';x.fillRect(39,44,6,6);x.fillRect(83,44,6,6);
-   x.fillStyle='#000000';x.fillRect(26,22,28,5);x.fillRect(74,22,28,5);
-   x.beginPath();x.moveTo(20,76);x.quadraticCurveTo(64,116,108,76);x.quadraticCurveTo(64,86,20,76);x.fill();
-   x.fillStyle='#FFFFFF';for(let i=0;i<6;i++){x.fillRect(28+i*12,78,6,8);x.fillRect(34+i*12,89,6,8)}
+   // Reference Image 2: wide dark hollow eyes with white dots + jagged grin
+   x.beginPath();x.ellipse(42,46,16,18,0,0,Math.PI*2);x.fill();
+   x.beginPath();x.ellipse(86,46,16,18,0,0,Math.PI*2);x.fill();
+   x.fillStyle='#FFFFFF';x.fillRect(39,43,7,7);x.fillRect(83,43,7,7);
+   x.fillStyle='#000000';
+   x.beginPath();x.moveTo(18,74);x.quadraticCurveTo(64,116,110,74);x.quadraticCurveTo(64,88,18,74);x.fill();
+   x.fillStyle='#FFFFFF';for(let i=0;i<6;i++){x.fillRect(28+i*12,77,6,9);x.fillRect(34+i*12,90,6,8)}
+  }else if(mood==='confused'){
+   // Confused: mismatched eyes + raised brow + wavy '?' mouth
+   x.fillRect(35,34,12,24);x.fillRect(78,44,16,8);
+   x.fillRect(30,22,22,5);x.fillRect(76,34,20,5);
+   x.lineWidth=7;x.lineCap='round';
+   x.beginPath();x.moveTo(36,88);x.quadraticCurveTo(50,76,64,88);x.quadraticCurveTo(78,100,92,84);x.stroke();
   }else if(mood==='hurt'){
    x.lineWidth=7;x.lineCap='round';
    [[42,46],[86,46]].forEach(([px,py])=>{x.beginPath();x.moveTo(px-11,py-10);x.lineTo(px+11,py+10);x.moveTo(px+11,py-10);x.lineTo(px-11,py+10);x.stroke()});
    x.beginPath();x.ellipse(64,86,14,17,0,0,Math.PI*2);x.stroke();
-  }else if(mood==='smug'){
-   x.fillRect(30,44,24,7);x.fillRect(74,44,24,7);
-   x.beginPath();x.ellipse(42,52,7,8,0,0,Math.PI*2);x.fill();
-   x.beginPath();x.ellipse(86,52,7,8,0,0,Math.PI*2);x.fill();
-   x.lineWidth=6;x.beginPath();x.moveTo(38,84);x.quadraticCurveTo(72,96,92,76);x.stroke();
   }else{
-   // Cheerful vertical oval eyes & simple smile
-   x.beginPath();x.ellipse(43,46,8,19,0,0,Math.PI*2);x.fill();
-   x.beginPath();x.ellipse(85,46,8,19,0,0,Math.PI*2);x.fill();
+   // Reference Image 1: two tall vertical black rectangular eyes + wide cheerful open smile
+   x.fillRect(37,26,11,28);x.fillRect(80,26,11,28);
    x.lineWidth=7;x.lineCap='round';
-   x.beginPath();x.arc(64,62,28,Math.PI*.18,Math.PI*.82);x.stroke();
+   x.beginPath();x.moveTo(26,72);x.lineTo(102,72);x.stroke();
+   x.beginPath();x.arc(64,66,32,Math.PI*.15,Math.PI*.85);x.stroke();
   }
   ft.needsUpdate=true;
  };
  drawFace('happy');
- return {g,stemGrp,head,drawFace,baseY:0,mood:'happy',pop:1};
+ return {g,stemGrp,head,drawFace};
 }
 
-/* ---------- 3D TORIEL (white goat #F5F5F5, royal-purple robe #4B2E83, white sleeves #FFFFFF, Delta Rune emblem, crimson eyes #7A2021, horns #EAE6DF, floppy ears, boss fireballs) ---------- */
+/* ---------- 3D TORIEL (recreated from Reference Image 3 + swappable face expressions!) ---------- */
 function u2MakeToriel(){
  const g=new T.Group();g.rotation.order='YXZ';
- const fur=M('#F5F5F5',.06),robe=M('#4B2E83',.04),robe2=M('#5e3b9d',.04),slv=M('#FFFFFF',.06),hornM=M('#EAE6DF'),eyeM=new T.MeshBasicMaterial({color:'#7A2021'}),noseM=M('#c9a6a8');
+ const fur=M('#FFFFFF',.06),robe=M('#4B2E83',.04),slv=M('#FFFFFF',.06),hornM=M('#EAE6DF');
  const body=new T.Group();g.add(body);
- // Long royal-purple robe skirt & torso
- mesh(new T.CylinderGeometry(.60,1.02,2.15,12),robe,0,1.07,0,body);
- mesh(new T.CylinderGeometry(.56,.62,.95,12),robe,0,2.42,0,body);
- // White chest V-collar & mantle
- mesh(new T.CylinderGeometry(.60,.64,.30,10),slv,0,2.80,0,body);
- mesh(new T.BoxGeometry(.42,.52,.10),slv,0,2.62,.52,body);
- // Shoulder shawl purple trim
- mesh(new T.TorusGeometry(.54,.11,6,14),robe2,0,2.78,0,body).rotation.x=Math.PI/2;
- // Delta Rune winged triangle emblem on front chest
- const rune=mesh(new T.PlaneGeometry(.76,.76),new T.MeshBasicMaterial({map:u2DeltaRuneTex('#ffffff'),transparent:true}),0,2.08,.76,body);rune.rotation.x=-.17;
- // Wide white sleeves & paws
+ // Wide royal-purple robe skirt & torso like Picture 3
+ const skirt=mesh(new T.CylinderGeometry(.68,1.08,2.15,12),robe,0,1.25,0,body);skirt.castShadow=false;
+ const chest=mesh(new T.CylinderGeometry(.62,.68,.95,12),robe,0,2.55,0,body);chest.castShadow=false;
+ // Bright indigo-blue Delta Rune crest panel on front chest (#5840ff + white outline)
+ mesh(new T.PlaneGeometry(.98,.98),new T.MeshBasicMaterial({map:u2DeltaRuneTex('#ffffff','#5840ff')}),0,2.30,.70,body).rotation.x=-.14;
+ // Big white 3-toed goat feet peeking beneath the robe (Picture 3!)
+ [-.36,.36].forEach(fx=>{
+  const foot=mesh(new T.BoxGeometry(.44,.22,.62),fur,fx,.11,.14,body);foot.castShadow=false;
+  [-.13,0,.13].forEach(tx=>mesh(new T.BoxGeometry(.09,.12,.14),fur,fx+tx,.06,.48,body).castShadow=false);
+ });
+ // Wide white robe sleeves & white goat paws
  const mkArm=side=>{
-  const piv=new T.Group();piv.position.set(side*.70,2.68,0);body.add(piv);
-  const sleeve=mesh(new T.CylinderGeometry(.17,.36,.92,10),slv,side*.08,-.38,.08,piv);sleeve.rotation.z=side*.26;sleeve.rotation.x=-.18;
-  const trim=mesh(new T.CylinderGeometry(.35,.37,.10,10),robe,side*.16,-.80,.14,piv);trim.rotation.z=side*.26;trim.rotation.x=-.18;
-  mesh(new T.SphereGeometry(.17,8,8),fur,side*.19,-.90,.16,piv);
+  const piv=new T.Group();piv.position.set(side*.74,2.80,0);body.add(piv);
+  const sleeve=mesh(new T.CylinderGeometry(.18,.42,.98,10),slv,side*.08,-.42,.06,piv);sleeve.rotation.z=side*.24;sleeve.castShadow=false;
+  mesh(new T.SphereGeometry(.18,8,8),fur,side*.16,-.96,.08,piv).castShadow=false;
   return piv;
  };
  const armL=mkArm(-1),armR=mkArm(1);
- // Head + rounded goat muzzle + crimson-brown eyes + horns + floppy ears
- const head=new T.Group();head.position.set(0,3.26,0);body.add(head);
- const cranium=mesh(new T.SphereGeometry(.50,12,10),fur,0,.18,0,head);cranium.scale.set(1,1.02,.96);
- const muzzle=mesh(new T.SphereGeometry(.28,10,8),fur,0,.02,.42,head);muzzle.scale.set(1.08,.78,1.18);
- const jaw=mesh(new T.SphereGeometry(.22,8,6),fur,0,-.12,.38,head);jaw.scale.set(1,.58,1);
- mesh(new T.SphereGeometry(.065,8,6),noseM,0,.09,.70,head);
- // Dark crimson-brown eyes (#7A2021) + gentle lids
- [-.20,.20].forEach(ex0=>{
-  const e=mesh(new T.SphereGeometry(.085,8,8),eyeM,ex0,.22,.43,head);e.scale.set(.82,1.15,.55);
-  mesh(new T.SphereGeometry(.026,6,6),new T.MeshBasicMaterial({color:'#ffffff'}),ex0-.02,.26,.475,head);
- });
- // Two small curved off-white horns (#EAE6DF)
+ // Head + swappable 3D face canvas texture + horns + long floppy ears
+ const head=new T.Group();head.position.set(0,3.42,0);body.add(head);
+ mesh(new T.SphereGeometry(.52,12,10),fur,0,.18,0,head).castShadow=false;
+ mesh(new T.SphereGeometry(.28,10,8),fur,0,.02,.42,head).scale.set(1.08,.78,1.15);
+ // Swappable 3D face texture (crimson eyes + lashes + nostrils + smile/sad/stern)
+ const fc=cvs(128,128,()=>{}),ft=new T.CanvasTexture(fc);ft.magFilter=T.NearestFilter;
+ mesh(new T.PlaneGeometry(.76,.76),new T.MeshBasicMaterial({map:ft,transparent:true}),0,.18,.52,head).castShadow=false;
+ const setFace=mood=>{
+  const x=fc.getContext('2d');x.clearRect(0,0,128,128);
+  x.fillStyle='#7A2021';x.strokeStyle='#000';x.lineWidth=5;
+  if(mood==='sad'){
+   x.beginPath();x.moveTo(28,46);x.lineTo(48,54);x.moveTo(100,46);x.lineTo(80,54);x.stroke();
+   x.fillRect(34,54,12,12);x.fillRect(82,54,12,12);
+   x.beginPath();x.arc(64,98,16,Math.PI*1.15,Math.PI*1.85);x.stroke();
+  }else if(mood==='stern'){
+   x.beginPath();x.moveTo(28,42);x.lineTo(50,50);x.moveTo(100,42);x.lineTo(78,50);x.stroke();
+   x.fillRect(35,50,12,14);x.fillRect(81,50,12,14);
+   x.beginPath();x.moveTo(46,90);x.lineTo(82,90);x.stroke();
+  }else{
+   // Picture 3 lashes + crimson eyes + gentle smile
+   x.fillRect(35,44,14,18);x.fillRect(79,44,14,18);
+   x.fillStyle='#fff';x.fillRect(38,47,5,5);x.fillRect(82,47,5,5);
+   x.strokeStyle='#000';x.beginPath();x.moveTo(28,44);x.lineTo(52,44);x.moveTo(76,44);x.lineTo(100,44);x.stroke();
+   x.beginPath();x.arc(64,74,20,Math.PI*.18,Math.PI*.82);x.stroke();
+  }
+  x.fillStyle='#000';x.fillRect(54,68,5,5);x.fillRect(69,68,5,5);
+  ft.needsUpdate=true;
+ };
+ setFace('kind');
+ // Two small curved horns
  [-.22,.22].forEach((hx0,i)=>{
   const s=i?1:-1;
   const hc=new T.CatmullRomCurve3([V(hx0,.54,.04),V(hx0+s*.06,.78,-.04),V(hx0+s*.02,.90,-.22)]);
-  mesh(new T.TubeGeometry(hc,6,.075,6,false),hornM,0,0,0,head);
+  mesh(new T.TubeGeometry(hc,6,.075,6,false),hornM,0,0,0,head).castShadow=false;
  });
- // Two long floppy white ears hanging down beside her shoulders
+ // Two long floppy white ears
  const mkEar=side=>{
   const ep=new T.Group();ep.position.set(side*.46,.32,-.02);head.add(ep);
-  const e1=mesh(new T.SphereGeometry(.19,10,8),fur,side*.12,-.36,.02,ep);e1.scale.set(.68,2.15,.46);e1.rotation.z=side*.18;
+  const e1=mesh(new T.SphereGeometry(.20,10,8),fur,side*.12,-.38,.02,ep);e1.scale.set(.68,2.2,.46);e1.rotation.z=side*.18;e1.castShadow=false;
   return ep;
  };
  const earL=mkEar(-1),earR=mkEar(1);
- // Floating boss fireballs around hands (hidden until boss fight)
+ // Floating boss fireballs
  const fireGrp=new T.Group();fireGrp.visible=false;g.add(fireGrp);
  const fballs=[];
  for(let i=0;i<6;i++){
   const fg=new T.Group();
-  mesh(new T.SphereGeometry(.34,10,8),new T.MeshBasicMaterial({color:'#ff4a10'}),0,0,0,fg);
-  mesh(new T.SphereGeometry(.19,8,6),new T.MeshBasicMaterial({color:'#ffe46b'}),0,0,0,fg);
+  mesh(new T.SphereGeometry(.34,10,8),new T.MeshBasicMaterial({color:'#ff4a10'}),0,0,0,fg).castShadow=false;
+  mesh(new T.SphereGeometry(.19,8,6),new T.MeshBasicMaterial({color:'#ffe46b'}),0,0,0,fg).castShadow=false;
   fireGrp.add(fg);fballs.push(fg);
  }
- // Quest marker sprite ([!] / [?])
+ // Quest marker
  const mc=cvs(64,64,()=>{}),mt=new T.CanvasTexture(mc);mt.magFilter=T.NearestFilter;
  const marker=new T.Sprite(new T.SpriteMaterial({map:mt,transparent:true,depthTest:false}));marker.scale.set(1.5,1.5,1);marker.position.set(0,5.2,0);marker.visible=false;g.add(marker);
  const setMarker=txt=>{
@@ -1725,43 +1735,35 @@ function u2MakeToriel(){
   x.fillStyle='#FFFF00';x.font='bold 30px monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,32,34);
   mt.needsUpdate=true;
  };
- return {g,body,head,armL,armR,earL,earR,fireGrp,fballs,marker,setMarker,walk:0,cast:0,sad:0};
+ return {g,body,head,armL,armR,earL,earR,fireGrp,fballs,marker,setMarker,setFace,walk:0,cast:0,sad:0};
 }
 
-/* ---------- 3D Ruins Monsters: Froggit, Whimsun, Moldsmal ---------- */
+/* ---------- 3D Ruins Monsters (+75% HP & +20% DMG buff!) ---------- */
 function u2MakeMob(type){
  const g=new T.Group();
  if(type==='froggit'){
   const w=M('#eceae2',.05),bk=new T.MeshBasicMaterial({color:'#111'});
-  const bd=mesh(new T.SphereGeometry(.72,10,8),w,0,.62,0,g);bd.scale.set(1.18,.82,1.0);
+  const bd=mesh(new T.SphereGeometry(.72,10,8),w,0,.62,0,g);bd.scale.set(1.18,.82,1.0);bd.castShadow=false;
   mesh(new T.SphereGeometry(.42,8,6),w,-.58,.32,.15,g).scale.set(.85,.6,1.15);
   mesh(new T.SphereGeometry(.42,8,6),w,.58,.32,.15,g).scale.set(.85,.6,1.15);
-  mesh(new T.BoxGeometry(.26,.1,.42),w,-.55,.08,.48,g);mesh(new T.BoxGeometry(.26,.1,.42),w,.55,.08,.48,g);
-  [-.28,.28].forEach(ex0=>mesh(new T.SphereGeometry(.09,6,6),bk,ex0,.86,.62,g));
-  [-.22,.22].forEach(ex0=>mesh(new T.SphereGeometry(.06,6,6),bk,ex0,.38,.70,g));
-  mesh(new T.BoxGeometry(.44,.06,.06),bk,0,.60,.72,g);
+  [-.28,.28].forEach(ex0=>mesh(new T.SphereGeometry(.09,6,6),bk,ex0,.86,.62,g).castShadow=false);
+  mesh(new T.BoxGeometry(.44,.06,.06),bk,0,.60,.72,g).castShadow=false;
  }else if(type==='whimsun'){
   const w=M('#f3f1ff',.2),lv=M('#cfc2f5',.15),bk=new T.MeshBasicMaterial({color:'#2a2040'});
   mesh(new T.SphereGeometry(.45,10,8),w,0,1.9,0,g).scale.set(.85,1.25,.85);
   const wL=new T.Group();wL.position.set(-.32,2.05,0);g.add(wL);
-  const lm=mesh(new T.CircleGeometry(.78,8),new T.MeshStandardMaterial({color:'#dfd5ff',side:T.DoubleSide,emissive:'#9a82dc',emissiveIntensity:.2}),-.62,.15,0,wL);lm.scale.set(1.15,.72,1);
+  mesh(new T.CircleGeometry(.78,8),new T.MeshStandardMaterial({color:'#dfd5ff',side:T.DoubleSide,emissive:'#9a82dc',emissiveIntensity:.2}),-.62,.15,0,wL).scale.set(1.15,.72,1);
   const wR=new T.Group();wR.position.set(.32,2.05,0);g.add(wR);
-  const rm=mesh(new T.CircleGeometry(.78,8),new T.MeshStandardMaterial({color:'#dfd5ff',side:T.DoubleSide,emissive:'#9a82dc',emissiveIntensity:.2}),.62,.15,0,wR);rm.scale.set(1.15,.72,1);
-  [-.14,.14].forEach(ax=>mesh(new T.CylinderGeometry(.025,.025,.5,4),lv,ax,2.58,0,g));
-  [-.14,.14].forEach(ex0=>mesh(new T.SphereGeometry(.065,6,6),bk,ex0,2.05,.38,g));
-  mesh(new T.BoxGeometry(.22,.05,.04),bk,0,1.82,.38,g);
+  mesh(new T.CircleGeometry(.78,8),new T.MeshStandardMaterial({color:'#dfd5ff',side:T.DoubleSide,emissive:'#9a82dc',emissiveIntensity:.2}),.62,.15,0,wR).scale.set(1.15,.72,1);
+  [-.14,.14].forEach(ex0=>mesh(new T.SphereGeometry(.065,6,6),bk,ex0,2.05,.38,g).castShadow=false);
   g.userData.wL=wL;g.userData.wR=wR;
  }else{
-  // Moldsmal: wobbly mint-lime gelatinous slime cube/dome
-  const sm=new T.MeshStandardMaterial({color:'#6ed994',emissive:'#2c9c56',emissiveIntensity:.22,roughness:.25,transparent:true,opacity:.88,flatShading:true});
-  const bd=mesh(new T.SphereGeometry(.82,12,8,0,Math.PI*2,0,Math.PI*.62),sm,0,.04,0,g);bd.scale.set(1.12,1.08,1.08);
-  mesh(new T.CylinderGeometry(.82,.88,.18,12),sm,0,.09,0,g);
+  const sm=new T.MeshStandardMaterial({color:'#6ed994',emissive:'#2c9c56',emissiveIntensity:.22,roughness:.22,transparent:true,opacity:.88,flatShading:true});
+  const bd=mesh(new T.SphereGeometry(.82,12,8,0,Math.PI*2,0,Math.PI*.62),sm,0,.04,0,g);bd.scale.set(1.12,1.08,1.08);bd.castShadow=false;
   const bk=new T.MeshBasicMaterial({color:'#0f3018'});
-  [-.24,.24].forEach(ex0=>mesh(new T.BoxGeometry(.18,.06,.05),bk,ex0,.56,.78,g));
-  mesh(new T.BoxGeometry(.28,.05,.05),bk,0,.38,.82,g);
+  [-.24,.24].forEach(ex0=>mesh(new T.BoxGeometry(.18,.06,.05),bk,ex0,.56,.78,g).castShadow=false);
   g.userData.body=bd;
  }
- // HP bar sprite above monster
  const hc=cvs(96,20,()=>{}),ht=new T.CanvasTexture(hc);ht.magFilter=T.NearestFilter;
  const bar=new T.Sprite(new T.SpriteMaterial({map:ht,transparent:true,depthTest:false}));
  bar.scale.set(2.3,.48,1);bar.position.set(0,type==='whimsun'?3.3:2.05,0);g.add(bar);
@@ -1776,20 +1778,19 @@ function u2MakeMob(type){
  return {g,setHP,bar};
 }
 
-/* ---------- Helper to build purple Ruins rooms with walls, archways, pillars, vines, leaf piles ---------- */
+/* ---------- Build All Universe 2 Scenes (optimized PBR + Volumetric Shafts + Dust Motes) ---------- */
 function u2Build(){
  if(U2)return U2;
  const add=(s,g,mat,x,y,z)=>{const o=mesh(g,typeof mat=='string'?M(mat):mat,x,y,z,s);o.castShadow=false;o.receiveShadow=false;return o};
  const cyl=(a,b,h,n=8)=>new T.CylinderGeometry(a,b,h,n),rock=r=>new T.DodecahedronGeometry(r);
+ const roughMap=u2RoughTex(4,4);
 
- /* ==== 1. MOUNT VEYRA (much BIGGER hole!) ==== */
+ /* ==== 1. MOUNT VEYRA (bigger hole!) ==== */
  const grad=cvs(4,256,g=>{const l=g.createLinearGradient(0,0,0,256);['#2b1b5a','#b8436a','#ff8a3c','#ffd27a'].forEach((c,i)=>l.addColorStop(i/3,c));g.fillStyle=l;g.fillRect(0,0,4,256)});
  const m=S.mt=sc('#ff8a3c',.78,0xffc79a);m.background=new T.CanvasTexture(grad);
  const sunMt=new T.DirectionalLight(0xff9a4a,1.05);sunMt.position.set(-30,14,-40);m.add(sunMt);
  const OBS=[];
- // Floor split around the giant hole so it truly looks deep!
- add(m,cyl(38,38,1,28),'#8a6b55',0,-.52,0);
- add(m,cyl(38,72,50,14),'#5b4038',0,-26,0);
+ add(m,cyl(38,38,1,28),'#8a6b55',0,-.52,0);add(m,cyl(38,72,50,14),'#5b4038',0,-26,0);
  mesh(new T.CircleGeometry(5,20),new T.MeshBasicMaterial({color:'#fff1b0'}),-40,14,-80,m);
  for(let i=0;i<22;i++)add(m,Bx(3.2,.08,2.5),'#b4906a',Math.sin(i*.35)*4.5-i*.9,.02,14-i*1.5);
  const boulder=(x,z,r)=>{add(m,rock(r),'#7d6a66',x,r*.55,z);OBS.push([x,z,r*.95])};
@@ -1797,104 +1798,66 @@ function u2Build(){
  for(let i=0;i<26;i++){const a=i/26*6.283,r=i%3?34:30,x=Math.cos(a)*r,z=Math.sin(a)*r;
   const tg0=new T.Group();tg0.position.set(x,0,z);tg0.rotation.y=i*1.3;m.add(tg0);
   const t1=add(tg0,cyl(.38,.62,3.1,7),'#4a2f26',0,1.5,0);t1.rotation.z=Math.sin(i*7)*.18;
-  const topPivot=new T.Group();topPivot.position.set(0,1.45,0);t1.add(topPivot);
-  const t2=add(topPivot,cyl(.22,.36,2.7,7),'#4a2f26',0,1.25,0);t2.rotation.z=-Math.sin(i*7)*.28;
-  const leafTop=new T.Group();leafTop.position.set(0,1.25,0);t2.add(leafTop);
-  add(leafTop,rock(1.55),i%2?'#8a4a2c':'#59602e',0,.75,0);
-  OBS.push([x,z,.8]);
-  if(!(i%2))add(m,rock(1),'#6e5a56',x*1.06,.4,z*1.06);
+  const tp=new T.Group();tp.position.set(0,1.45,0);t1.add(tp);
+  const t2=add(tp,cyl(.22,.36,2.7,7),'#4a2f26',0,1.25,0);t2.rotation.z=-Math.sin(i*7)*.28;
+  const lt=new T.Group();lt.position.set(0,1.25,0);t2.add(lt);
+  add(lt,rock(1.55),i%2?'#8a4a2c':'#59602e',0,.75,0);
+  OBS.push([x,z,.8]);if(!(i%2))add(m,rock(1),'#6e5a56',x*1.06,.4,z*1.06);
  }
- // MUCH BIGGER HOLE (radius 5.0!) at (-20, -17)
  const hx=-20,hz=-17,hr=5.0;
  mesh(new T.CircleGeometry(hr,28),new T.MeshBasicMaterial({color:'#000000'}),hx,.04,hz,m).rotation.x=-Math.PI/2;
- const shaft=mesh(new T.CylinderGeometry(hr-.05,hr*.75,26,24,1,true),new T.MeshBasicMaterial({color:'#07030e',side:T.BackSide}),hx,-13,hz,m);
+ mesh(new T.CylinderGeometry(hr-.05,hr*.75,26,24,1,true),new T.MeshBasicMaterial({color:'#07030e',side:T.BackSide}),hx,-13,hz,m);
  const mist=mesh(new T.CircleGeometry(hr*.85,22),new T.MeshBasicMaterial({color:'#5a3588',transparent:true,opacity:.28}),hx,-4.5,hz,m);mist.rotation.x=-Math.PI/2;
- for(let i=0;i<28;i++){const a=i/28*Math.PI*2;
-  const v=add(m,cyl(.09,.09,3.1,5),'#2f7a35',hx+Math.cos(a)*(hr-.15),.14,hz+Math.sin(a)*(hr-.15));
-  v.rotation.set(1.57,0,a*1.7);
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2;
+  const v=add(m,cyl(.09,.09,3.1,5),'#2f7a35',hx+Math.cos(a)*(hr-.15),.14,hz+Math.sin(a)*(hr-.15));v.rotation.set(1.57,0,a*1.7);
   if(i%2===0)add(m,rock(.82),'#5e4b47',hx+Math.cos(a)*(hr+.75),.30,hz+Math.sin(a)*(hr+.75));
-  if(i%3===0){const vg=add(m,cyl(.06,.05,3.8,5),'#245e29',hx+Math.cos(a)*(hr-.35),-1.7,hz+Math.sin(a)*(hr-.35));vg.rotation.z=Math.sin(i)*.15}
  }
 
- /* ==== 2. GLOWING MUSHROOM CAVERN -> PURPLE BRICK ARCHWAY ==== */
+ /* ==== 2. MUSHROOM CAVERN ==== */
  const c=S.cave=sc('#0d0919',.62,0x9fb8ff);
  const cLight=new T.PointLight(0xffe7b0,1.2,40);cLight.position.set(0,8,0);c.add(cLight);
  add(c,Bx(30,1,52),'#4a4e5c',0,-.5,-12);
- for(let i=0;i<120;i++){const side=i%2?15:-15;add(c,Bx(2,2.6,4.2),['#3a4050','#444b5e','#333848'][i%3],side,1.3+Math.floor(i/26)*2.6,12-(Math.floor(i/2)%13)*4)}
+ for(let i=0;i<90;i++){const side=i%2?15:-15;add(c,Bx(2,2.6,4.2),['#3a4050','#444b5e','#333848'][i%3],side,1.3+Math.floor(i/20)*2.6,12-(Math.floor(i/2)%13)*4)}
  add(c,Bx(32,14,1),'#2c3040',0,6,15);
  for(const x of [-8,8])for(let z=-4;z>-28;z-=8)add(c,cyl(.9,1.1,9,8),'#5a6072',x,4.5,z);
  mesh(cyl(2.2,5.5,24,20),new T.MeshBasicMaterial({color:'#fff2c4',transparent:true,opacity:.18,depthWrite:false}),0,11.5,0,c);
  mesh(new T.CircleGeometry(2.3,20),new T.MeshBasicMaterial({color:'#ffe9a8'}),0,21.5,0,c).rotation.x=1.57;
- for(let i=0;i<46;i++){const a=i*2.4,r=.5+Math.sqrt(i)*.55,x=Math.cos(a)*r,z=Math.sin(a)*r;
-  add(c,cyl(.07,.1,.35,5),'#d8e6ef',x,.17,z);
-  add(c,new T.SphereGeometry(.28,7,4,0,6.3,0,1.6),M(i%3?'#3fd8ff':'#8a7bff',.8),x,.3,z);
+ for(let i=0;i<36;i++){const a=i*2.4,r=.5+Math.sqrt(i)*.55,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  add(c,cyl(.07,.1,.35,5),'#d8e6ef',x,.17,z);add(c,new T.SphereGeometry(.28,7,4,0,6.3,0,1.6),M(i%3?'#3fd8ff':'#8a7bff',.8),x,.3,z);
  }
- // Purple brick archway framing the entrance to The Ruins!
- const brickCave=new T.MeshStandardMaterial({map:u2BrickTex(4,2),roughness:.7});
- const brickPillar=new T.MeshStandardMaterial({map:u2BrickTex(1,3),roughness:.7});
- add(c,Bx(11,14,2),brickCave,-10.5,7,-32);add(c,Bx(11,14,2),brickCave,10.5,7,-32);
- add(c,Bx(10,5,2),brickCave,0,11.5,-32);
- add(c,Bx(2.2,9.5,2.6),brickPillar,-5.4,4.75,-31.4);add(c,Bx(2.2,9.5,2.6),brickPillar,5.4,4.75,-31.4);
- add(c,Bx(13.2,2.2,2.8),new T.MeshStandardMaterial({map:u2BrickTex(3,1),roughness:.65}),0,9.6,-31.4);
- mesh(new T.PlaneGeometry(8.6,8.4),new T.MeshBasicMaterial({color:'#1c0b2e'}),0,4.2,-32.2,c);
+ const brickCave=new T.MeshStandardMaterial({map:u2BrickTex(4,2),roughnessMap:roughMap,roughness:.75,metalness:.05});
+ add(c,Bx(11,14,2),brickCave,-10.5,7,-32);add(c,Bx(11,14,2),brickCave,10.5,7,-32);add(c,Bx(10,5,2),brickCave,0,11.5,-32);
  const archGlow=mesh(new T.PlaneGeometry(8.2,8.0),new T.MeshBasicMaterial({color:'#8b4fff',transparent:true,opacity:.26}),0,4.2,-31.8,c);
  const mark=add(c,new T.OctahedronGeometry(.65),M('#ffe25a',1),0,11.2,-29.6);
- const archLight=new T.PointLight(0xb26bff,2.0,18);archLight.position.set(0,5,-28);c.add(archLight);
 
- /* ==== 3. ZONE 1: THE RUINS (sprawling interconnected purple-brick labyrinth!) ==== */
+ /* ==== 3. ZONE 1: THE RUINS (PBR materials + Volumetric Rays + GPU Dust Motes) ==== */
  const rn=S.ruins=sc('#180b22',.92,0xb695d6);
  rn.fog=new T.Fog('#160a20',65,175);
- const rSun=new T.DirectionalLight(0xf3defe,.62);rSun.position.set(18,36,24);rn.add(rSun);
+ const rSun=new T.DirectionalLight(0xf3defe,.72);rSun.position.set(18,36,24);rn.add(rSun);
  const wallCache={},floorCache={};
- const wallMat=(rx=4,ry=2)=>{const k=rx+'x'+ry;if(!wallCache[k])wallCache[k]=new T.MeshLambertMaterial({map:u2BrickTex(rx,ry)});return wallCache[k]};
- const wallDark=new T.MeshLambertMaterial({map:u2BrickTex(3,2,'#361942')});
- const floorMat=(rx,ry)=>{const k=rx+'x'+ry;if(!floorCache[k])floorCache[k]=new T.MeshLambertMaterial({map:u2FloorTex(rx,ry)});return floorCache[k]};
- const haloTex=new T.CanvasTexture(cvs(64,64,x=>{const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,190,90,.75)');g.addColorStop(.5,'rgba(255,120,40,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}));
+ const wallMat=(rx=4,ry=2)=>{const k=rx+'x'+ry;if(!wallCache[k])wallCache[k]=new T.MeshStandardMaterial({map:u2BrickTex(rx,ry),roughnessMap:roughMap,roughness:.76,metalness:.08});return wallCache[k]};
+ const wallDark=new T.MeshStandardMaterial({map:u2BrickTex(3,2,'#361942'),roughnessMap:roughMap,roughness:.82,metalness:.08});
+ const floorMat=(rx,ry)=>{const k=rx+'x'+ry;if(!floorCache[k])floorCache[k]=new T.MeshStandardMaterial({map:u2FloorTex(rx,ry),roughnessMap:roughMap,roughness:.68,metalness:.1});return floorCache[k]};
+ const haloTex=new T.CanvasTexture(cvs(64,64,x=>{const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,190,90,.72)');g.addColorStop(.5,'rgba(255,120,40,.2)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}));
  const haloMat=new T.SpriteMaterial({map:haloTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
  const leafMatArr=['#c92a2a','#e03131','#b0242b','#d9480f'].map(c=>new T.MeshLambertMaterial({color:c}));
- const leafColors=['#c92a2a','#e03131','#b0242b','#d9480f'];
- const leafGroup=[];
- const RCOLS=[]; // collision boxes [minX,maxX,minZ,maxZ]
- const RROOMS=[]; // walkable bounds [minX,maxX,minZ,maxZ]
- const addWall=(x,z,w,d,h=11,mat=wallMat(Math.max(1,Math.round(Math.max(w,d)/6)),2))=>{
-  add(rn,Bx(w,h,d),mat,x,h/2,z);
-  RCOLS.push([x-w/2,x+w/2,z-d/2,z+d/2]);
- };
+ const leafBoxGeo=new T.BoxGeometry(.85,.07,.8);
+ const RCOLS=[],RROOMS=[];
+ const addWall=(x,z,w,d,h=11,mat=wallMat(Math.max(1,Math.round(Math.max(w,d)/6)),2))=>{add(rn,Bx(w,h,d),mat,x,h/2,z);RCOLS.push([x-w/2,x+w/2,z-d/2,z+d/2])};
  const addArch=(z,roomW,gapW=11,h=11)=>{
-  const seg=(roomW-gapW)/2;
-  if(seg>0){addWall(-gapW/2-seg/2,z,seg,2.4,h);addWall(gapW/2+seg/2,z,seg,2.4,h)}
-  // Lintel + decorative pillars
+  const seg=(roomW-gapW)/2;if(seg>0){addWall(-gapW/2-seg/2,z,seg,2.4,h);addWall(gapW/2+seg/2,z,seg,2.4,h)}
   add(rn,Bx(gapW+3.2,2.8,3.2),wallMat(3,1),0,8.8,z);
-  add(rn,Bx(1.8,9.2,3.1),wallDark,-gapW/2-.6,4.6,z);
-  add(rn,Bx(1.8,9.2,3.1),wallDark,gapW/2+.6,4.6,z);
-  // Warm archway torches (lightweight emissive halo — zero PointLight lag!)
+  add(rn,Bx(1.8,9.2,3.1),wallDark,-gapW/2-.6,4.6,z);add(rn,Bx(1.8,9.2,3.1),wallDark,gapW/2+.6,4.6,z);
   [-gapW/2-1.8,gapW/2+1.8].forEach(tx=>{
-   add(rn,Bx(.45,1.2,.45),'#3d2415',tx,5.4,z+1.5);
-   add(rn,new T.OctahedronGeometry(.36),new T.MeshBasicMaterial({color:'#ffaa33'}),tx,6.2,z+1.5);
+   add(rn,Bx(.45,1.2,.45),'#3d2415',tx,5.4,z+1.5);add(rn,new T.OctahedronGeometry(.36),new T.MeshBasicMaterial({color:'#ffaa33'}),tx,6.2,z+1.5);
    const hl=new T.Sprite(haloMat);hl.position.set(tx,6.3,z+1.6);hl.scale.set(4.5,4.5,1);rn.add(hl);
   });
  };
  const addPillar=(x,z)=>{
-  add(rn,cyl(1.15,1.35,10.5,8),wallMat(1,3),x,5.25,z);
-  add(rn,Bx(3.2,.7,3.2),wallDark,x,.35,z);
-  add(rn,Bx(3.2,.7,3.2),wallDark,x,10.3,z);
-  // Vine wrap
-  for(let i=0;i<3;i++)add(rn,cyl(.09,.07,2.8+i*.6,5),M('#2f7a35'),x+Math.cos(i*2.1)*1.25,7.2-i*.9,z+Math.sin(i*2.1)*1.25);
+  add(rn,cyl(1.15,1.35,10.5,8),wallMat(1,3),x,5.25,z);add(rn,Bx(3.2,.7,3.2),wallDark,x,.35,z);add(rn,Bx(3.2,.7,3.2),wallDark,x,10.3,z);
   RCOLS.push([x-1.35,x+1.35,z-1.35,z+1.35]);
  };
- const addLeaves=(x,z,rad=3.4,cnt=16)=>{
-  for(let i=0;i<cnt;i++){
-   const a=rnd(0,6.283),rr=rnd(0,rad),lx=x+Math.cos(a)*rr,lz=z+Math.sin(a)*rr;
-   const lf=mesh(new T.BoxGeometry(rnd(.45,1.1),.07,rnd(.45,1.0)),leafMatArr[i%4],lx,.04+rnd(0,.04),lz,rn);lf.castShadow=false;lf.receiveShadow=false;
-   lf.rotation.y=rnd(0,3.14);
-  }
- };
- const addVineWall=(x,z,rotY=0)=>{
-  for(let i=0;i<4;i++){
-   const v=add(rn,cyl(.11,.08,rnd(3.2,6.4),5),M(i%2?'#2f7a35':'#3da34d'),x+(i-1.5)*.9,8.2,z);
-   v.rotation.z=rnd(-.12,.12);
-  }
- };
+ const addLeaves=(x,z,rad=3.4,cnt=7)=>{for(let i=0;i<cnt;i++){const a=rnd(0,6.283),rr=rnd(0,rad);const lf=mesh(leafBoxGeo,leafMatArr[i%4],x+Math.cos(a)*rr,.04+rnd(0,.03),z+Math.sin(a)*rr,rn);lf.rotation.y=rnd(0,3.14);lf.castShadow=false;lf.receiveShadow=false}};
  const addSaveStar=(scene,x,z)=>{
   const sg=new T.Group();sg.position.set(x,0,z);scene.add(sg);
   const star=new T.Group();star.position.y=1.85;sg.add(star);
@@ -1906,214 +1869,196 @@ function u2Build(){
   return star;
  };
 
- /* Room 0: Flowey's Spotlight Chamber (x:-16..16, z:20..52) */
- add(rn,Bx(32,1,32),floorMat(6,6),0,-.5,36);
- RROOMS.push([-14.6,14.6,20.5,50.5]);
+ // Volumetric God Ray Shafts + GPU Dust Motes in Ruins
+ const shaftMat=new T.MeshBasicMaterial({color:'#f2dcff',transparent:true,opacity:.09,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
+ [2,-45,-105,-166,-226].forEach(sz=>{const sh=mesh(cyl(1.6,5.5,24,14),shaftMat,0,12,sz,rn);sh.rotation.z=.15;sh.castShadow=false});
+ const dustN=160,dustPos=new Float32Array(dustN*3);
+ for(let i=0;i<dustN;i++){dustPos[i*3]=rnd(-26,26);dustPos[i*3+1]=rnd(1,11);dustPos[i*3+2]=rnd(-250,48)}
+ const dustGeo=new T.BufferGeometry();dustGeo.setAttribute('position',new T.BufferAttribute(dustPos,3));
+ const dustPts=new T.Points(dustGeo,new T.PointsMaterial({color:'#ffefff',size:0.22,transparent:true,opacity:.55,blending:T.AdditiveBlending}));
+ rn.add(dustPts);
+
+ // Room 0: Flowey Chamber (x:-16..16, z:20..52) + Puzzle Door at z=20!
+ add(rn,Bx(32,1,32),floorMat(6,6),0,-.5,36);RROOMS.push([-14.6,14.6,20.5,50.5]);
  addWall(0,52.5,34,2.4);addWall(-16.5,36,2.4,34);addWall(16.5,36,2.4,34);
  addArch(20,34,10.5,11);
- // Single grass patch illuminated by overhead spotlight
- const grassPatch=add(rn,cyl(3.5,3.9,.16,18),new T.MeshLambertMaterial({color:'#237230'}),0,.05,33.2);
- for(let i=0;i<14;i++){const a=i/14*6.283,rr=1.4+(i%3)*.65;add(rn,cyl(.08,.1,.32,5),new T.MeshBasicMaterial({color:'#FFDC00'}),Math.cos(a)*rr,.20,33.2+Math.sin(a)*rr)}
- const spotCone=mesh(cyl(1.1,4.8,22,20),new T.MeshBasicMaterial({color:'#fff3b8',transparent:true,opacity:.14,depthWrite:false}),0,11,33.2,rn);spotCone.castShadow=false;
+ const puzDoor=add(rn,Bx(10.5,8.4,1.2),wallDark,0,4.2,20.0); // puzzle door Toriel opens!
+ const puzPlate=add(rn,Bx(2.2,.25,2.2),'#FFFF00',7.5,.12,24.5);
+ add(rn,cyl(3.5,3.9,.16,18),new T.MeshLambertMaterial({color:'#237230'}),0,.05,33.2);
+ for(let i=0;i<10;i++){const a=i/10*6.283,rr=1.4+(i%3)*.65;add(rn,cyl(.08,.1,.32,5),new T.MeshBasicMaterial({color:'#FFDC00'}),Math.cos(a)*rr,.20,33.2+Math.sin(a)*rr)}
+ const spotCone=mesh(cyl(1.1,4.8,22,20),new T.MeshBasicMaterial({color:'#fff3b8',transparent:true,opacity:.15,depthWrite:false}),0,11,33.2,rn);spotCone.castShadow=false;
  const spotTop=new T.PointLight(0xfff0b0,1.0,22);spotTop.position.set(0,9,33.2);rn.add(spotTop);
  const spotFloor=mesh(new T.CircleGeometry(4.2,22),new T.MeshBasicMaterial({color:'#fff6c2',transparent:true,opacity:.16}),0,.14,33.2,rn);spotFloor.rotation.x=-Math.PI/2;
  const flowey=u2MakeFlowey();flowey.g.position.set(0,0,33.2);rn.add(flowey.g);
- // Summoned SOUL heart used in Flowey cutscene
- const soulGeo=cvs(9,8,x=>{const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'];rows.forEach((r,y)=>[...r].forEach((ch,xx)=>{if(ch=='#'){x.fillStyle='#FF0000';x.fillRect(xx,y,1,1)}}))});
- const soulTex=new T.CanvasTexture(soulGeo);soulTex.magFilter=T.NearestFilter;
+ const soulTex=new T.CanvasTexture(cvs(9,8,x=>{const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'];rows.forEach((r,y)=>[...r].forEach((ch,xx)=>{if(ch=='#'){x.fillStyle='#FF0000';x.fillRect(xx,y,1,1)}}))}));soulTex.magFilter=T.NearestFilter;
  const cutSoul=new T.Sprite(new T.SpriteMaterial({map:soulTex,transparent:true,depthTest:false}));cutSoul.scale.set(1.15,1.02,1);cutSoul.visible=false;rn.add(cutSoul);
 
- /* Room 1: Main Ruins Entry Hall — Toriel's Starter Quest Hall (x:-24..24, z:-16..20) */
- add(rn,Bx(48,1,36),floorMat(8,6),0,-.5,2);
- RROOMS.push([-22.4,22.4,-16,20.5]);
- addWall(-24.5,2,2.4,38);addWall(24.5,2,2.4,38);
- addArch(-16,50,12,11);
- add(rn,Bx(8,.06,33),'#8f2442',0,.03,2); // purple-crimson runner carpet
+ // Room 1: Main Ruins Hall
+ add(rn,Bx(48,1,36),floorMat(8,6),0,-.5,2);RROOMS.push([-22.4,22.4,-16,20.5]);
+ addWall(-24.5,2,2.4,38);addWall(24.5,2,2.4,38);addArch(-16,50,12,11);
+ add(rn,Bx(8,.06,33),'#8f2442',0,.03,2);
  addPillar(-12,11);addPillar(12,11);addPillar(-12,-5);addPillar(12,-5);
- addLeaves(-16,5,3.8,18);addLeaves(17,-4,4.2,20);addLeaves(-4,-11,2.6,12);
- addVineWall(-22.8,8);addVineWall(22.8,-6);
+ addLeaves(-16,5,3.8,8);addLeaves(17,-4,4.2,8);
  const starHall=addSaveStar(rn,-15.5,11.5);
- 
 
- /* Room 2: Catacomb Hall 1 — Froggit Courtyard (x:-30..30, z:-74..-16) */
- add(rn,Bx(60,1,58),floorMat(10,10),0,-.5,-45);
- RROOMS.push([-28.4,28.4,-74,-16]);
- addWall(-30.5,-45,2.4,60);addWall(30.5,-45,2.4,60);
- addArch(-74,62,12,11);
+ // Room 2: Catacomb Hall 1 — Froggits
+ add(rn,Bx(60,1,58),floorMat(10,10),0,-.5,-45);RROOMS.push([-28.4,28.4,-74,-16]);
+ addWall(-30.5,-45,2.4,60);addWall(30.5,-45,2.4,60);addArch(-74,62,12,11);
  addPillar(-16,-30);addPillar(16,-30);addPillar(-16,-58);addPillar(16,-58);
- addLeaves(-12,-28,4.6,22);addLeaves(14,-44,5.4,26);addLeaves(-18,-56,4.2,20);addLeaves(0,-66,4.0,16);addLeaves(8,-22,3.4,14);
- addVineWall(-28.8,-36);addVineWall(28.8,-52);
- 
+ addLeaves(-12,-28,4.6,8);addLeaves(14,-44,5.4,9);addLeaves(-18,-56,4.2,7);
 
- /* Room 3: Catacomb Hall 2 — Whimsun Passage + SOUL Gacha Shrine Side Alcove */
- add(rn,Bx(64,1,62),floorMat(11,10),0,-.5,-105);
- RROOMS.push([-30.4,30.4,-136,-74]);
- addWall(-32.5,-105,2.4,64);
- // East wall split for wide archway into SOUL Gacha Shrine alcove (z:-114..-96)
- addWall(32.5,-85,2.4,22);addWall(32.5,-125,2.4,22);
- add(rn,Bx(3.2,2.8,20),wallMat(3,1),32.5,8.9,-105);
- addArch(-136,66,12,11);
+ // Room 3: Catacomb Hall 2 — Whimsuns + SOUL Gacha Shrine Alcove
+ add(rn,Bx(64,1,62),floorMat(11,10),0,-.5,-105);RROOMS.push([-30.4,30.4,-136,-74]);
+ addWall(-32.5,-105,2.4,64);addWall(32.5,-85,2.4,22);addWall(32.5,-125,2.4,22);
+ add(rn,Bx(3.2,2.8,20),wallMat(3,1),32.5,8.9,-105);addArch(-136,66,12,11);
  addPillar(-18,-88);addPillar(18,-88);addPillar(-18,-122);addPillar(18,-122);
- addLeaves(-16,-104,5.2,24);addLeaves(12,-90,4.5,20);addLeaves(14,-120,4.8,20);addLeaves(-4,-128,4,18);
- addVineWall(-30.8,-95);addVineWall(-30.8,-115);
- 
+ addLeaves(-16,-104,5.2,8);addLeaves(14,-120,4.8,8);
 
- // East Side Alcove: SOUL Gacha Shrine (x:32..56, z:-119..-91)
- add(rn,Bx(25,1,28),floorMat(5,5),44,-.5,-105);
- RROOMS.push([30.4,54.4,-117.4,-92.6]);
+ // East Side Alcove: SOUL Gacha Shrine
+ add(rn,Bx(25,1,28),floorMat(5,5),44,-.5,-105);RROOMS.push([30.4,54.4,-117.4,-92.6]);
  addWall(44,-91,26,2.4);addWall(44,-119,26,2.4);addWall(56.5,-105,2.4,30);
  add(rn,Bx(14,.18,14),M('#4a205c'),44,.08,-105);
  mesh(new T.RingGeometry(4.4,5.0,28),new T.MeshBasicMaterial({color:'#FFFF00',side:T.DoubleSide,transparent:true,opacity:.65}),44,.19,-105,rn).rotation.x=-Math.PI/2;
- add(rn,cyl(1.8,2.3,1.2,8),M('#68367d'),44,.6,-105);
- add(rn,cyl(1.3,1.6,.4,8),M('#FFFF00',.4),44,1.35,-105);
- const shrineStar=addSaveStar(rn,44, -105);shrineStar.position.y=2.95;shrineStar.scale.setScalar(1.45);
- const shrineBeam=mesh(cyl(.9,2.8,18,16),new T.MeshBasicMaterial({color:'#fff380',transparent:true,opacity:.15,depthWrite:false}),44,9,-105,rn);
- const shrineOrbs=U2_SOUL_LIST.map((so,i)=>{
+ add(rn,cyl(1.8,2.3,1.2,8),M('#68367d'),44,.6,-105);add(rn,cyl(1.3,1.6,.4,8),M('#FFFF00',.4),44,1.35,-105);
+ const shrineStar=addSaveStar(rn,44,-105);shrineStar.position.y=2.95;shrineStar.scale.setScalar(1.45);
+ const shrineOrbs=U2_SOUL_ROLLS.map((so,i)=>{
   const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cvs(16,16,x=>{const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'];rows.forEach((r,y)=>[...r].forEach((ch,xx)=>{if(ch=='#'){x.fillStyle=so.color;x.fillRect(xx+3,y+4,1,1)}}))})),transparent:true}));
   sp.scale.set(1.2,1.2,1);rn.add(sp);return sp;
  });
 
- /* Room 4: Catacomb Hall 3 — Moldsmal Garden (x:-30..30, z:-196..-136) */
- add(rn,Bx(60,1,60),floorMat(10,10),0,-.5,-166);
- RROOMS.push([-28.4,28.4,-196,-136]);
- addWall(-30.5,-166,2.4,62);addWall(30.5,-166,2.4,62);
- addArch(-196,62,14,11);
+ // Room 4: Catacomb Hall 3 — Moldsmals
+ add(rn,Bx(60,1,60),floorMat(10,10),0,-.5,-166);RROOMS.push([-28.4,28.4,-196,-136]);
+ addWall(-30.5,-166,2.4,62);addWall(30.5,-166,2.4,62);addArch(-196,62,14,11);
  addPillar(-14,-150);addPillar(14,-150);addPillar(-14,-180);addPillar(14,-180);
- addLeaves(-10,-158,5.2,24);addLeaves(16,-168,5.0,24);addLeaves(-18,-182,4.4,18);addLeaves(2,-188,4.2,18);
- addVineWall(-28.8,-154);addVineWall(28.8,-172);
- 
+ addLeaves(-10,-158,5.2,8);addLeaves(16,-168,5.0,8);
 
- /* Room 5: Black Tree Courtyard & Toriel's House Exterior (x:-38..38, z:-268..-196) */
- add(rn,Bx(76,1,72),floorMat(12,12),0,-.5,-232);
- RROOMS.push([-36.2,36.2,-264,-196]);
+ // Room 5: Black Tree Courtyard & Toriel's House Exterior
+ add(rn,Bx(76,1,72),floorMat(12,12),0,-.5,-232);RROOMS.push([-36.2,36.2,-264,-196]);
  addWall(-38.5,-232,2.4,74);addWall(38.5,-232,2.4,74);addWall(0,-268.5,78,2.4);
- // Cozy warm twilight lighting + subtle overhead sky panel
- mesh(new T.PlaneGeometry(76,72),new T.MeshBasicMaterial({color:'#1c102b',side:T.DoubleSide}),0,28,-232,rn).rotation.x=Math.PI/2;
- 
- // Big leafless BLACK TREE surrounded by red leaves!
  const treeG=new T.Group();treeG.position.set(0,0,-226);rn.add(treeG);
  const bark=M('#0e0b12');
  add(treeG,cyl(1.1,2.2,9.5,10),bark,0,4.7,0);
- [[-1.6,8.2,.6,.52,.25,8],[-1.2,9.6,-1.4,.42,-.5,7],[1.7,8.4,.8,-.48,-.2,8],[1.1,10.0,-1.2,-.36,.52,7],[.1,10.5,1.4,.1,-.58,6],[-.4,11.0,-.8,.22,.42,6]].forEach(([bx,by,bz,rz,rx,bh])=>{
+ [[-1.6,8.2,.6,.52,.25,8],[1.7,8.4,.8,-.48,-.2,8],[.1,10.5,1.4,.1,-.58,6],[-1.2,9.6,-1.4,.42,-.5,7]].forEach(([bx,by,bz,rz,rx,bh])=>{
   const br=add(treeG,cyl(.22,.58,bh,7),bark,bx,by,bz);br.rotation.set(rx,0,rz);
-  for(let j=0;j<2;j++){const tw0=add(treeG,cyl(.08,.22,3.4,5),bark,bx+(j?1.4:-1.4)*Math.sign(rz||1),by+2.1,bz+rnd(-1,1));tw0.rotation.set(rnd(-.6,.6),0,rz*1.6+(j?.4:-.4))}
  });
  RCOLS.push([-2.0,2.0,-228.0,-224.0]);
- addLeaves(0,-226,11.5,58);
- // Falling red leaves particles
+ addLeaves(0,-226,11.5,24);
  const fallLeaves=[];
- for(let i=0;i<36;i++){
-  const fl=mesh(new T.BoxGeometry(.42,.08,.34),leafMatArr[i%4],rnd(-22,22),rnd(2,18),rnd(-254,-204),rn);fl.castShadow=false;fl.receiveShadow=false;
-  rn.add(fl);fallLeaves.push([fl,rnd(.8,2.0),rnd(0,6.28)]);
- }
+ for(let i=0;i<22;i++){const fl=mesh(leafBoxGeo,leafMatArr[i%4],rnd(-22,22),rnd(2,18),rnd(-254,-204),rn);fl.scale.set(.5,1,.42);fl.castShadow=false;rn.add(fl);fallLeaves.push([fl,rnd(.8,2.0),rnd(0,6.28)])}
  const starYard=addSaveStar(rn,-15,-214);
- // Cozy Warm-Lit Cottage: TORIEL'S HOUSE at (0, 0, -258)
  const house=new T.Group();house.position.set(0,0,-257);rn.add(house);
- add(house,Bx(20,9.5,12),'#c8a8c4',0,4.75,0); // lavender-cream cottage walls
- add(house,Bx(21.2,1.1,13.2),'#592d6b',0,.55,0); // stone foundation
- // Pitched roof
- const roofL=add(house,Bx(22.4,1.0,9.4),'#4B2E83',0,11.4,-3.2);roofL.rotation.x=.55;
- const roofR=add(house,Bx(22.4,1.0,9.4),'#4B2E83',0,11.4,3.2);roofR.rotation.x=-.55;
- add(house,Bx(1.8,5.5,1.8),'#5e4b5f',6.8,13.2,-1.5); // chimney
- // Warm glowing amber windows
- [-6,6].forEach(wx=>{
-  add(house,Bx(3.2,2.8,.4),M('#ffbe55',1.0),wx,5.0,6.05);
-  add(house,Bx(3.6,.3,.6),'#4b235c',wx,3.5,6.15);
-  add(house,Bx(.25,2.8,.5),'#4b235c',wx,5.0,6.18);
-  add(house,Bx(3.2,.25,.5),'#4b235c',wx,5.0,6.18);
- });
- // Wooden porch & arched front door
- add(house,Bx(6.4,.45,3.2),'#6c4228',0,.22,7.2);
- add(house,Bx(4.0,5.6,.5),'#592e1a',0,2.9,6.05);
- add(house,Bx(4.8,6.2,.45),'#3d1d3f',0,3.1,5.9);
- add(house,new T.SphereGeometry(.18,8,8),M('#FFFF00',.6),1.2,2.8,6.38);
- mesh(new T.PlaneGeometry(3.2,1.6),new T.MeshBasicMaterial({color:'#a63a50'}),0,.48,7.4,house).rotation.x=-Math.PI/2;
- 
- // Sign above door
+ add(house,Bx(20,9.5,12),'#c8a8c4',0,4.75,0);add(house,Bx(21.2,1.1,13.2),'#592d6b',0,.55,0);
+ add(house,Bx(22.4,1.0,9.4),'#4B2E83',0,11.4,-3.2).rotation.x=.55;
+ add(house,Bx(22.4,1.0,9.4),'#4B2E83',0,11.4,3.2).rotation.x=-.55;
+ [-6,6].forEach(wx=>add(house,Bx(3.2,2.8,.4),M('#ffbe55',1.0),wx,5.0,6.05));
+ add(house,Bx(6.4,.45,3.2),'#6c4228',0,.22,7.2);add(house,Bx(4.0,5.6,.5),'#592e1a',0,2.9,6.05);
  const hsC=cvs(256,48,x=>{x.fillStyle='#2a1530';x.fillRect(0,0,256,48);x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(2,2,252,44);x.fillStyle='#FFFF00';x.font='bold 22px monospace';x.textAlign='center';x.fillText("TORIEL'S HOUSE",128,31)});
  mesh(new T.PlaneGeometry(7.2,1.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(hsC)}),0,7.2,6.25,house);
  RCOLS.push([-10.5,10.5,-264,-250.5]);
 
- /* ==== 4. INTERIOR: TORIEL'S HOUSE (warm living room, fireplace, bookshelf, stairs) ==== */
- const hs=S.house=sc('#1a100c',.85,0xffdca8);
- const hFloor=new T.MeshStandardMaterial({map:u2WoodTex(6,5),roughness:.75});
- const hWall=new T.MeshStandardMaterial({map:u2WallPaperTex(6,2),roughness:.85});
- add(hs,Bx(36,1,28),hFloor,0,-.5,0);
- add(hs,Bx(36,12,1.5),hWall,0,6,-14.5);add(hs,Bx(36,12,1.5),hWall,0,6,14.5);
- add(hs,Bx(1.5,12,29),hWall,-18.5,6,0);add(hs,Bx(1.5,12,29),hWall,18.5,6,0);
- // Plush red-gold rug
- add(hs,Bx(16,.08,10),'#8f2442',0,.04,1);add(hs,Bx(14,.09,8),'#c99a3a',0,.05,1);add(hs,Bx(12.6,.10,6.6),'#7a1e38',0,.06,1);
- // Fireplace (west-north)
- add(hs,Bx(6.4,5.4,2.8),'#5f555c',-10.5,2.7,-12.6);
- add(hs,Bx(3.8,2.9,1.8),'#120c0c',-10.5,1.5,-11.7);
- const fireMesh=add(hs,new T.OctahedronGeometry(.85),M('#ff7b1a',1.4),-10.5,1.35,-11.6);
- const fireLight=new T.PointLight(0xff8c2a,2.6,26);fireLight.position.set(-10.5,3.2,-9.5);hs.add(fireLight);
- // Bookshelf (east-north)
- add(hs,Bx(7.5,7.2,2.0),'#5a351e',10.5,3.6,-12.8);
- const bColors=['#c92a2a','#2b8a3e','#1971c2','#f08c00','#7048e8','#e64980'];
- for(let r=0;r<4;r++)for(let i=0;i<10;i++)add(hs,Bx(.55,1.05,.9),bColors[(r*3+i)%6],7.4+i*.66,1.1+r*1.55,-12.05);
- // Armchair & table with Butterscotch-Cinnamon Pie
- add(hs,Bx(2.8,1.5,2.6),'#3d6b48',-11,.75,2);add(hs,Bx(2.8,2.6,.7),'#2e5437',-11,1.9,.95);
- add(hs,cyl(1.4,1.2,1.5,12),'#6c4228',10.5,.75,3);
- add(hs,cyl(.62,.72,.22,10),'#e6b368',10.5,1.62,3); // pie!
- // Delta Rune wall banner
- mesh(new T.PlaneGeometry(3.4,3.4),new T.MeshBasicMaterial({map:u2DeltaRuneTex('#FFFF00','#4B2E83')}),-10.5,8.2,-13.6,hs);
- // Downstairs Staircase Alcove (center north!)
- add(hs,Bx(7.4,9.5,2.2),'#2a1136',0,4.75,-13.9);
- add(hs,Bx(6.4,8.6,.5),'#09040d',0,4.3,-13.1);
- for(let i=0;i<5;i++)add(hs,Bx(5.6,.35,1.0),'#592d6b',0,.2-i*.55,-12.4+i*-.25);
- 
- // Exit mat at south door (z=13)
- add(hs,Bx(5.2,6.8,.5),'#592e1a',0,3.4,13.6);
- add(hs,Bx(4.0,.08,2.2),'#a63a50',0,.04,12.2);
-
- /* ==== 5. BASEMENT BOSS ARENA (heavy purple Delta Rune exit doors!) ==== */
- const bs=S.boss=sc('#14081d',.75,0xddbff8);
- bs.fog=new T.Fog('#12061a',34,85);
- add(bs,Bx(52,1,52),floorMat(8,8),0,-.5,0);
- add(bs,Bx(52,14,2.4),wallMat(8,2),0,7,-25);add(bs,Bx(52,14,2.4),wallMat(8,2),0,7,25);
- add(bs,Bx(2.4,14,52),wallMat(8,2),-25,7,0);add(bs,Bx(2.4,14,52),wallMat(8,2),25,7,0);
- // Grand heavy purple Exit Doors emblazoned with glowing Delta Rune
- const doorGrp=new T.Group();doorGrp.position.set(0,0,-23.4);bs.add(doorGrp);
- const doorL=add(doorGrp,Bx(5.4,11.2,1.2),'#3c1e4a',-2.75,5.6,0);
- const doorR=add(doorGrp,Bx(5.4,11.2,1.2),'#3c1e4a',2.75,5.6,0);
- const doorLight=mesh(new T.PlaneGeometry(10.8,11),new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0}),0,5.5,-.8,doorGrp);
- const runeDoor=mesh(new T.PlaneGeometry(4.6,4.6),new T.MeshBasicMaterial({map:u2DeltaRuneTex('#ffffff'),transparent:true}),0,6.8,.66,doorGrp);
- add(bs,Bx(13.6,2.2,2.2),wallMat(3,1),0,12.1,-23.4);
- [[-8,-21],[8,-21],[-16,-8],[16,-8],[-16,8],[16,8]].forEach(([bx,bz])=>{
-  add(bs,cyl(.65,.95,3.2,8),'#4b235c',bx,1.6,bz);
-  add(bs,new T.OctahedronGeometry(.65),new T.MeshBasicMaterial({color:'#ff8a2a'}),bx,3.6,bz);
-  const hl=new T.Sprite(haloMat);hl.position.set(bx,3.9,bz);hl.scale.set(5.2,5.2,1);bs.add(hl);
+ /* ==== 4. INTERIOR: TORIEL'S HOUSE (4 Spare Beds Bedroom + Living Room + Kitchen + Stairs) ==== */
+ const hs=S.house=sc('#1a100c',.88,0xffdca8);
+ const hFloor=new T.MeshStandardMaterial({map:u2WoodTex(8,6),roughnessMap:roughMap,roughness:.68});
+ const hWall=new T.MeshStandardMaterial({map:u2WallPaperTex(8,2),roughness:.85});
+ // Main Living Room (x:-18..18, z:-14..14), Bedroom West (x:-44..-18), Kitchen East (x:18..44)
+ add(hs,Bx(92,1,30),hFloor,0,-.5,0);
+ add(hs,Bx(92,12,1.5),hWall,0,6,-15);add(hs,Bx(92,12,1.5),hWall,0,6,15);
+ add(hs,Bx(1.5,12,30),hWall,-45.5,6,0);add(hs,Bx(1.5,12,30),hWall,45.5,6,0);
+ // Living Room Fireplace, Bookshelf, Rug
+ add(hs,Bx(16,.08,10),'#8f2442',0,.04,1);add(hs,Bx(14,.09,8),'#c99a3a',0,.05,1);
+ add(hs,Bx(6.4,5.4,2.8),'#5f555c',-10.5,2.7,-13.2);add(hs,Bx(3.8,2.9,1.8),'#120c0c',-10.5,1.5,-12.3);
+ const fireMesh=add(hs,new T.OctahedronGeometry(.85),new T.MeshBasicMaterial({color:'#ff7b1a'}),-10.5,1.35,-12.2);
+ const fireLight=new T.PointLight(0xff8c2a,2.2,28);fireLight.position.set(-10.5,3.2,-9.5);hs.add(fireLight);
+ add(hs,Bx(7.5,7.2,2.0),'#5a351e',10.5,3.6,-13.2);
+ // Bedroom (West, x:-43..-19) with 4 SPARE BEDS + Lamp + Pie on Plate on Floor!
+ add(hs,Bx(1.2,12,10),hWall,-18.5,6,-10);add(hs,Bx(1.2,12,10),hWall,-18.5,6,10);
+ const bedPos=[[-38,-8],[-30,-8],[-38,6],[-30,6]];
+ bedPos.forEach(([bx,bz])=>{
+  add(hs,Bx(4.4,1.1,6.6),'#5c3721',bx,.55,bz);add(hs,Bx(4.0,.5,6.0),'#e8e2ef',bx,1.25,bz);add(hs,Bx(3.4,.5,2.0),'#4B2E83',bx,1.35,bz+1.8);add(hs,Bx(3.0,.5,1.4),'#ffffff',bx,1.42,bz-2.1);
  });
- const bsLight=new T.DirectionalLight(0xf3d4ff,.85);bsLight.position.set(10,20,16);bs.add(bsLight);
+ const lampMesh=add(hs,cyl(.65,.4,1.2,10),M('#ffe27a',1.2),-22,4.5,-11);
+ const lampLight=new T.PointLight(0xffdd88,1.8,30);lampLight.position.set(-22,4.2,-10);hs.add(lampLight);
+ const floorPie=new T.Group();floorPie.position.set(-34,0,-1);hs.add(floorPie);
+ add(floorPie,cyl(1.1,.9,.12,12),'#ffffff',0,.08,0);add(floorPie,cyl(.85,.9,.24,10),'#e6b368',0,.22,0);floorPie.visible=false;
+ // Kitchen (East, x:19..43)
+ add(hs,Bx(1.2,12,10),hWall,18.5,6,-10);add(hs,Bx(1.2,12,10),hWall,18.5,6,10);
+ add(hs,Bx(12,2.4,3.2),'#d9c5a0',32,1.2,-12.5);add(hs,Bx(4.2,2.6,3.4),'#8a8f99',23,1.3,-12.5);add(hs,Bx(4.2,5.6,3.2),'#e5e5e5',41,2.8,-12.5);
+ add(hs,Bx(5.2,6.8,.5),'#592e1a',0,3.4,14.2);add(hs,Bx(4.0,.08,2.2),'#a63a50',0,.04,12.8);
+ // Downstairs staircase alcove
+ add(hs,Bx(7.4,9.5,2.2),'#2a1136',0,4.75,-14.3);add(hs,Bx(6.4,8.6,.5),'#09040d',0,4.3,-13.6);
 
- /* ==== Shared Toriel actor (moved between S.ruins, S.house, S.boss) ==== */
+ /* ==== 5. BASEMENT LONG DARK PURPLE HALLS -> BIG BOSS ROOM -> EXIT DOOR ==== */
+ const bs=S.boss=sc('#12061c',.78,0xc9a3f2);
+ bs.fog=new T.Fog('#100519',40,120);
+ const bFloor=floorMat(8,24),bWall=wallDark;
+ // Long dark purple hallway (z: 65 down to -10) connected to Big Boss Arena (z: -10 down to -75)
+ add(bs,Bx(16,1,80),bFloor,0,-.5,25);
+ add(bs,Bx(2.4,12,80),bWall,-9.2,6,25);add(bs,Bx(2.4,12,80),bWall,9.2,6,25);
+ for(let z=55;z>=-5;z-=15){[-7.6,7.6].forEach(tx=>{const hl=new T.Sprite(haloMat);hl.position.set(tx,6.2,z);hl.scale.set(4.5,4.5,1);bs.add(hl);add(bs,new T.OctahedronGeometry(.35),new T.MeshBasicMaterial({color:'#ffaa33'}),tx,6.2,z)})}
+ // Big Boss Room (x:-26..26, z:-75..-15)
+ add(bs,Bx(54,1,62),floorMat(10,10),0,-.5,-45);
+ add(bs,Bx(20,14,2.4),bWall,-18,7,-14);add(bs,Bx(20,14,2.4),bWall,18,7,-14);
+ add(bs,Bx(56,14,2.4),bWall,0,7,-76);add(bs,Bx(2.4,14,64),bWall,-27,7,-45);add(bs,Bx(2.4,14,64),bWall,27,7,-45);
+ const doorGrp=new T.Group();doorGrp.position.set(0,0,-74.4);bs.add(doorGrp);
+ const doorL=add(doorGrp,Bx(5.4,11.2,1.2),'#3c1e4a',-2.75,5.6,0);const doorR=add(doorGrp,Bx(5.4,11.2,1.2),'#3c1e4a',2.75,5.6,0);
+ const runeDoor=mesh(new T.PlaneGeometry(4.6,4.6),new T.MeshBasicMaterial({map:u2DeltaRuneTex('#ffffff'),transparent:true}),0,6.8,.66,doorGrp);
+ const bsLight=new T.DirectionalLight(0xf3d4ff,.85);bsLight.position.set(10,24,16);bs.add(bsLight);
+
  const toriel=u2MakeToriel();
 
  return U2={m,c,rn,hs,bs,OBS,mark,hx,hz,hr,archGlow,mist,flowey,cutSoul,toriel,RCOLS,RROOMS,
-  starHall,shrineStar,shrineOrbs,starYard,fallLeaves,fireMesh,fireLight,doorL,doorR,doorLight,runeDoor};
+  puzDoor,puzPlate,dustPts,starHall,shrineStar,shrineOrbs,starYard,fallLeaves,fireMesh,fireLight,lampMesh,lampLight,floorPie,doorL,doorR,runeDoor};
 }
-
 function wind(sec){const a=ac();if(!a||SV.set.sfx<=0)return;const b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(2200,t+sec);g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(SV.set.sfx*.8,t+sec*.7);g.gain.linearRampToValueAtTime(0,t+sec);n.connect(f).connect(g).connect(a.destination);n.start()}
+
+/* ---------- Spaceship Warp Cutscene into Universe 2 ---------- */
+async function u2ShipWarp(G){
+ mode='cut';setTK('none');await fade(1,450);
+ const spSc=S.space,oldCur=cur;cur='space';
+ const shp=mesh(new T.Group?new T.BoxGeometry(1,1,1):Bx(1,1,1),M('#556'),0,0,-999,spSc);
+ const sg=new T.Group();spSc.add(sg);
+ mesh(new T.CylinderGeometry(.5,1.4,6,8),M('#cfd8e8',.2),0,0,0,sg).rotation.x=Math.PI/2;
+ mesh(new T.BoxGeometry(4.8,.22,1.6),M('#4a6cff',.25),0,0,0,sg);
+ mesh(new T.SphereGeometry(.75,8,8),M('#7ef9ff',.8),0,.55,-1.1,sg);
+ const flm=mesh(new T.ConeGeometry(.7,2.4,8),new T.MeshBasicMaterial({color:'#ffaa33'}),0,0,3.8,sg);flm.rotation.x=Math.PI/2;
+ const portal=mesh(new T.TorusGeometry(4.5,.55,10,24),new T.MeshBasicMaterial({color:'#b46eff'}),0,0,-48,spSc);
+ sg.position.set(0,0,12);cc([5,3.5,20],[0,0,-10],3,1);
+ await fade(0,550);
+ tone(80,480,1.6,'sawtooth',.14);
+ const t0=performance.now();
+ while(performance.now()-t0<1750){
+  const p=cl((performance.now()-t0)/1750,0,1);
+  sg.position.z=12-p*56;sg.rotation.z=Math.sin(p*12)*.14;portal.rotation.z+=.08;
+  flm.scale.setScalar(.85+Math.sin(p*40)*.25);
+  cc([5*(1-p)+2,3.5*(1-p)+1,sg.position.z+9],[0,0,-48],5);
+  await wait(30);
+ }
+ await fade(1,450);sg.removeFromParent();portal.removeFromParent();shp.removeFromParent();cur=oldCur;
+}
 
 /* ---------- Ganzz Entry Talk ---------- */
 async function u2Talk(){
  await say('Ganzz','I got it working. Here is your access to Universe 2.');SV.u2=1;save();backup();
  const s=u2State();
  const opts=['Universe 2: HOLLOWDEEP UNIVERSE (The Ruins)'];
- if(s.introDone)opts.push('Continue in The Ruins');
+ if(s.inHole)opts.push('Resume in The Ruins');
  opts.push('Not now');
  const pick=await popS('Ganzz','Where do you want to go?',opts);hd();
- if(pick===0)await u2Play(false);
- else if(s.introDone&&pick===1)await u2Play(true);
+ if(pick===0)await u2Play(false,false);
+ else if(s.inHole&&pick===1)await u2Play(true,true);
 }
 
 /* ---------- Main Universe 2 Gameplay Loop ---------- */
-async function u2Play(skipToRuins=false){
+async function u2Play(skipToRuins=false,isRejoin=false){
  const home=cur,u=u2Build(),st=u2State();
  const G=['Mahus','Rayhun','Asma','Alif'].map(n=>PARTY.find(c=>c.nm==n)||NM[n]).filter(Boolean);
- const Ma=G[0],sv=G.map(c=>[c.g.position.clone(),c.g.rotation.y]);
- U2ON=1;mode='cut';document.body.classList.add('cine','u2on');setTK('none');u2MusicStop();await fade(1,600);
+ const sv=G.map(c=>[c.g.position.clone(),c.g.rotation.y]);
+ if(!isRejoin&&!skipToRuins)await u2ShipWarp(G);
+ U2ON=1;SV.u2Active=1;save();backup();
+ mode='cut';document.body.classList.add('cine','u2on');setTK('none');u2MusicStop();
+ const prevTM=R.toneMapping,prevExp=R.toneMappingExposure;
+ R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.14;
+ await fade(1,450);
 
  const mkEl=(tag,cls,css='',html='',parent=document.body)=>{const d=document.createElement(tag);d.className='cx u2el '+cls;if(css)d.style.cssText=css;if(html)d.innerHTML=html;parent.appendChild(d);return d};
  const put=(c,x,z,ry=Math.PI)=>{c.g.position.set(x,0,z);c.g.rotation.set(0,ry,0);c.hd.rotation.set(0,0,0);c.yo=0;c.sit=0;c.sv=0;c.idle=0;c.u.lie=0;c.kb=null;c.g.visible=true;ex(c,'n')};
@@ -2122,6 +2067,7 @@ async function u2Play(skipToRuins=false){
  /* ==== Build Undertale Retro Pixel UI ==== */
  const heartRed=u2HeartDataUrl('#FF0000');
  const joyEl=mkEl('div','','','<div id="u2joyk"></div>');joyEl.id='u2joy';const joyK=joyEl.querySelector('#u2joyk');
+ const fxEl=mkEl('div','');fxEl.id='u2fx';
  const hud=mkEl('div','');hud.id='u2hud';
  hud.innerHTML=`
   <div id="u2tl" class="u2box">
@@ -2129,6 +2075,7 @@ async function u2Play(skipToRuins=false){
    <div class="u2barrow"><span>HP</span><div class="u2barbg hp"><div id="u2hpf" class="u2barfill"></div></div><span id="u2hpt">20 / 20</span></div>
    <div class="u2barrow"><span>SP</span><div class="u2barbg sp"><div id="u2spf" class="u2barfill"></div></div><span id="u2spt">100 / 100</span></div>
    <div class="u2barrow"><span>EXP</span><div class="u2barbg xp"><div id="u2xpf" class="u2barfill"></div></div><span id="u2xpt">0 / 60</span></div>
+   <div id="u2party"></div>
    <div id="u2qbox" class="u2box"></div>
   </div>
   <div id="u2tr">
@@ -2137,7 +2084,7 @@ async function u2Play(skipToRuins=false){
     <button id="u2bstat" class="u2btn">[STAT]</button>
     <button id="u2bmus" class="u2btn">♫ ON</button>
     <button id="u2brun" class="u2btn">RUN</button>
-    <button id="u2bexit" class="u2btn locked">🔒 EXIT</button>
+    <button id="u2bexit" class="u2btn">SHIP</button>
    </div>
    <div class="u2row">
     <button id="u2zout" class="u2btn" style="padding:4px 9px;font-size:12px">－</button>
@@ -2146,19 +2093,20 @@ async function u2Play(skipToRuins=false){
   </div>
   <div id="u2camhint">DRAG / ARROWS: LOOK &bull; WHEEL / +-: ZOOM &bull; 1-5 / Z-V: SKILLS</div>
   <div id="u2prompt" class="u2box"></div>
-  <div id="u2mact"><button id="u2atkbtn" class="u2btn">ATK</button></div>
+  <div id="u2mact"><button id="u2piebtn" class="u2btn">PIE (0)</button><button id="u2atkbtn" class="u2btn">ATK</button></div>
   <div id="u2hotbar"></div>`;
+ const areaPop=mkEl('div','');areaPop.id='u2areapop';
  const dlg=mkEl('div','');dlg.id='u2dlg';
  dlg.innerHTML=`<canvas id="u2pf" width="96" height="96"></canvas><div id="u2dbody"><div id="u2dsp"></div><div id="u2dtx"></div><div id="u2choices"></div></div><div id="u2dnext">[CLICK / Z] ▼</div>`;
- const modal=mkEl('div','');modal.id='u2modal';
- modal.innerHTML=`<div id="u2mcard" class="u2box"></div>`;
+ const modal=mkEl('div','');modal.id='u2modal';modal.innerHTML=`<div id="u2mcard" class="u2box"></div>`;
  const cutban=mkEl('div','');cutban.id='u2cutban';
  const bossbar=mkEl('div','u2box');bossbar.id='u2bossbar';
- bossbar.innerHTML=`<div id="u2bossnm">TORIEL &mdash; CARETAKER OF THE RUINS</div><div id="u2bossbg"><div id="u2bossf"></div><div id="u2bosst">1200 / 1200</div></div>`;
+ bossbar.innerHTML=`<div id="u2bossnm">TORIEL &mdash; CARETAKER OF THE RUINS</div><div id="u2bossbg"><div id="u2bossf"></div><div id="u2bosst">2100 / 2100</div></div>`;
  const dmgLayer=mkEl('div','');dmgLayer.id='u2dmg';
  const toastEl=mkEl('div','u2box');toastEl.id='u2toast';
+ const goEl=mkEl('div','');goEl.id='u2go';
+ goEl.innerHTML=`<div id="u2gotxt"></div><canvas id="u2gocv" width="220" height="200"></canvas><button id="u2gocont" class="u2btn" style="display:none;border-color:#FFFF00;color:#FFFF00;font-size:18px;padding:12px 28px">CONTINUE</button>`;
 
- // Hotbar slots: [1] Combat, [2] SOUL Z, [3] SOUL X, [4] SOUL C, [5] SOUL V
  const hotEl=hud.querySelector('#u2hotbar');
  const slotEls=[0,1,2,3,4].map(i=>{
   const d=document.createElement('button');d.className='u2slot'+(i===0?' sel':'');
@@ -2167,18 +2115,20 @@ async function u2Play(skipToRuins=false){
   hotEl.appendChild(d);return d;
  });
 
- /* ==== Core U2 RPG Math ==== */
+ /* ==== Party Switching, Loadouts & 1-Minute Revive ==== */
  const maxHP=()=>20+(st.lv-1)*4+st.st.def*10;
  const maxSP=()=>100+st.st.soul*12;
- const meleeDmg=()=>Math.round((8+st.lv*2.4+st.st.melee*5+st.st.wpn*3.5)*(0.9+Math.random()*0.22));
- const skillMult=()=>1+(st.lv-1)*0.11+st.st.soul*0.18;
- const dmgReduce=()=>Math.min(0.65,st.st.def*0.03);
- let hp=maxHP(),sp=maxSP(),shieldT=0,hitCD=0,selS=0,cds=[0,0,0,0],atkCD=0,combo=0,run=0,roam=0,busy=0,area='mt';
- let exitFlag=0,doneResolve=null,modalOpen=0,dodgeMode=0,dodgeHit=0,dodgeProj=[];
+ const PSTATE=G.map((c,i)=>({c,nm:c.nm,role:['Sword/SOUL','Fist/Brawler','Dough/Heal','Blaster'][i]||'Fighter',hp:maxHP(),dead:0,rev:0,acd:0}));
+ let actIdx=0;
+ const activeChar=()=>PSTATE[actIdx].c;
+ let sp=maxSP(),shieldT=0,hitCD=0,selS=0,cds=[0,0,0,0],atkCD=0,combo=0,run=0,roam=0,busy=0,area='mt';
+ let exitFlag=0,doneResolve=null,modalOpen=0,lastZone='';
  const finished=new Promise(r=>doneResolve=r);
  const projs=[],vfx=[],eProjs=[],fnums=[];
- let monsters=[],boss={active:0,hp:1200,mhp:1200,timer:0,pat:0,phase:0,defeated:0};
+ let monsters=[],boss={active:0,hp:2100,mhp:2100,timer:1.5,pat:0,ultUsed:0,shield:0,defeated:0,flashT:0,flashBlack:0};
  const U2CAM={yaw:0,pit:0.36,d:13.5,dd:13.5};
+
+ const showAreaPop=name=>{if(!name||name===lastZone)return;lastZone=name;areaPop.textContent=name;areaPop.classList.add('on');clearTimeout(showAreaPop.h);showAreaPop.h=setTimeout(()=>areaPop.classList.remove('on'),3000)};
  const u2Toast=(t,ms=2100)=>{toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(u2Toast.h);u2Toast.h=setTimeout(()=>toastEl.classList.remove('on'),ms)};
  const spawnFnum=(pos3,txt,col='#FF0000')=>{
   const d=document.createElement('div');d.className='u2fnum';d.textContent=txt;d.style.color=col;dmgLayer.appendChild(d);
@@ -2194,7 +2144,7 @@ async function u2Play(skipToRuins=false){
   }catch(e){}
  };
 
- /* ==== Undertale Dialogue & Choice Engine ==== */
+ /* ==== Undertale Dialogue (Portrait perched cleanly ON TOP of chat box!) ==== */
  const pfEl=dlg.querySelector('#u2pf'),dspEl=dlg.querySelector('#u2dsp'),dtxEl=dlg.querySelector('#u2dtx'),dchEl=dlg.querySelector('#u2choices'),dnextEl=dlg.querySelector('#u2dnext');
  let dlgActive=0;
  const u2Say=(who,text,mood='happy',prefix='* ')=>new Promise(res=>{
@@ -2204,7 +2154,7 @@ async function u2Play(skipToRuins=false){
   const full=(prefix||'')+text;dtxEl.textContent='';
   let i=0,fin=0,tm=0;
   const finish=()=>{clearTimeout(tm);dtxEl.textContent=full;fin=1;dnextEl.classList.add('on')};
-  const step=()=>{if(i>=full.length){finish();return}const ch=full[i++];dtxEl.textContent=full.slice(0,i);if(/[A-Za-z0-9]/.test(ch))blip(who==='Flowey'&&mood==='evil'?'FloweyEvil':who);tm=setTimeout(step,/[.!?]/.test(ch)?140:ch===','?75:24)};
+  const step=()=>{if(i>=full.length){finish();return}const ch=full[i++];dtxEl.textContent=full.slice(0,i);if(/[A-Za-z0-9]/.test(ch))blip(who==='Flowey'&&mood==='evil'?'FloweyEvil':who);tm=setTimeout(step,/[.!?]/.test(ch)?130:ch===','?70:22)};
   const advance=()=>{if(!fin)finish();else{dlg.onclick=null;removeEventListener('keydown',onK);dnextEl.classList.remove('on');dlg.classList.remove('on');dlgActive=0;res()}};
   const onK=e=>{if(['Enter','Space','KeyZ'].includes(e.code)){e.preventDefault();e.stopPropagation();advance()}};
   dlg.onclick=e=>{e.stopPropagation();advance()};
@@ -2223,8 +2173,7 @@ async function u2Play(skipToRuins=false){
     const b=document.createElement('button');b.className='u2ch';
     b.innerHTML=`<img class="u2chh" src="${heartRed}" alt="">${label}`;
     b.onclick=e=>{e.stopPropagation();dchEl.innerHTML='';dlg.onclick=null;dlg.classList.remove('on');dlgActive=0;res(idx)};
-    b.onpointerenter=()=>blip('menu');
-    dchEl.appendChild(b);
+    b.onpointerenter=()=>blip('menu');dchEl.appendChild(b);
    });
   };
   const step=()=>{if(i>=full.length){showBtns();return}const ch=full[i++];dtxEl.textContent=full.slice(0,i);if(/[A-Za-z0-9]/.test(ch))blip(who);tm=setTimeout(step,18)};
@@ -2232,79 +2181,90 @@ async function u2Play(skipToRuins=false){
   step();
  });
 
+ const meleeDmg=()=>Math.round((8+st.lv*2.4+st.st.melee*5+st.st.wpn*3.5)*(0.9+Math.random()*0.22));
+ const skillMult=()=>1+(st.lv-1)*0.11+st.st.soul*0.18;
+ const dmgReduce=()=>Math.min(0.65,st.st.def*0.03);
+
  /* ==== HUD Sync ==== */
  const selSlot=i=>{selS=i;slotEls.forEach((s,idx)=>s.classList.toggle('sel',idx===i))};
+ const switchParty=(idx)=>{
+  if(PSTATE[idx].dead){u2Toast(`* ${PSTATE[idx].nm} recovers in ${Math.ceil(PSTATE[idx].rev)}s!`);return}
+  actIdx=idx;u2Toast(`* Switched to ${PSTATE[idx].nm} (${PSTATE[idx].role})!`);refreshHUD();
+ };
  const refreshSlots=()=>{
-  const so=st.soul?U2_SOULS[st.soul]:null;
-  slotEls[0].querySelector('.u2sn').textContent='COMBAT';
-  slotEls[0].querySelector('.u2sc').textContent='MELEE';
+  const so=U2_SOULS[st.soul]||U2_SOULS.original;
+  const nm=PSTATE[actIdx].nm;
+  slotEls[0].querySelector('.u2sn').textContent=nm==='Alif'?'BLASTER':nm==='Asma'?'DOUGH':nm==='Rayhun'?'FIST':'COMBAT';
+  slotEls[0].querySelector('.u2sc').textContent=PSTATE[actIdx].role.split('/')[0].toUpperCase();
   slotEls[0].classList.remove('lock');
   for(let i=0;i<4;i++){
-   const el=slotEls[i+1];
-   if(so){const sk=so.skills[i];el.classList.remove('lock');el.querySelector('.u2sn').textContent=sk.n;el.querySelector('.u2sc').textContent=`SOUL ${sk.k}`;el.querySelector('.u2sc').style.color=so.color}
-   else{el.classList.add('lock');el.querySelector('.u2sn').textContent='LOCKED';el.querySelector('.u2sc').textContent=`SOUL ${'ZXCV'[i]}`;el.querySelector('.u2sc').style.color='#888'}
+   const el=slotEls[i+1],sk=so.skills[i];
+   el.classList.remove('lock');el.querySelector('.u2sn').textContent=sk.n;
+   el.querySelector('.u2sc').textContent=`SOUL ${sk.k}`;el.querySelector('.u2sc').style.color=so.color;
   }
  };
  const refreshHUD=()=>{
+  const ap=PSTATE[actIdx];
+  hud.querySelector('#u2nm').textContent=ap.nm.toUpperCase();
   hud.querySelector('#u2lv').textContent=`LV ${st.lv}`;
   hud.querySelector('#u2gold').textContent=`${st.g} G`;
   const mh=maxHP(),ms=maxSP(),need=U2_EXP_NEED(st.lv);
-  hud.querySelector('#u2hpf').style.width=`${cl(hp/mh*100,0,100)}%`;
-  hud.querySelector('#u2hpt').textContent=`HP ${Math.ceil(hp)} / ${mh}`;
+  hud.querySelector('#u2hpf').style.width=`${cl(ap.hp/mh*100,0,100)}%`;
+  hud.querySelector('#u2hpt').textContent=`HP ${Math.ceil(ap.hp)} / ${mh}`;
   hud.querySelector('#u2spf').style.width=`${cl(sp/ms*100,0,100)}%`;
   hud.querySelector('#u2spt').textContent=`${Math.floor(sp)} / ${ms}`;
   hud.querySelector('#u2xpf').style.width=`${cl(st.xp/need*100,0,100)}%`;
   hud.querySelector('#u2xpt').textContent=`${st.xp} / ${need}`;
+  const ptEl=hud.querySelector('#u2party');ptEl.innerHTML='';
+  PSTATE.forEach((ps,i)=>{
+   const b=document.createElement('button');b.className='u2pbtn'+(i===actIdx?' act':'')+(ps.dead?' dead':'');
+   b.textContent=ps.dead?`${ps.nm} (${Math.ceil(ps.rev)}s)`:`${ps.nm}`;
+   b.onclick=e=>{e.stopPropagation();switchParty(i)};ptEl.appendChild(b);
+  });
+  const pieB=hud.querySelector('#u2piebtn');
+  if(st.pies>0){pieB.classList.add('on');pieB.textContent=`PIE (${st.pies})`}else pieB.classList.remove('on');
   const bst=hud.querySelector('#u2bstat');bst.textContent=st.pts>0?`[STAT] (+${st.pts})`:'[STAT]';bst.classList.toggle('alert',st.pts>0);
   const bx=hud.querySelector('#u2bexit');
-  if(st.done){bx.textContent='EXIT';bx.classList.remove('locked')}else{bx.textContent='🔒 EXIT';bx.classList.add('locked')}
+  if(!st.inHole){bx.textContent='🚀 LAB';bx.classList.remove('locked')}else if(st.done){bx.textContent='EXIT';bx.classList.remove('locked')}else{bx.textContent='🔒 EXIT';bx.classList.add('locked')}
   const qbox=hud.querySelector('#u2qbox');
-  if(st.q){const q=U2_QUESTS.find(x=>x.id===st.q);if(q){qbox.classList.add('on');const done=st.qp>=q.need;qbox.innerHTML=done?`<span class="qy">★ RETURN TO TORIEL!</span><br>${q.name} (${q.need}/${q.need})`:`<span class="qy">* QUEST:</span> ${q.name}<br>Progress: ${st.qp} / ${q.need}`}}
+  if(st.q){const q=U2_QUESTS.find(x=>x.id===st.q);if(q){qbox.classList.add('on');qbox.innerHTML=st.qp>=q.need?`<span class="qy">★ RETURN TO TORIEL!</span><br>${q.name} (${q.need}/${q.need})`:`<span class="qy">* QUEST:</span> ${q.name}<br>Progress: ${st.qp} / ${q.need}`}}
   else if(area==='ruins'&&st.lv<25){qbox.classList.add('on');qbox.innerHTML=`<span class="qy">* GOAL:</span> Reach LV 25 (${st.lv}/25)<br>Talk to TORIEL [!] for quests!`}
   else if(area==='ruins'&&!st.done){qbox.classList.add('on');qbox.innerHTML=`<span class="qy">* GOAL:</span> Visit TORIEL'S HOUSE<br>North past the Black Tree!`}
   else qbox.classList.remove('on');
-  const zNames={mt:'MOUNT VEYRA',cave:'MUSHROOM CAVERN',ruins:Ma.g.position.x>31?'SOUL GACHA SHRINE':Ma.g.position.z<-196?'BLACK TREE COURTYARD':Ma.g.position.z<-136?'RUINS: MOLDSMAL GARDEN':Ma.g.position.z<-74?'RUINS: WHIMSUN PASSAGE':Ma.g.position.z<-16?'RUINS: FROGGIT HALL':Ma.g.position.z<20?'RUINS: MAIN HALL':'RUINS: ENTRANCE',house:"TORIEL'S HOUSE",boss:'RUINS BASEMENT'};
-  hud.querySelector('#u2zone').textContent=zNames[area]||'THE RUINS';
-  // Update Toriel marker
-  if(area==='ruins'){
-   const q=st.q?U2_QUESTS.find(x=>x.id===st.q):null;
-   u.toriel.setMarker(q&&st.qp>=q.need?'?':'!');
-  }else if(area==='house'){
-   u.toriel.setMarker(st.lv>=25?'!':'...');
-  }else u.toriel.setMarker(null);
-  if(boss.active){
-   bossbar.classList.add('on');
-   bossbar.querySelector('#u2bossf').style.width=`${cl(boss.hp/boss.mhp*100,0,100)}%`;
-   bossbar.querySelector('#u2bosst').textContent=`${Math.max(0,Math.ceil(boss.hp))} / ${boss.mhp}`;
-  }else bossbar.classList.remove('on');
+  const mp=activeChar().g.position;
+  const zNames={mt:'MOUNT VEYRA',cave:'MUSHROOM CAVERN',ruins:mp.x>31?'SOUL GACHA SHRINE':mp.z<-196?'BLACK TREE COURTYARD':mp.z<-136?'RUINS: MOLDSMAL GARDEN':mp.z<-74?'RUINS: WHIMSUN PASSAGE':mp.z<-16?'RUINS: FROGGIT HALL':mp.z<20?'RUINS: MAIN HALL':'RUINS: ENTRANCE',house:mp.x<-18?"TORIEL'S HOME: BEDROOM":mp.x>18?"TORIEL'S HOME: KITCHEN":"TORIEL'S HOME",boss:mp.z>-12?'BASEMENT: DARK HALL':'BASEMENT: BOSS ARENA'};
+  const zn=zNames[area]||'THE RUINS';
+  hud.querySelector('#u2zone').textContent=zn;
+  if(roam)showAreaPop(zn);
+  if(area==='ruins'){const q=st.q?U2_QUESTS.find(x=>x.id===st.q):null;u.toriel.setMarker(q&&st.qp>=q.need?'?':'!')}
+  else if(area==='house'){u.toriel.setMarker('!')}
+  else u.toriel.setMarker(null);
+  if(boss.active){bossbar.classList.add('on');bossbar.querySelector('#u2bossf').style.width=`${cl(boss.hp/boss.mhp*100,0,100)}%`;bossbar.querySelector('#u2bosst').textContent=`${Math.max(0,Math.ceil(boss.hp))} / ${boss.mhp}`}
+  else bossbar.classList.remove('on');
   refreshSlots();
  };
  const gainRewards=(xpGain,gGain,pos)=>{
-  st.xp+=xpGain;st.g+=gGain;
-  if(pos)spawnFnum(pos,`+${xpGain}EXP +${gGain}G`,'#FFFF00');
-  let leveled=0;
-  while(st.xp>=U2_EXP_NEED(st.lv)){
-   st.xp-=U2_EXP_NEED(st.lv);st.lv++;st.pts+=3;leveled++;
-  }
-  if(leveled){hp=maxHP();sp=maxSP();tone(440,880,.35,'square',.13);u2Toast(`* LEVEL UP! LV ${st.lv} (+${leveled*3} STAT PTS)`,2600)}
+  st.xp+=xpGain;st.g+=gGain;if(pos)spawnFnum(pos,`+${xpGain}EXP +${gGain}G`,'#FFFF00');
+  let leveled=0;while(st.xp>=U2_EXP_NEED(st.lv)){st.xp-=U2_EXP_NEED(st.lv);st.lv++;st.pts+=3;leveled++}
+  if(leveled){PSTATE.forEach(ps=>{if(!ps.dead)ps.hp=maxHP()});sp=maxSP();tone(440,880,.35,'square',.13);u2Toast(`* LEVEL UP! LV ${st.lv} (+${leveled*3} STAT PTS)`,2600)}
   save();backup();refreshHUD();
  };
 
- /* ==== Modals: [STAT] Allocation & SOUL Gacha Shrine ==== */
+ /* ==== Modals: [STAT] & SOUL Gacha Shrine ==== */
  const openStatMenu=()=>{
   if(modalOpen||dlgActive||!roam)return;modalOpen=1;roam=0;
   const mc=modal.querySelector('#u2mcard');
   const draw=()=>{
-   const so=st.soul?U2_SOULS[st.soul]:null;
-   mc.innerHTML=`<h3>★ STATS &mdash; MAHUS (LV ${st.lv})</h3>
-    <div style="display:flex;justify-content:space-between;font-size:13px;color:#FFFF00"><span>POINTS: ${st.pts}</span><span>SOUL: ${so?so.name:'NONE'}</span></div>
-    ${[['melee','MELEE',`+${st.st.melee*5} Combat DMG`,'Increases [1] Combat punch & slash damage.'],
-       ['def','DEFENSE',`HP ${maxHP()} / -${Math.round(dmgReduce()*100)}% DMG`,'Increases Max HP and lowers monster damage.'],
-       ['wpn','WEAPON',`+${Math.round(st.st.wpn*3.5)} Strike DMG`,'Adds bonus sharpness to every melee combo.'],
-       ['soul','SOUL POWER',`x${skillMult().toFixed(2)} Skill / SP ${maxSP()}`,'Boosts SOUL skill power, heals & Max SP.']
+   const so=U2_SOULS[st.soul]||U2_SOULS.original;
+   mc.innerHTML=`<h3>★ STATS &mdash; ${PSTATE[actIdx].nm.toUpperCase()} (LV ${st.lv})</h3>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:#FFFF00"><span>POINTS: ${st.pts}</span><span>SOUL: ${so.name}</span></div>
+    ${[['melee','MELEE',`+${st.st.melee*5} Combat DMG`,'Increases [1] Combat damage.'],
+       ['def','DEFENSE',`HP ${maxHP()} / -${Math.round(dmgReduce()*100)}% DMG`,'Increases Max HP & lowers damage.'],
+       ['wpn','WEAPON',`+${Math.round(st.st.wpn*3.5)} Strike DMG`,'Bonus sharpness to melee strikes.'],
+       ['soul','SOUL POWER',`x${skillMult().toFixed(2)} Skill / SP ${maxSP()}`,'Boosts SOUL skills & Max SP.']
       ].map(([k,nm,val,desc])=>`<div class="u2srow"><span>${nm} : ${st.st[k]}</span><span style="color:#00FFFF">${val}</span><button class="u2btn" data-st="${k}" ${st.pts<=0?'disabled style="opacity:.4"':''}>+1</button><div class="u2sdesc">${desc}</div></div>`).join('')}
-    <div style="display:flex;justify-content:center;gap:12px;margin-top:6px"><button id="u2mclose" class="u2btn">CLOSE</button></div>`;
-   mc.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(st.pts<=0)return;const k=b.dataset.st;st.st[k]++;st.pts--;hp=Math.min(maxHP(),hp+(k==='def'?10:0));sp=Math.min(maxSP(),sp+(k==='soul'?12:0));blip('Toriel');save();refreshHUD();draw()});
+    <div style="display:flex;justify-content:center;margin-top:6px"><button id="u2mclose" class="u2btn">CLOSE</button></div>`;
+   mc.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(st.pts<=0)return;const k=b.dataset.st;st.st[k]++;st.pts--;PSTATE.forEach(ps=>{if(!ps.dead)ps.hp=Math.min(maxHP(),ps.hp+(k==='def'?10:0))});sp=Math.min(maxSP(),sp+(k==='soul'?12:0));blip('Toriel');save();refreshHUD();draw()});
    mc.querySelector('#u2mclose').onclick=()=>{modal.classList.remove('on');modalOpen=0;roam=1};
   };
   draw();modal.classList.add('on');
@@ -2312,107 +2272,94 @@ async function u2Play(skipToRuins=false){
  const openShrine=()=>{
   if(modalOpen||dlgActive||!roam)return;modalOpen=1;roam=0;
   const mc=modal.querySelector('#u2mcard');let rolling=0;
-  const renderMain=(msg='')=>{
-   const curSo=st.soul?U2_SOULS[st.soul]:null;
+  const renderMain=()=>{
+   const curSo=U2_SOULS[st.soul]||U2_SOULS.original;
    mc.innerHTML=`<h3>★ SOUL GACHA SHRINE ★</h3>
     <div id="u2spinbox">
-     <img id="u2spinhrt" src="${curSo?u2HeartDataUrl(curSo.color,curSo.rainbow):heartRed}" alt="SOUL">
-     <div id="u2spinlbl" style="font-size:15px;color:${curSo?curSo.color:'#FFFF00'}">${curSo?`${curSo.name} (${curSo.rarity})`:'NO SOUL EQUIPPED'}</div>
-     <div style="font-size:11px;color:#ccc;text-align:center">${msg||'Spend 250 G to summon a random SOUL power.'}</div>
+     <img id="u2spinhrt" src="${u2HeartDataUrl(curSo.color,curSo.rainbow)}" alt="SOUL">
+     <div id="u2spinlbl" style="font-size:15px;color:${curSo.color}">${curSo.name} (${curSo.rarity})</div>
+     <div style="font-size:11px;color:#ccc;text-align:center">Spend 250 G to roll a glowing SOUL power!</div>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:6px">
-     <span style="color:#FFFF00">GOLD: ${st.g} G</span>
-     <span style="color:#aaa">COMMON 50% | RARE 30% | LEG 15% | MYTH 5%</span>
-    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:6px"><span style="color:#FFFF00">GOLD: ${st.g} G</span><span style="color:#aaa">COMMON 50% | RARE 30% | LEG 15% | MYTH 5%</span></div>
     <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
      <button id="u2roll" class="u2btn" style="border-color:#FFFF00;color:#FFFF00">ROLL (250 G)</button>
      <button id="u2sclose" class="u2btn">CLOSE</button>
     </div>`;
    mc.querySelector('#u2sclose').onclick=()=>{if(rolling)return;modal.classList.remove('on');modalOpen=0;roam=1};
    mc.querySelector('#u2roll').onclick=async()=>{
-    if(rolling)return;
-    if(st.g<250){blip('FloweyEvil');mc.querySelector('#u2spinlbl').textContent='NOT ENOUGH GOLD!';mc.querySelector('#u2spinlbl').style.color='#ff6666';return}
+    if(rolling)return;if(st.g<250){blip('FloweyEvil');mc.querySelector('#u2spinlbl').textContent='NOT ENOUGH GOLD!';return}
     rolling=1;st.g-=250;save();refreshHUD();
-    const hImg=mc.querySelector('#u2spinhrt'),lbl=mc.querySelector('#u2spinlbl');
-    hImg.classList.add('spin');
-    // Spin animation cycling colors!
-    for(let i=0;i<18;i++){
-     const pick=U2_SOUL_LIST[i%U2_SOUL_LIST.length];
-     hImg.src=u2HeartDataUrl(pick.color,pick.rainbow);
-     lbl.textContent=pick.name;lbl.style.color=pick.color;
-     tone(280+i*28,340+i*30,.055,'square',.07);
-     await wait(55+i*10);
-    }
+    const hImg=mc.querySelector('#u2spinhrt'),lbl=mc.querySelector('#u2spinlbl');hImg.classList.add('spin');
+    for(let i=0;i<16;i++){const pick=U2_SOUL_ROLLS[i%U2_SOUL_ROLLS.length];hImg.src=u2HeartDataUrl(pick.color,pick.rainbow);lbl.textContent=pick.name;lbl.style.color=pick.color;tone(280+i*28,340+i*30,.055,'square',.07);await wait(55+i*9)}
     hImg.classList.remove('spin');
-    // Weighted roll
-    let r=Math.random()*100,win=U2_SOUL_LIST[0];
-    for(const so of U2_SOUL_LIST){if((r-=so.weight)<=0){win=so;break}}
-    hImg.src=u2HeartDataUrl(win.color,win.rainbow);
-    lbl.textContent=`★ ${win.name} [${win.rarity.toUpperCase()}] ★`;lbl.style.color=win.color;
+    let r=Math.random()*100,win=U2_SOUL_ROLLS[0];for(const so of U2_SOUL_ROLLS)if((r-=so.weight)<=0){win=so;break}
     tone(520,1040,.25,'triangle',.16);
-    const keepUI=!st.soul||st.soul===win.id;
     mc.innerHTML=`<h3 style="color:${win.color}">★ ${win.name} SOUL! ★</h3>
-     <div id="u2spinbox" style="border-color:${win.color}">
-      <img id="u2spinhrt" src="${u2HeartDataUrl(win.color,win.rainbow)}" alt="SOUL">
-      <div style="color:${win.color};font-size:15px">${win.rarity.toUpperCase()} &mdash; ${win.desc}</div>
-     </div>
-     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      ${win.skills.map(sk=>`<div style="border:2px solid #fff;padding:7px;font-size:10px"><b style="color:${win.color}">[${sk.k}] ${sk.n}</b><br>${sk.desc}</div>`).join('')}
-     </div>
-     <div style="display:flex;justify-content:center;gap:12px;margin-top:6px">
-      ${keepUI?`<button id="u2eq" class="u2btn" style="border-color:#FFFF00;color:#FFFF00">EQUIP!</button>`:`<button id="u2eq" class="u2btn" style="border-color:#FFFF00;color:#FFFF00">EQUIP ${win.name}</button><button id="u2kp" class="u2btn">KEEP ${U2_SOULS[st.soul].name}</button>`}
-     </div>`;
+     <div id="u2spinbox" style="border-color:${win.color}"><img id="u2spinhrt" src="${u2HeartDataUrl(win.color,win.rainbow)}" alt="SOUL"><div style="color:${win.color};font-size:15px">${win.rarity.toUpperCase()} &mdash; ${win.desc}</div></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${win.skills.map(sk=>`<div style="border:2px solid #fff;padding:7px;font-size:10px"><b style="color:${win.color}">[${sk.k}] ${sk.n}</b><br>${sk.desc}</div>`).join('')}</div>
+     <div style="display:flex;justify-content:center;gap:12px;margin-top:6px"><button id="u2eq" class="u2btn" style="border-color:#FFFF00;color:#FFFF00">EQUIP ${win.name}</button><button id="u2kp" class="u2btn">KEEP</button></div>`;
     mc.querySelector('#u2eq').onclick=()=>{st.soul=win.id;cds=[0,0,0,0];save();backup();refreshHUD();rolling=0;modal.classList.remove('on');modalOpen=0;roam=1;u2Toast(`* Equipped ${win.name} SOUL!`)};
-    const kp=mc.querySelector('#u2kp');if(kp)kp.onclick=()=>{rolling=0;modal.classList.remove('on');modalOpen=0;roam=1;u2Toast(`* Kept ${U2_SOULS[st.soul].name} SOUL.`)};
+    mc.querySelector('#u2kp').onclick=()=>{rolling=0;modal.classList.remove('on');modalOpen=0;roam=1};
    };
   };
   renderMain();modal.classList.add('on');
  };
 
- /* ==== Spawn Monsters in S.ruins ==== */
+ /* ==== Spawn Monsters (+75% HP & +20% DMG buff!) ==== */
  const initMonsters=()=>{
   monsters.forEach(m=>m.m.g.removeFromParent());monsters=[];
   const defs=[
-   // Froggits in Room 2 (z:-24..-68)
-   ...[-14,14,-6,8,0,-18,18].map((x,i)=>({type:'froggit',lv:1+(i%4),hp:52+(i%4)*8,xp:25,g:12,dmg:5,spd:4.4,home:V(x,0,-28-(i*5.8)%38)})),
-   // Whimsuns in Room 3 (z:-84..-128)
-   ...[-16,12,-8,6,18,-20,4,-2].map((x,i)=>({type:'whimsun',lv:10+(i%5),hp:135+(i%5)*16,xp:75,g:28,dmg:10,spd:4.8,home:V(x,0,-85-(i*6.2)%42)})),
-   // Moldsmals in Room 4 (z:-146..-190)
-   ...[-15,15,-8,9,0,-18,18,-4].map((x,i)=>({type:'moldsmal',lv:18+(i%6),hp:245+(i%6)*28,xp:140,g:45,dmg:15,spd:3.8,home:V(x,0,-148-(i*6.2)%38)})),
+   ...[-14,14,-6,8,0,-18,18].map((x,i)=>({type:'froggit',lv:1+(i%4),hp:Math.round((52+(i%4)*8)*1.75),xp:25,g:12,dmg:Math.round(5*1.2),spd:4.4,home:V(x,0,-28-(i*5.8)%38)})),
+   ...[-16,12,-8,6,18,-20,4,-2].map((x,i)=>({type:'whimsun',lv:10+(i%5),hp:Math.round((135+(i%5)*16)*1.75),xp:75,g:28,dmg:Math.round(10*1.2),spd:4.8,home:V(x,0,-85-(i*6.2)%42)})),
+   ...[-15,15,-8,9,0,-18,18,-4].map((x,i)=>({type:'moldsmal',lv:18+(i%6),hp:Math.round((245+(i%6)*28)*1.75),xp:140,g:45,dmg:Math.round(15*1.2),spd:3.8,home:V(x,0,-148-(i*6.2)%38)})),
   ];
   defs.forEach(d=>{
    const mod=u2MakeMob(d.type);mod.g.position.copy(d.home);mod.setHP(d.hp,d.hp,d.lv);u.rn.add(mod.g);
-   monsters.push({type:d.type,m:mod,lv:d.lv,hp:d.hp,mhp:d.hp,xp:d.xp,g:d.g,dmg:d.dmg,spd:d.spd,home:d.home.clone(),dead:0,resp:0,acd:rnd(.6,1.8),slow:0,flash:0,hop:rnd(0,6.28)});
+   monsters.push({type:d.type,m:mod,lv:d.lv,hp:d.hp,mhp:d.hp,xp:d.xp,g:d.g,dmg:d.dmg,spd:d.spd,home:d.home.clone(),dead:0,resp:0,acd:rnd(.6,1.8),slow:0,hop:rnd(0,6.28)});
   });
  };
 
- /* ==== VFX & Damage Helpers ==== */
+ /* ==== Pooled/Disposed VFX + Sparkles (Zero Memory Leak / Zero Crash!) ==== */
+ const sharedRingGeo=new T.RingGeometry(.5,1.0,22),sharedSlashGeo=new T.RingGeometry(1.4,2.8,18,1,-1.1,2.2),sharedSphGeo=new T.SphereGeometry(.38,8,6),sharedSparkGeo=new T.OctahedronGeometry(.16);
+ const spawnSparkles=(pos,col,cnt=8)=>{
+  for(let i=0;i<cnt;i++){
+   const mat=new T.MeshBasicMaterial({color:col,transparent:true,opacity:1});
+   const spk=mesh(sharedSparkGeo,mat,pos.x+rnd(-1.2,1.2),rnd(.7,2.4),pos.z+rnd(-1.2,1.2),S[cur]);spk.castShadow=false;
+   const vx=rnd(-4,4),vy=rnd(2,6),vz=rnd(-4,4);
+   vfx.push({o:spk,t:0,d:.42,upd(p){spk.position.x+=vx*.016;spk.position.y+=vy*.016;spk.position.z+=vz*.016;spk.rotation.y+=.25;mat.opacity=1-p},disp(){mat.dispose()}});
+  }
+ };
  const spawnRing=(pos,rad,col,dur=.4)=>{
-  const rm=mesh(new T.RingGeometry(rad*.2,rad*.35,24),new T.MeshBasicMaterial({color:col,side:T.DoubleSide,transparent:true,opacity:.9,depthWrite:false}),pos.x,.25,pos.z,S[cur]);rm.rotation.x=-Math.PI/2;
-  vfx.push({o:rm,t:0,d:dur,upd(p){const s=1+p*2.2;rm.scale.set(s,s,1);rm.material.opacity=1-p}});
+  const mat=new T.MeshBasicMaterial({color:col,side:T.DoubleSide,transparent:true,opacity:.9,depthWrite:false});
+  const rm=mesh(sharedRingGeo,mat,pos.x,.25,pos.z,S[cur]);rm.rotation.x=-Math.PI/2;rm.castShadow=false;
+  vfx.push({o:rm,t:0,d:dur,upd(p){const s=rad*(.35+p*1.1);rm.scale.set(s,s,1);mat.opacity=1-p},disp(){mat.dispose()}});
  };
  const spawnSlash=(pos,yaw,col,sc0=1)=>{
-  const arc=mesh(new T.RingGeometry(1.4*sc0,2.8*sc0,18,1,-1.1,2.2),new T.MeshBasicMaterial({color:col,side:T.DoubleSide,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false}),pos.x,1.55,pos.z,S[cur]);
-  arc.rotation.x=-Math.PI/2;arc.rotation.z=-yaw+Math.PI/2;
-  vfx.push({o:arc,t:0,d:.26,upd(p){arc.scale.setScalar(1+p*.6);arc.material.opacity=1-p}});
+  const mat=new T.MeshBasicMaterial({color:col,side:T.DoubleSide,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false});
+  const arc=mesh(sharedSlashGeo,mat,pos.x,1.55,pos.z,S[cur]);arc.rotation.x=-Math.PI/2;arc.rotation.z=-yaw+Math.PI/2;arc.castShadow=false;
+  vfx.push({o:arc,t:0,d:.26,upd(p){arc.scale.setScalar(sc0*(1+p*.6));mat.opacity=1-p},disp(){mat.dispose()}});
+  spawnSparkles(pos,col,5);
  };
  const spawnBeam=(origin,yaw,len,col,rb=0)=>{
   const g=new T.Group();g.position.set(origin.x,1.65,origin.z);g.rotation.y=yaw;S[cur].add(g);
-  const core=mesh(new T.CylinderGeometry(.55,.85,len,12),new T.MeshBasicMaterial({color:rb?'#ff2244':col,transparent:true,opacity:.92}),0,0,len/2,g);core.rotation.x=Math.PI/2;
-  const outer=mesh(new T.CylinderGeometry(1.05,1.45,len,12),new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false}),0,0,len/2,g);outer.rotation.x=Math.PI/2;
-  vfx.push({o:g,t:0,d:.55,upd(p){const s=1-p*.65;g.scale.set(s,s,1);core.material.opacity=(1-p)*.95;if(rb)core.material.color.setHSL((p*3)%1,1,.55)}});
+  const cGeo=new T.CylinderGeometry(.55,.85,len,10),cMat=new T.MeshBasicMaterial({color:rb?'#ff2244':col,transparent:true,opacity:.92});
+  const core=mesh(cGeo,cMat,0,0,len/2,g);core.rotation.x=Math.PI/2;core.castShadow=false;
+  vfx.push({o:g,t:0,d:.52,upd(p){const s=1-p*.65;g.scale.set(s,s,1);cMat.opacity=(1-p)*.95;if(rb)cMat.color.setHSL((p*3)%1,1,.55)},disp(){cGeo.dispose();cMat.dispose()}});
+  spawnSparkles(origin,col,10);
  };
  const hitTarget=(tgt,amt,col='#FFFF00',slowT=0)=>{
   if(tgt==='boss'){
    if(!boss.active||boss.defeated)return;
+   if(boss.shield>0){spawnFnum(u.toriel.g.position,'BLOCKED!','#FF8800');return}
    boss.hp-=amt;spawnFnum(u.toriel.g.position,`-${amt}`,col);tone(220,100,.09,'square',.1);
+   if(boss.hp<=boss.mhp*0.5&&!boss.ultUsed){boss.ultUsed=1;boss.pat=99;boss.timer=0.1}
    if(boss.hp<=0){boss.hp=0;boss.defeated=1;onBossDefeated()}
    return;
   }
-  if(tgt.dead)return;
-  tgt.hp-=amt;tgt.flash=.15;if(slowT)tgt.slow=Math.max(tgt.slow,slowT);
-  const p=tgt.m.g.position,mp=Ma.g.position,dx=p.x-mp.x,dz=p.z-mp.z,d=Math.hypot(dx,dz)||1;
-  p.x+=dx/d*1.1;p.z+=dz/d*1.1;
+  if(!tgt||tgt.dead)return;
+  tgt.hp-=amt;if(slowT)tgt.slow=Math.max(tgt.slow,slowT);
+  const p=tgt.m.g.position,mp=activeChar().g.position,dx=p.x-mp.x,dz=p.z-mp.z,d=Math.hypot(dx,dz)||1;
+  p.x+=dx/d*1.0;p.z+=dz/d*1.0;
   tgt.m.setHP(tgt.hp,tgt.mhp,tgt.lv);
   spawnFnum(p,`-${amt}`,col);tone(240,120,.08,'square',.08);
   if(tgt.hp<=0){
@@ -2422,115 +2369,143 @@ async function u2Play(skipToRuins=false){
   }
  };
  const aoeHit=(center,rad,amt,col,slowT=0,pull=0)=>{
-  if(area==='boss'&&boss.active&&Math.hypot(u.toriel.g.position.x-center.x,u.toriel.g.position.z-center.z)<=rad+1.8)hitTarget('boss',amt,col,slowT);
+  if(area==='boss'&&boss.active&&Math.hypot(u.toriel.g.position.x-center.x,u.toriel.g.position.z-center.z)<=rad+2.0)hitTarget('boss',amt,col,slowT);
   if(area!=='ruins')return;
   monsters.forEach(m=>{if(m.dead)return;const p=m.m.g.position,d=Math.hypot(p.x-center.x,p.z-center.z);if(d<=rad){if(pull&&d>1){p.x+=(center.x-p.x)*.6;p.z+=(center.z-p.z)*.6}hitTarget(m,amt,col,slowT)}});
  };
  const doCombat=()=>{
   if(!roam||modalOpen||dlgActive||atkCD>0)return;
-  atkCD=.34;combo=(combo+1)%3;Ma.u.at=.42;
-  const col=combo===2?'#FFFF00':'#ff4455',yaw=Ma.g.rotation.y,p=Ma.g.position;
+  const ac0=activeChar(),ap=PSTATE[actIdx];if(ap.dead)return;
+  atkCD=.32;combo=(combo+1)%3;ac0.u.at=.40;
+  const p=ac0.g.position,yaw=ac0.g.rotation.y,col=combo===2?'#FFFF00':'#ff4455';
+  if(ap.nm==='Alif'){ // Blaster shot!
+   const bm=new T.MeshBasicMaterial({color:'#66ccff'});const o=mesh(sharedSphGeo,bm,p.x,1.7,p.z,S[cur]);o.castShadow=false;
+   projs.push({o,bm,dx:Math.sin(yaw),dz:Math.cos(yaw),sp:26,life:.9,dmg:meleeDmg(),col:'#66ccff'});tone(680,320,.1,'square',.09);return;
+  }
   spawnSlash(p,yaw,col,combo===2?1.25:1.0);tone(combo===2?520:360,140,.1,'sawtooth',.09);
-  const cx=p.x+Math.sin(yaw)*2.5,cz=p.z+Math.cos(yaw)*2.5;
-  aoeHit(V(cx,0,cz),3.8,Math.round(meleeDmg()*(combo===2?1.35:1)),col);
+  aoeHit(V(p.x+Math.sin(yaw)*2.5,0,p.z+Math.cos(yaw)*2.5),3.9,Math.round(meleeDmg()*(combo===2?1.35:1)),col);
  };
  const doSkill=(idx)=>{
   if(!roam||modalOpen||dlgActive)return;
-  const so=st.soul?U2_SOULS[st.soul]:null;
-  if(!so){u2Toast('* Visit the SOUL Gacha Shrine to unlock SOUL skills!');return}
-  const sk=so.skills[idx];if(!sk||cds[idx]>0)return;
+  const so=U2_SOULS[st.soul]||U2_SOULS.original,sk=so.skills[idx];
+  if(!sk||cds[idx]>0)return;
   if(sp<sk.sp){u2Toast('* Not enough SOUL Energy!');return}
-  sp-=sk.sp;cds[idx]=sk.cd;Ma.u.at=.48;
-  const p=Ma.g.position,yaw=Ma.g.rotation.y,fx=Math.sin(yaw),fz=Math.cos(yaw);
-  const dmg=Math.round(sk.dmg*22*skillMult());
-  const col=so.color;
+  sp-=sk.sp;cds[idx]=sk.cd;const ac0=activeChar();ac0.u.at=.46;
+  const p=ac0.g.position,yaw=ac0.g.rotation.y,fx=Math.sin(yaw),fz=Math.cos(yaw);
+  const dmg=Math.round(sk.dmg*22*skillMult()),col=so.color;
   if(sk.ty==='slash'||sk.ty==='dual'||sk.ty==='flurry'){
    const hits=sk.ty==='flurry'?4:sk.ty==='dual'?2:1;
-   for(let i=0;i<hits;i++){setTimeout(()=>{if(!U2ON)return;spawnSlash(p,yaw+(i%2?-.35:.35),sk.rb?['#ff2244','#ff8800','#ffff00','#00ff66','#00ffff'][i%5]:col,1.35);aoeHit(V(p.x+fx*3.6,0,p.z+fz*3.6),sk.r,Math.round(dmg/hits*(hits>1?1.35:1)),col)},i*95)}
+   for(let i=0;i<hits;i++)setTimeout(()=>{if(!U2ON)return;spawnSlash(p,yaw+(i%2?-.35:.35),sk.rb?['#ff2244','#ff8800','#ffff00','#00ff66','#00ffff'][i%5]:col,1.35);aoeHit(V(p.x+fx*3.6,0,p.z+fz*3.6),sk.r,Math.round(dmg/hits*(hits>1?1.35:1)),col)},i*90);
    tone(620,260,.2,'sawtooth',.12);
   }else if(sk.ty==='slam'||sk.ty==='pull'||sk.ty==='ring'||sk.ty==='meteor'){
    const cPos=V(p.x+fx*(sk.ty==='dash'?4:2),0,p.z+fz*(sk.ty==='dash'?4:2));
-   spawnRing(cPos,sk.r*.65,col,.5);if(sk.ty==='meteor')for(let i=0;i<3;i++)setTimeout(()=>spawnRing(V(cPos.x+rnd(-3,3),0,cPos.z+rnd(-3,3)),3.4,'#ff8800',.4),i*120);
-   aoeHit(cPos,sk.r,dmg,col,sk.slow||0,sk.ty==='pull'?1:0);SH=.25;tone(180,45,.28,'triangle',.16);
+   spawnRing(cPos,sk.r*.65,col,.5);spawnSparkles(cPos,col,10);
+   aoeHit(cPos,sk.r,dmg,col,sk.slow||0,sk.ty==='pull'?1:0);SH=.22;tone(180,45,.28,'triangle',.16);
   }else if(sk.ty==='punch'||sk.ty==='dash'){
    if(sk.ty==='dash'){p.x+=fx*5;p.z+=fz*5;clampPlayer()}
-   spawnRing(V(p.x+fx*2.8,0,p.z+fz*2.8),3.2,col,.35);aoeHit(V(p.x+fx*2.8,0,p.z+fz*2.8),sk.r,dmg,col);SH=.28;tone(220,55,.22,'square',.14);
+   spawnRing(V(p.x+fx*2.8,0,p.z+fz*2.8),3.2,col,.35);spawnSparkles(p,col,8);aoeHit(V(p.x+fx*2.8,0,p.z+fz*2.8),sk.r,dmg,col);SH=.24;tone(220,55,.22,'square',.14);
   }else if(sk.ty==='shot'){
    const cnt=sk.cnt||1;
    for(let i=0;i<cnt;i++){
     const ang=yaw+(cnt>1?(i/(cnt-1)-.5)*.65:0);
     const sc0=sk.rb?['#ff2244','#ff8800','#ffff00','#00ff66','#00ffff','#6688ff','#ff55ff'][i%7]:col;
-    const o=mesh(new T.SphereGeometry(.46,8,6),new T.MeshBasicMaterial({color:sc0}),p.x,1.8,p.z,S[cur]);
-    projs.push({o,dx:Math.sin(ang),dz:Math.cos(ang),sp:28,life:1.1,dmg,col:sc0,pierce:sk.pierce||0});
+    const bm=new T.MeshBasicMaterial({color:sc0});const o=mesh(sharedSphGeo,bm,p.x,1.8,p.z,S[cur]);o.castShadow=false;
+    projs.push({o,bm,dx:Math.sin(ang),dz:Math.cos(ang),sp:28,life:1.05,dmg,col:sc0,pierce:sk.pierce||0});
    }
-   tone(760,420,.14,'square',.1);
+   spawnSparkles(p,col,6);tone(760,420,.14,'square',.1);
   }else if(sk.ty==='heal'||sk.ty==='shield'||sk.ty==='healring'){
-   const heal=Math.round(maxHP()*(sk.amt||0));if(heal){hp=Math.min(maxHP(),hp+heal);spawnFnum(p,`+${heal} HP`,'#00FF66')}
+   const heal=Math.round(maxHP()*(sk.amt||0));if(heal){PSTATE[actIdx].hp=Math.min(maxHP(),PSTATE[actIdx].hp+heal);spawnFnum(p,`+${heal} HP`,'#00FF66')}
    if(sk.dur)shieldT=sk.dur;
-   spawnRing(p,sk.r||5.5,sk.rb?'#ff44ff':'#00FF66',.55);
+   spawnRing(p,sk.r||5.5,sk.rb?'#ff44ff':'#00FF66',.55);spawnSparkles(p,'#00FF66',10);
    if(dmg)aoeHit(p,sk.r||7,dmg,sk.rb?'#00ffff':'#00FF66');
    tone(440,880,.28,'triangle',.12);
   }else if(sk.ty==='beam'){
-   spawnBeam(p,yaw,sk.r,col,sk.rb);SH=.38;tone(300,1200,.4,'sawtooth',.14);
-   // Hits everything along forward corridor
+   spawnBeam(p,yaw,sk.r,col,sk.rb);SH=.35;tone(300,1200,.4,'sawtooth',.14);
    const checkBeam=tgt=>{const q=tgt==='boss'?u.toriel.g.position:tgt.m.g.position;const rx=q.x-p.x,rz=q.z-p.z,proj=rx*fx+rz*fz,perp=Math.abs(rx*fz-rz*fx);return proj>0&&proj<=sk.r&&perp<=3.2};
-   for(let t0=0;t0<3;t0++)setTimeout(()=>{if(!U2ON)return;if(area==='boss'&&boss.active&&checkBeam('boss'))hitTarget('boss',Math.round(dmg/3),col);if(area==='ruins')monsters.forEach(m=>{if(!m.dead&&checkBeam(m))hitTarget(m,Math.round(dmg/3),col)})},t0*120);
+   for(let t0=0;t0<3;t0++)setTimeout(()=>{if(!U2ON)return;if(area==='boss'&&boss.active&&checkBeam('boss'))hitTarget('boss',Math.round(dmg/3),col);if(area==='ruins')monsters.forEach(m=>{if(!m.dead&&checkBeam(m))hitTarget(m,Math.round(dmg/3),col)})},t0*115);
   }
   refreshHUD();
  };
 
- /* ==== Movement Bounds (player collides, CAMERA NEVER locks!) ==== */
+ /* ==== Damage & Party Wipe -> Universe 1 DEATH Sound + Game Over Screen! ==== */
+ const damageActive=(rawDmg)=>{
+  if(hitCD>0||!roam)return;hitCD=.65;
+  const ap=PSTATE[actIdx],mult=shieldT>0?.25:1,dmg=Math.max(1,Math.round(rawDmg*(1-dmgReduce())*mult));
+  ap.hp=Math.max(0,ap.hp-dmg);spawnFnum(ap.c.g.position,`-${dmg}`,'#FF0000');SH=.28;tone(150,55,.16,'sawtooth',.14);
+  if(ap.hp<=0){
+   ap.dead=1;ap.rev=60;ap.c.u.lie=1;ap.c.sv=0;
+   const alive=PSTATE.findIndex(ps=>!ps.dead);
+   if(alive>=0){actIdx=alive;u2Toast(`* ${ap.nm} fell! Switched to ${PSTATE[alive].nm} (60s revive)`,2600)}
+   else triggerGameOver();
+  }
+  refreshHUD();
+ };
+ const shatterWhiteHeart=async()=>{
+  const dh=$('#dh'),x=dh.getContext('2d'),a=new Audio(DEATH);
+  a.volume=SV.set.sfx;a.muted=SV.set.sfx==0;a.play().catch(()=>{});dh.style.display='block';
+  const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'],U=22,ox=11,oy=12,t0=performance.now(),sh=[];let burst=0;
+  await new Promise(done=>{const dr=()=>{const el=performance.now()-t0,t=el/1000;x.clearRect(0,0,220,200);
+   if(t<2.2){const cr=t>=1.1;rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch=='#'){x.fillStyle='#ffffff';x.fillRect(ox+xx*U+(cr?(xx<4.5?-4:4):0),oy+yy*U,U-1,U-1)}}));
+    if(cr){x.strokeStyle='#000';x.lineWidth=4;x.beginPath();x.moveTo(110,oy);x.lineTo(104,oy+50);x.lineTo(116,oy+90);x.lineTo(110,oy+170);x.stroke()}
+   }else{if(!burst){burst=1;rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch=='#')sh.push({x:ox+xx*U,y:oy+yy*U,vx:(xx-4)*42+rnd(-28,28),vy:rnd(-210,-40),a:1})}))}
+    sh.forEach(s=>{s.vy+=600*.016;s.x+=s.vx*.016;s.y+=s.vy*.016;s.a=Math.max(0,s.a-.014);x.globalAlpha=s.a;x.fillStyle='#fff';x.fillRect(s.x,s.y,10,10)});x.globalAlpha=1}
+   if(el>3800)return done();requestAnimationFrame(dr)};dr()});
+  try{a.pause()}catch(e){}dh.style.display='none';
+ };
+ const triggerGameOver=async()=>{
+  roam=0;hud.classList.remove('show');u2MusicStop();
+  eProjs.forEach(p=>p.o.removeFromParent());eProjs.length=0;
+  goEl.classList.add('on');
+  const cvG=goEl.querySelector('#u2gocv'),gx=cvG.getContext('2d'),txtG=goEl.querySelector('#u2gotxt'),btnG=goEl.querySelector('#u2gocont');
+  btnG.style.display='none';txtG.textContent='';
+  const a=new Audio(DEATH);a.volume=SV.set.sfx;a.muted=SV.set.sfx==0;a.play().catch(()=>{});
+  const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'],U=22,ox=11,oy=12,t0=performance.now(),sh=[];let burst=0;
+  await new Promise(done=>{const dr=()=>{const el=performance.now()-t0,t=el/1000;gx.clearRect(0,0,220,200);
+   if(t<2.2){const cr=t>=1.1;rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch=='#'){gx.fillStyle='#FF0000';gx.fillRect(ox+xx*U+(cr?(xx<4.5?-4:4):0),oy+yy*U,U-1,U-1)}}));
+    if(cr){gx.strokeStyle='#000';gx.lineWidth=4;gx.beginPath();gx.moveTo(110,oy);gx.lineTo(104,oy+50);gx.lineTo(116,oy+90);gx.lineTo(110,oy+170);gx.stroke()}
+   }else{if(!burst){burst=1;rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch=='#')sh.push({x:ox+xx*U,y:oy+yy*U,vx:(xx-4)*42+rnd(-28,28),vy:rnd(-210,-40),a:1})}))}
+    sh.forEach(s=>{s.vy+=600*.016;s.x+=s.vx*.016;s.y+=s.vy*.016;s.a=Math.max(0,s.a-.014);gx.globalAlpha=s.a;gx.fillStyle='#FF0000';gx.fillRect(s.x,s.y,10,10)});gx.globalAlpha=1}
+   if(el>3500)return done();requestAnimationFrame(dr)};dr()});
+  for(const line of ['Do not give up..','Guys!','Stay in character!']){txtG.textContent=line;blip('Toriel');await wait(1200)}
+  btnG.style.display='inline-flex';
+  await new Promise(res=>{btnG.onclick=()=>{try{a.pause()}catch(e){}goEl.classList.remove('on');res()}});
+  PSTATE.forEach(ps=>{ps.dead=0;ps.rev=0;ps.hp=maxHP();ps.c.u.lie=0});actIdx=0;sp=maxSP();
+  if(area==='boss'){goScene(u.bs,'boss',0,-24,Math.PI);boss.timer=2.0}else{goScene(u.rn,'ruins',0,12,Math.PI);u2MusicStart()}
+  u2CamFollow(1);hud.classList.add('show');roam=1;refreshHUD();
+ };
+
+ /* ==== Movement Bounds ==== */
  const clampPlayer=()=>{
-  const p=Ma.g.position;
+  const p=activeChar().g.position;
   if(area==='mt'){
    for(const [x,z,r] of u.OBS){const d=Math.hypot(p.x-x,p.z-z),min=r+.65;if(d<min&&d>0){p.x=x+(p.x-x)/d*min;p.z=z+(p.z-z)/d*min}}
    const d=Math.hypot(p.x,p.z);if(d>35){p.x*=35/d;p.z*=35/d}
   }else if(area==='cave'){p.x=cl(p.x,-13.2,13.2);p.z=cl(p.z,-31.5,13.2)}
   else if(area==='ruins'){
-   // Keep inside union of rooms
    let inside=false;for(const [a,b,c0,d0] of u.RROOMS)if(p.x>=a&&p.x<=b&&p.z>=c0&&p.z<=d0){inside=true;break}
-   if(!inside){
-    let bestD=1e9,bx=p.x,bz=p.z;
-    for(const [a,b,c0,d0] of u.RROOMS){const cx=cl(p.x,a,b),cz=cl(p.z,c0,d0),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bestD){bestD=dd;bx=cx;bz=cz}}
-    p.x=bx;p.z=bz;
-   }
-   for(const [a,b,c0,d0] of u.RCOLS){
-    const pad0=.75;if(p.x>a-pad0&&p.x<b+pad0&&p.z>c0-pad0&&p.z<d0+pad0){
-     const dl=Math.abs(p.x-(a-pad0)),dr=Math.abs((b+pad0)-p.x),dt0=Math.abs(p.z-(c0-pad0)),db=Math.abs((d0+pad0)-p.z),mn=Math.min(dl,dr,dt0,db);
-     if(mn===dl)p.x=a-pad0;else if(mn===dr)p.x=b+pad0;else if(mn===dt0)p.z=c0-pad0;else p.z=d0+pad0;
-    }
-   }
-  }else if(area==='house'){
-   p.x=cl(p.x,-16.2,16.2);p.z=cl(p.z,-10.2,12.8);
-  }else if(area==='boss'){
-   p.x=cl(p.x,-22.2,22.2);p.z=cl(p.z,-21.5,22.2);
-  }
+   if(!inside){let bestD=1e9,bx=p.x,bz=p.z;for(const [a,b,c0,d0] of u.RROOMS){const cx=cl(p.x,a,b),cz=cl(p.z,c0,d0),dd=Math.hypot(p.x-cx,p.z-cz);if(dd<bestD){bestD=dd;bx=cx;bz=cz}}p.x=bx;p.z=bz}
+   for(const [a,b,c0,d0] of u.RCOLS){const pad0=.75;if(p.x>a-pad0&&p.x<b+pad0&&p.z>c0-pad0&&p.z<d0+pad0){const dl=Math.abs(p.x-(a-pad0)),dr=Math.abs((b+pad0)-p.x),dt0=Math.abs(p.z-(c0-pad0)),db=Math.abs((d0+pad0)-p.z),mn=Math.min(dl,dr,dt0,db);if(mn===dl)p.x=a-pad0;else if(mn===dr)p.x=b+pad0;else if(mn===dt0)p.z=c0-pad0;else p.z=d0+pad0}}
+  }else if(area==='house'){p.x=cl(p.x,-43.5,43.5);p.z=cl(p.z,-12.5,12.8)}
+  else if(area==='boss'){if(p.z>-15){p.x=cl(p.x,-7.0,7.0);p.z=cl(p.z,-15,62)}else{p.x=cl(p.x,-24.5,24.5);p.z=cl(p.z,-72,-15)}}
  };
 
- /* ==== Camera Follow (full 360 yaw, look UP/DOWN pitch, zoom IN/OUT, never blocked!) ==== */
  const u2CamFollow=(snap=0)=>{
-  const p=Ma.g.position;
+  const p=activeChar().g.position;
   U2CAM.d+=(U2CAM.dd-U2CAM.d)*(snap?1:.18);
-  const tgt=V(p.x,p.y+2.25,p.z);
-  const cp=Math.cos(U2CAM.pit),sp0=Math.sin(U2CAM.pit);
-  let cx=tgt.x+Math.sin(U2CAM.yaw)*cp*U2CAM.d;
-  let cz=tgt.z+Math.cos(U2CAM.yaw)*cp*U2CAM.d;
-  let cy=tgt.y+sp0*U2CAM.d;
-  let ly=tgt.y;
-  // When looking UP (negative pit), keep camera just above floor and tilt look target upward!
+  const tgt=V(p.x,p.y+2.25,p.z),cp=Math.cos(U2CAM.pit),sp0=Math.sin(U2CAM.pit);
+  let cx=tgt.x+Math.sin(U2CAM.yaw)*cp*U2CAM.d,cz=tgt.z+Math.cos(U2CAM.yaw)*cp*U2CAM.d,cy=tgt.y+sp0*U2CAM.d,ly=tgt.y;
   if(cy<0.65){ly+=0.65-cy;cy=0.65}
   CC.p.set(cx,cy,cz);CC.l.set(tgt.x,ly,tgt.z);CC.k=snap?100:18;
   if(snap){cam.position.copy(CC.p);CC.cl.copy(CC.l)}
  };
 
- /* ==== Input Handlers (robust multi-touch + mouse drag + wheel + keyboard!) ==== */
+ /* ==== Simultaneous Joystick + Camera Multi-Touch (window listeners, zero pointer-capture lock!) ==== */
  const u2Ptrs=new Map();let joyId=null,joyOx=0,joyOy=0;
  const pad=mkEl('div','','position:fixed;inset:0;z-index:4;touch-action:none;pointer-events:auto');
  const clearPtrs=()=>{u2Ptrs.clear();joyId=null;J.x=J.y=0;joyEl.style.display='none'};
  pad.addEventListener('contextmenu',e=>e.preventDefault());
  pad.addEventListener('pointerdown',e=>{
   if(modalOpen||dlgActive)return;
-  try{pad.setPointerCapture(e.pointerId)}catch(err){}
   if(e.pointerType==='touch'&&e.clientX<innerWidth*0.42&&joyId===null&&roam){
    joyId=e.pointerId;joyOx=e.clientX;joyOy=e.clientY;
    joyEl.style.display='block';joyEl.style.left=e.clientX+'px';joyEl.style.top=e.clientY+'px';
@@ -2538,39 +2513,33 @@ async function u2Play(skipToRuins=false){
    u2Ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   }
  });
- pad.addEventListener('pointermove',e=>{
+ const onWinMove=e=>{
+  if(!U2ON)return;
   if(e.pointerId===joyId){
-   J.x=cl((e.clientX-joyOx)/48,-1,1);J.y=cl((e.clientY-joyOy)/48,-1,1);
+   J.x=cl((e.clientX-joyOx)/46,-1,1);J.y=cl((e.clientY-joyOy)/46,-1,1);
    joyK.style.transform=`translate(${J.x*26}px,${J.y*26}px)`;
    return;
   }
   const prev=u2Ptrs.get(e.pointerId);if(!prev)return;
   if(u2Ptrs.size>=2){
    const other=[...u2Ptrs.entries()].find(([id])=>id!==e.pointerId);
-   if(other){
-    const d0=Math.hypot(prev.x-other[1].x,prev.y-other[1].y),d1=Math.hypot(e.clientX-other[1].x,e.clientY-other[1].y);
-    if(d0>5&&d1>5)U2CAM.dd=cl(U2CAM.dd*(d0/d1),3.5,42);
-   }
+   if(other){const d0=Math.hypot(prev.x-other[1].x,prev.y-other[1].y),d1=Math.hypot(e.clientX-other[1].x,e.clientY-other[1].y);if(d0>5&&d1>5)U2CAM.dd=cl(U2CAM.dd*(d0/d1),3.5,42)}
   }else{
-   const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
-   if(dodgeMode){Ma.g.position.x=cl(Ma.g.position.x+dx*0.04,-7.5,7.5);}
-   else{U2CAM.yaw-=dx*0.0068;U2CAM.pit=cl(U2CAM.pit+dy*0.0058,-0.45,1.38);}
+   U2CAM.yaw-=(e.clientX-prev.x)*0.0068;
+   U2CAM.pit=cl(U2CAM.pit+(e.clientY-prev.y)*0.0058,-0.45,1.38);
   }
   prev.x=e.clientX;prev.y=e.clientY;
- });
- const onPtrEnd=e=>{
+ };
+ const onWinUp=e=>{
   if(e.pointerId===joyId){joyId=null;J.x=J.y=0;joyEl.style.display='none';joyK.style.transform=''}
   u2Ptrs.delete(e.pointerId);
  };
- pad.addEventListener('pointerup',onPtrEnd);pad.addEventListener('pointercancel',onPtrEnd);pad.addEventListener('lostpointercapture',onPtrEnd);
+ addEventListener('pointermove',onWinMove);addEventListener('pointerup',onWinUp);addEventListener('pointercancel',onWinUp);
  const onWheel=e=>{if(!U2ON||modalOpen)return;U2CAM.dd=cl(U2CAM.dd*(1+Math.sign(e.deltaY)*0.11),3.5,42)};
- const onBlur=()=>clearPtrs();
- addEventListener('wheel',onWheel,{passive:true});
- addEventListener('blur',onBlur);
+ addEventListener('wheel',onWheel,{passive:true});addEventListener('blur',clearPtrs);
 
  const onU2Key=e=>{
-  if(!U2ON||dlgActive||modalOpen)return;
-  const c=e.code;
+  if(!U2ON||dlgActive||modalOpen)return;const c=e.code;
   if(c==='KeyE'){e.preventDefault();tryInteract()}
   else if(c==='Digit1'){selSlot(0);doCombat()}
   else if(c==='Digit2'||c==='KeyZ'){selSlot(1);doSkill(0)}
@@ -2585,26 +2554,25 @@ async function u2Play(skipToRuins=false){
  };
  addEventListener('keydown',onU2Key);
 
- /* ==== HUD Button Bindings ==== */
  hud.querySelector('#u2bstat').onclick=e=>{e.stopPropagation();openStatMenu()};
  hud.querySelector('#u2bmus').onclick=e=>{e.stopPropagation();U2_MUS.muted^=1;e.target.textContent=U2_MUS.muted?'♫ OFF':'♫ ON';window.u2MusicSync()};
  hud.querySelector('#u2brun').onclick=e=>{e.stopPropagation();run^=1;e.target.style.borderColor=run?'#FFFF00':'#fff'};
  hud.querySelector('#u2zout').onclick=e=>{e.stopPropagation();U2CAM.dd=cl(U2CAM.dd*1.2,3.5,42)};
  hud.querySelector('#u2zin').onclick=e=>{e.stopPropagation();U2CAM.dd=cl(U2CAM.dd*0.82,3.5,42)};
  hud.querySelector('#u2atkbtn').onpointerdown=e=>{e.stopPropagation();e.preventDefault();doCombat()};
+ hud.querySelector('#u2piebtn').onclick=e=>{e.stopPropagation();if(st.pies>0&&roam){st.pies--;PSTATE[actIdx].hp=maxHP();sp=maxSP();spawnFnum(activeChar().g.position,'FULL HEAL!','#00FF66');tone(480,880,.2,'triangle',.12);save();refreshHUD()}};
  hud.querySelector('#u2bexit').onclick=e=>{
   e.stopPropagation();
+  if(!st.inHole){exitFlag=9;return}
   if(!st.done){blip('FloweyEvil');u2Toast('* You cannot exit until you complete the Ruins!',2400);return}
   exitFlag=9;
  };
 
- /* ==== Contextual Interactions ==== */
- let activePrompt=null;
- const promptEl=hud.querySelector('#u2prompt');
+ /* ==== Interactions ==== */
+ let activePrompt=null;const promptEl=hud.querySelector('#u2prompt');
  promptEl.onclick=e=>{e.stopPropagation();if(activePrompt)tryInteract()};
  const findInteract=()=>{
-  if(!roam||modalOpen||dlgActive)return null;
-  const p=Ma.g.position;
+  if(!roam||modalOpen||dlgActive)return null;const p=activeChar().g.position;
   if(area==='ruins'){
    if(Math.hypot(p.x-u.toriel.g.position.x,p.z-u.toriel.g.position.z)<5.5)return{id:'torielHall',txt:'[E] Talk to TORIEL'};
    if(Math.hypot(p.x-44,p.z+105)<6.2)return{id:'shrine',txt:'[E] SOUL Gacha Shrine (250 G)'};
@@ -2612,12 +2580,12 @@ async function u2Play(skipToRuins=false){
    if(Math.hypot(p.x+15,p.z+214)<4.4)return{id:'saveYard',txt:'[E] SAVE Star (Heal)'};
    if(Math.hypot(p.x,p.z+249)<6.5)return{id:'enterHouse',txt:"[E] Enter TORIEL'S HOUSE"};
   }else if(area==='house'){
+   if(u.floorPie.visible&&Math.hypot(p.x+34,p.z+1)<4.5)return{id:'grabPie',txt:'[E] Grab Butterscotch Pie'};
    if(Math.hypot(p.x-u.toriel.g.position.x,p.z-u.toriel.g.position.z)<5.8)return{id:'torielHouse',txt:'[E] Talk to TORIEL'};
    if(Math.hypot(p.x,p.z-12)<4.8)return{id:'exitHouse',txt:'[E] Exit to Courtyard'};
-   if(Math.hypot(p.x-10.5,p.z-3)<3.6)return{id:'pie',txt:'[E] Butterscotch Pie'};
-   if(Math.hypot(p.x-10.5,p.z+10)<4.2)return{id:'books',txt:'[E] Read Bookshelf'};
+   if(Math.hypot(p.x,p.z+12)<4.5)return{id:'goBasement',txt:'[E] Go Downstairs'};
   }else if(area==='boss'&&boss.defeated){
-   if(Math.hypot(p.x,p.z+20)<6.5)return{id:'leaveBoss',txt:'[E] Step into the Light (Finish)'};
+   if(Math.hypot(p.x,p.z+72)<7.5)return{id:'exitDoor',txt:'[E] Check Exit Door'};
   }
   return null;
  };
@@ -2626,396 +2594,375 @@ async function u2Play(skipToRuins=false){
   const it=findInteract();if(!it||busy)return;busy=1;roam=0;
   try{
    if(it.id==='saveHall'||it.id==='saveYard'){
-    hp=maxHP();sp=maxSP();st.area='ruins';save();backup();refreshHUD();tone(520,880,.28,'triangle',.12);
-    await u2Say('Shrine','Seeing the golden star fills you with DETERMINATION.\n* HP and SOUL Energy fully restored! Progress saved.','happy','* ');
-   }else if(it.id==='shrine'){
-    roam=1;busy=0;openShrine();return;
-   }else if(it.id==='torielHall'){
+    PSTATE.forEach(ps=>{ps.hp=maxHP();ps.dead=0;ps.rev=0;ps.c.u.lie=0});sp=maxSP();save();backup();refreshHUD();tone(520,880,.28,'triangle',.12);
+    await u2Say('Shrine','Seeing the golden star fills you with DETERMINATION.\n* Party HP & SP restored! Progress saved.','happy','* ');
+   }else if(it.id==='shrine'){roam=1;busy=0;openShrine();return}
+   else if(it.id==='torielHall'){
     const q=st.q?U2_QUESTS.find(x=>x.id===st.q):null;
     if(q&&st.qp>=q.need){
      await u2Say('Toriel',`Well done, my child! You defeated all ${q.need} ${q.short}.\nHere is your reward: ${q.xp} EXP and ${q.g} G.`,'kind');
      st.q=null;st.qp=0;gainRewards(q.xp,q.g,u.toriel.g.position);
     }else{
-     const labels=U2_QUESTS.map(qq=>{const ok=st.lv>=qq.lv;return `${ok?'':'[LV '+qq.lv+'] '}${qq.name} (${qq.xp} EXP, ${qq.g} G)`});
-     labels.push('Maybe later');
-     const pick=await u2Choice('Toriel',q?`You are currently working on: ${q.name} (${st.qp}/${q.need}).\nWould you like another quest?`:'How can I help you train in the Ruins, my child?',labels,'kind');
-     if(pick>=0&&pick<U2_QUESTS.length){
-      const chosen=U2_QUESTS[pick];
-      if(st.lv<chosen.lv){await u2Say('Toriel',`Please wait until you reach LV ${chosen.lv} before facing those monsters, my child.`,'sad')}
-      else{st.q=chosen.id;st.qp=0;save();refreshHUD();await u2Say('Toriel',chosen.intro.replace(/^\* /,''),'kind')}
-     }
+     const labels=U2_QUESTS.map(qq=>`${st.lv>=qq.lv?'':'[LV '+qq.lv+'] '}${qq.name} (${qq.xp} EXP, ${qq.g} G)`);labels.push('Maybe later');
+     const pick=await u2Choice('Toriel',q?`Working on: ${q.name} (${st.qp}/${q.need}).`:'How can I help you train in the Ruins, my child?',labels,'kind');
+     if(pick>=0&&pick<U2_QUESTS.length){const chosen=U2_QUESTS[pick];if(st.lv<chosen.lv)await u2Say('Toriel',`Reach LV ${chosen.lv} before facing those monsters, my child.`,'sad');else{st.q=chosen.id;st.qp=0;save();refreshHUD();await u2Say('Toriel',chosen.intro,'kind')}}
     }
    }else if(it.id==='enterHouse'){
-    await fade(1,450);area='house';goScene(u.hs,'house',0,9.5,Math.PI);
-    u.hs.add(u.toriel.g);u.toriel.g.position.set(0,0,-8.0);u.toriel.g.rotation.y=0;
-    u.toriel.setMarker(st.lv>=25?'!':'...');U2CAM.yaw=0;U2CAM.pit=.34;u2CamFollow(1);refreshHUD();await fade(0,450);
-   }else if(it.id==='exitHouse'){
-    await fade(1,450);area='ruins';goScene(u.rn,'ruins',0,-244,0);
-    u.rn.add(u.toriel.g);u.toriel.g.position.set(0,0,6);u.toriel.g.rotation.y=0;
-    U2CAM.yaw=Math.PI;U2CAM.pit=.36;u2CamFollow(1);refreshHUD();await fade(0,450);
-   }else if(it.id==='pie'){
-    hp=maxHP();sp=maxSP();refreshHUD();tone(480,760,.25,'triangle',.12);
-    await u2Say('Toriel',"I baked a Butterscotch-Cinnamon pie for you.\n* Your HP and SP are fully restored!",'kind');
-   }else if(it.id==='books'){
-    await u2Say(null,"It's full of books about snails, history, and pie recipes.",'happy','* ');
-   }else if(it.id==='torielHouse'){
-    if(st.lv<25){
-     await u2Say('Toriel',"My child, the monsters beyond this door are far too dangerous for you right now. Stay in the Ruins and train until you reach LV 25 before we speak of leaving.",'sad');
+    await fade(1,450);area='house';goScene(u.hs,'house',0,9.5,Math.PI);u.hs.add(u.toriel.g);u.toriel.g.visible=true;
+    if(!st.homeSlept){
+     // Bedroom Sleep & Night Pie Sequence!
+     u.toriel.g.position.set(-22,0,-2);u.toriel.g.rotation.y=-Math.PI/2;
+     G.forEach((c,i)=>put(c,-26,i*2.5-3,-Math.PI/2));
+     cc([-14,4.5,6],[-30,1.8,-1],4,1);await fade(0,500);
+     await u2Say('Toriel',"This is my home. I got 4 spare beds for you to rest, my children.",'kind');
+     u2Toast('* Toriel pats your heads gently.');
+     // Walk to the 4 beds & sleep!
+     const beds=[[-38,-8],[-30,-8],[-38,6],[-30,6]];
+     await Promise.all(G.map(async(c,i)=>{c.sv=5;await Promise.all([tw(c.g.position,'x',beds[i][0],750),tw(c.g.position,'z',beds[i][1],750)]);c.sv=0;c.u.lie=1;c.yo=1.3}));
+     await wait(500);await fade(1,700);
+     // Nighttime! Lamps turn off, blue-black atmosphere, Pie on plate on floor!
+     u.hs.background=new T.Color('#04040a');u.lampLight.intensity=0.05;u.fireLight.intensity=0.6;u.floorPie.visible=true;
+     await fade(0,650);
+     await u2Say('Mahus',"Guys, wake up!",'sad');
+     G.forEach(c=>{c.u.lie=0;c.yo=0});st.homeSlept=1;save();
+     // Toriel moves to Kitchen!
+     u.toriel.g.position.set(32,0,-8);u.toriel.g.rotation.y=-Math.PI/2;
+     u2Toast('* Grab the Butterscotch Pie on the floor, then talk to Toriel in the Kitchen!',3000);
     }else{
-     await u2Say('Toriel',"You truly wish to leave the Ruins... Very well. Follow me downstairs, and prove to me you are strong enough to survive!",'sad');
-     await startTorielBoss();busy=0;return;
+     u.toriel.g.position.set(32,0,-8);u.toriel.g.rotation.y=-Math.PI/2;
+     u.hs.background=new T.Color('#1a100c');u.lampLight.intensity=1.8;await fade(0,450);
     }
-   }else if(it.id==='leaveBoss'){
-    exitFlag=9;
+    U2CAM.yaw=0;U2CAM.pit=.36;u2CamFollow(1);refreshHUD();
+   }else if(it.id==='grabPie'){
+    u.floorPie.visible=false;st.pies=(st.pies||0)+4;save();refreshHUD();tone(520,880,.22,'triangle',.12);
+    await u2Say(null,'All four of you grabbed the Butterscotch Pie!\n* Added 4x Butterscotch Pie to inventory for heals!','happy','* ');
+   }else if(it.id==='exitHouse'){
+    await fade(1,450);area='ruins';goScene(u.rn,'ruins',0,-244,0);u.rn.add(u.toriel.g);u.toriel.g.position.set(0,0,6);u.toriel.g.rotation.y=0;U2CAM.yaw=Math.PI;U2CAM.pit=.36;u2CamFollow(1);refreshHUD();await fade(0,450);
+   }else if(it.id==='torielHouse'){
+    const pick=await u2Choice('Toriel','I was just reading a book about snails... Did you need something?',['How do we get out of this place?','Nothing'],'kind');
+    if(pick===0){
+     if(st.lv<25){await u2Say('Toriel',"My child, you are not strong enough yet. Reach LV 25 in the Ruins before asking to leave!",'sad')}
+     else{
+      st.askLeave++;
+      const facts=['"72 Uses for Snails"... fascinating, isn\'t it?','Did you know snails make wonderful pie toppings?','I really must check the stove...'];
+      if(st.askLeave<3){await u2Say('Toriel',facts[(st.askLeave-1)%facts.length],'kind')}
+      else{
+       u.toriel.setFace('stern');await u2Say('Toriel',"...STAY HERE.",'stern');
+       u.toriel.walk=1;await tw(u.toriel.g.position,'x',0,900);await tw(u.toriel.g.position,'z',-12,700);u.toriel.walk=0;u.toriel.g.visible=false;
+       u2Toast('* Toriel went downstairs! Follow her!',2800);
+      }
+     }
+    }
+   }else if(it.id==='goBasement'){
+    if(st.askLeave<3){await u2Say(null,'Toriel is still upstairs in the kitchen.','happy','* ')}
+    else await startBasementSequence();
+   }else if(it.id==='exitDoor'){
+    await u2Say(null,'not ready yet!','happy','* ');
+    u2Toast('* Stuck in the Ruins for now!',2400);
    }
   }finally{busy=0;if(!modalOpen&&exitFlag!==9)roam=1;refreshHUD()}
  };
 
- /* ==== Cutscenes ==== */
+ /* ==== Cutscenes (with walking legs/arms!) ==== */
  const mountFall=async()=>{
   roam=0;hud.classList.remove('show');
   cc([u.hx+11,6.5,u.hz+12],[u.hx,0.5,u.hz],3.2);
-  // Everyone walks together BESIDE Mahus right up to the giant hole edge!
   const offsets=[[0,0],[2.3,.2],[-2.3,.2],[-3.9,1.1]];
   await Promise.all(G.map(async(c,i)=>{
    const p=c.g.position,tx=u.hx+offsets[i][0]*.85,tz=u.hz+u.hr+.7+offsets[i][1];
    c.g.rotation.y=Math.atan2(tx-p.x,tz-p.z);c.sv=6;
    await Promise.all([tw(p,'x',tx,900),tw(p,'z',tz,900)]);c.sv=0;
   }));
-  ex(Ma,'o');G.slice(1).forEach(c=>ex(c,'o'));
+  ex(G[0],'o');G.slice(1).forEach(c=>ex(c,'o'));
   tone(420,120,.32,'square',.15);sub('* Everyone slips at the edge! *',1100);
   await Promise.all(G.map(c=>tw(c.u,'lie',-.45,250)));
   await Promise.all(G.map((c,i)=>tw(c.g.position,'z',u.hz+rnd(-.8,.8),320+i*40)));
   wind(3.2);speak('Rayhun','MAHUS!');
   let a=0;const spin=setInterval(()=>{a+=.095;cc([u.hx+Math.sin(a)*5.5,11,u.hz+Math.cos(a)*5.5],[u.hx,-7,u.hz],6)},30);
-  // Everyone tumbles into the giant hole side-by-side!
-  await Promise.all(G.map(async(c,i)=>{
-   tw(c.u,'lie',-1.7,850);
-   await Promise.all([tw(c.g.position,'x',u.hx+offsets[i][0]*.55,900),tw(c,'yo',-18,1750+i*90)]);
-  }));
-  await fade(1,600);clearInterval(spin);tone(110,30,.5,'sine',.5);await wait(1100);
+  await Promise.all(G.map(async(c,i)=>{tw(c.u,'lie',-1.7,850);await Promise.all([tw(c.g.position,'x',u.hx+offsets[i][0]*.55,900),tw(c,'yo',-18,1750+i*90)])}));
+  st.inHole=1;save();backup();
+  await fade(1,600);clearInterval(spin);tone(110,30,.5,'sine',.5);await wait(900);
  };
 
  const caveWake=async()=>{
   area='cave';goScene(u.c,'cave',0,0,0);
   G.forEach((c,i)=>{c.g.position.set([0,-3.4,3.4,-5.0][i],0,[0,1.2,1.2,-2.2][i]);c.sit=1;c.yo=.1;ex(c,'z')});
-  cc([4,4.5,9],[0,1.5,0],2,1);
-  const lid=['top','bottom'].map(k=>mkEl('div','',`position:fixed;left:0;right:0;${k}:0;height:51%;background:#000;z-index:22;transition:height .65s`));
-  await fade(0,80);
-  for(const [h,t] of [['32%',650],['51%',420],['0%',750]]){lid.forEach(l=>l.style.height=h);await wait(t)}
-  lid.forEach(l=>l.remove());ex(Ma,'s');
+  cc([4,4.5,9],[0,1.5,0],2,1);await fade(0,450);
   await u2Say('Mahus','Ugh... my head... Where are we?','sad');
-  await u2Say('Mahus','That purple brick archway ahead... maybe it leads somewhere safe.','happy');
+  await u2Say('Mahus','That purple brick archway ahead... let us go through!','happy');
   G.forEach(c=>{c.sit=0;c.yo=0;ex(c,'n')});
   U2CAM.yaw=0;U2CAM.pit=.34;u2CamFollow(1);hud.classList.add('show');roam=1;refreshHUD();
  };
 
  const floweyCutscene=async()=>{
   roam=0;hud.classList.remove('show');
-  await fade(1,500);area='ruins';goScene(u.rn,'ruins',0,42,Math.PI);
-  // Party watches behind Mahus from the entryway
-  G.slice(1).forEach((c,i)=>put(c,[-3.6,3.6,0][i],45.5+(i===2?1.2:0),Math.PI));
+  await fade(1,450);area='ruins';goScene(u.rn,'ruins',0,43,Math.PI);
+  G.slice(1).forEach((c,i)=>put(c,[-3.6,3.6,0][i],46.5+(i===2?1.2:0),Math.PI));
   u.toriel.g.visible=false;u.toriel.fireGrp.visible=false;u.rn.add(u.toriel.g);
-  u.flowey.g.visible=true;u.flowey.g.position.set(0,-1.8,33.2);u.flowey.drawFace('happy');u.flowey.g.scale.setScalar(1);u.flowey.g.rotation.set(0,0,0);
-  u.cutSoul.visible=false;
-  // Clean diagonal framing so Mahus NEVER blocks Flowey!
-  cc([5.4,3.4,43.8],[0,1.4,33.6],5,1);
-  await fade(0,650);
-  Ma.sv=5;await tw(Ma.g.position,'z',38.8,950);Ma.sv=0;
-  // Flowey pops out of the dirt mound!
+  u.flowey.g.visible=true;u.flowey.g.position.set(0,-1.8,33.2);u.flowey.drawFace('happy');u.flowey.g.rotation.set(0,0,0);
+  u.cutSoul.visible=false;u.puzDoor.visible=true;
+  cc([5.4,3.4,43.8],[0,1.4,33.6],5,1);await fade(0,600);
+  // Party walks into the spotlight chamber!
+  await Promise.all(G.map(async(c,i)=>{c.sv=5.5;await tw(c.g.position,'z',i===0?38.8:41.5,950);c.sv=0}));
   cutban.textContent='CUTSCENE:            NOBODY MOVE.';cutban.classList.add('on');
-  tone(180,580,.28,'square',.13);
-  await tw(u.flowey.g.position,'y',0,420);
-  cc([4.4,2.45,38.4],[0,1.48,33.4],5.5);
-  await wait(850);cutban.classList.remove('on');
+  tone(180,580,.28,'square',.13);await tw(u.flowey.g.position,'y',0,420);
+  cc([4.4,2.45,38.4],[0,1.48,33.4],5.5);await wait(800);cutban.classList.remove('on');
 
-  await u2Say('Flowey',"Howdy! I'm FLOWEY. FLOWEY the FLOWER! You're new to the UNDERGROUND, aren'tcha? Someone ought to teach you how things work around here!",'happy');
-  // Summon glowing red SOUL heart cleanly in front of Mahus between Mahus & Flowey
-  u.cutSoul.visible=true;u.cutSoul.position.set(Ma.g.position.x,1.55,Ma.g.position.z-2.0);
+  await u2Say('Flowey',"Howdy! I'm FLOWEY. FLOWEY the FLOWER! You're new to the UNDERGROUND, aren'tcha?",'happy');
+  u.cutSoul.visible=true;u.cutSoul.position.set(G[0].g.position.x,1.55,G[0].g.position.z-2.0);
   tone(440,880,.25,'triangle',.14);
-  cc([5.8,2.95,39.8],[0,1.45,35.2],5);
-  await u2Say('Flowey',"See that heart? That is your SOUL, the very culmination of your being! It starts off weak, but can grow strong if you gain a lot of LV... What's LV stand for? Why, LOVE, of course! Down here, LOVE is shared through little white... 'friendliness pellets.' Move around! Get as many as you can!",'smug');
+  await u2Say('Flowey',"See that heart? That is your SOUL! Down here, LOVE is shared through little white... 'friendliness pellets.' Move around! Get as many as you can!",'smug');
 
-  // Player cannot move — Mahus moves by himself toward the friendliness pellets and gets hit!
-  cc([6.4,4.2,40.5],[0,1.3,35.6],5);
+  // Mahus walks automatically toward pellets & gets hit!
   const pelGeo=new T.SphereGeometry(.28,8,6),pelMat=new T.MeshBasicMaterial({color:'#FFFFFF'});
-  const wp=[];
-  for(let i=0;i<5;i++){
-   const o=mesh(pelGeo,pelMat,(i-2)*1.55,2.05,34.1,u.rn);o.castShadow=false;wp.push(o);
-  }
-  tone(580,780,.14,'square',.09);await wait(450);
-
-  // Mahus steps forward & slightly right by himself to "catch" a friendliness pellet, and gets hit!
-  Ma.sv=5.5;
-  const hitT0=performance.now();let prevT=hitT0,gotHit=0;
-  while(performance.now()-hitT0<1450&&!gotHit){
-   const nowT=performance.now(),dt=Math.min(.08,(nowT-prevT)/1000||.033);prevT=nowT;
-   const prog=cl((nowT-hitT0)/1450,0,1);
-   Ma.g.position.x=Math.sin(prog*Math.PI*.65)*1.45;
-   Ma.g.position.z=38.8-prog*1.35;
-   u.cutSoul.position.set(Ma.g.position.x,1.55,Ma.g.position.z-1.9);
-   const tx=u.cutSoul.position.x,tz=u.cutSoul.position.z;
-   wp.forEach(o=>{
-    const dx=tx-o.position.x,dz=tz-o.position.z,d=Math.hypot(dx,dz)||1;
-    o.position.x+=dx/d*8.2*dt;o.position.z+=dz/d*8.2*dt;o.position.y=1.6;
-    if(Math.hypot(o.position.x-tx,o.position.z-tz)<.82)gotHit=1;
-   });
+  const wp=[0,1,2,3,4].map(i=>mesh(pelGeo,pelMat,(i-2)*1.55,2.05,34.1,u.rn));
+  G[0].sv=5.5;const hitT0=performance.now();let prevT=hitT0,gotHit=0;
+  while(performance.now()-hitT0<1350&&!gotHit){
+   const nowT=performance.now(),dt=Math.min(.08,(nowT-prevT)/1000||.033);prevT=nowT;const p0=cl((nowT-hitT0)/1350,0,1);
+   G[0].g.position.x=Math.sin(p0*Math.PI*.65)*1.45;G[0].g.position.z=38.8-p0*1.35;
+   u.cutSoul.position.set(G[0].g.position.x,1.55,G[0].g.position.z-1.9);
+   wp.forEach(o=>{const dx=u.cutSoul.position.x-o.position.x,dz=u.cutSoul.position.z-o.position.z,d=Math.hypot(dx,dz)||1;o.position.x+=dx/d*8.4*dt;o.position.z+=dz/d*8.4*dt;o.position.y=1.6;if(d<.82)gotHit=1});
    await wait(30);
   }
-  Ma.sv=0;
-  wp.forEach(o=>o.removeFromParent());
-  hp=1;SH=.55;ex(Ma,'o');tone(160,40,.42,'sawtooth',.2);
-  spawnFnum(Ma.g.position,'-19','#FF0000');
-  await tw(Ma.u,'lie',-.35,180);await tw(Ma.u,'lie',0,220);
+  G[0].sv=0;wp.forEach(o=>o.removeFromParent());
+  PSTATE[0].hp=1;SH=.55;ex(G[0],'o');tone(160,40,.42,'sawtooth',.2);spawnFnum(G[0].g.position,'-19','#FF0000');
 
-  // Dramatic unobstructed close-up of Flowey's twisted evil grinning face!
-  u.flowey.drawFace('evil');SH=.42;tone(120,60,.45,'sawtooth',.18);
-  cc([0.4,1.88,35.65],[0,1.52,33.2],9);
-  await u2Say('Flowey',"You idiot. In this world, it's KILL or BE KILLED!",'evil');
+  // Background turns PURE BLACK — only Flowey & the 4 main characters can be seen!
+  const oldBg=u.rn.background,oldFog=u.rn.fog;
+  u.rn.background=new T.Color('#000000');u.rn.fog=new T.Fog('#000000',1,16);
+  u.flowey.drawFace('evil');cc([0.4,1.9,35.65],[0,1.52,33.2],9);
+  await u2Say('Flowey',"Idiot.",'evil');
+  await u2Say('Flowey',"In this world, is killed, or BE KILLED.",'evil');
 
-  // Time-based shrinking ring of white pellets trapping Mahus!
-  cc([0.0,7.2,44.2],[0,1.25,36.2],5);
-  const ringP=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;const o=mesh(pelGeo,pelMat,Ma.g.position.x+Math.cos(a)*5.6,1.65,Ma.g.position.z+Math.sin(a)*5.6,u.rn);o.castShadow=false;ringP.push({a,o})}
-  const ringT0=performance.now();let lastBeep=0;
-  while(performance.now()-ringT0<1750){
-   const prog=cl((performance.now()-ringT0)/1750,0,1);
-   const rad=5.6-prog*4.0,spin=prog*4.6;
-   ringP.forEach(rp=>{const a=rp.a+spin;rp.o.position.set(Ma.g.position.x+Math.cos(a)*rad,1.65,Ma.g.position.z+Math.sin(a)*rad)});
-   if(performance.now()-lastBeep>320){lastBeep=performance.now();tone(170+prog*220,120,.08,'square',.08)}
+  // Multiple pellets surround all 4 characters -> Rayhun: "WE GONNA DIEEE!" -> Flowey laughs -> Pellets HEAL!
+  cc([0,7.5,46],[0,1.3,37.5],5);
+  const ringP=[];for(let i=0;i<18;i++){const a=i/18*Math.PI*2;ringP.push({a,o:mesh(pelGeo,pelMat,G[0].g.position.x+Math.cos(a)*6.8,1.65,G[0].g.position.z+Math.sin(a)*6.8,u.rn)})}
+  await u2Say('Rayhun',"WE GONNA DIEEE!",'o');
+  u2Toast('* Flowey: HAHAHAHAHA!');
+  const ringT0=performance.now();
+  while(performance.now()-ringT0<1600){
+   const prog=cl((performance.now()-ringT0)/1600,0,1),rad=6.8-prog*5.2,spin=prog*4.8;
+   ringP.forEach(rp=>{const a=rp.a+spin;rp.o.position.set(G[0].g.position.x+Math.cos(a)*rad,1.65,G[0].g.position.z+Math.sin(a)*rad)});
    await wait(30);
   }
+  // Pellets HEAL you! Flowey turns CONFUSED!
+  ringP.forEach(rp=>rp.o.removeFromParent());
+  PSTATE[0].hp=maxHP();ex(G[0],'h');spawnFnum(G[0].g.position,'FULL HEAL!','#00FF66');tone(520,1040,.35,'triangle',.16);
+  u.flowey.drawFace('confused');cc([0.4,1.9,35.65],[0,1.52,33.2],8);
+  await u2Say('Flowey',"Wait... what?! They healed you?!",'confused');
 
-  // Blazing FIREBALL blasts Flowey away from off-screen!
-  u.flowey.drawFace('hurt');
-  const fb=new T.Group();
-  mesh(new T.SphereGeometry(.62,10,8),new T.MeshBasicMaterial({color:'#ff4a10'}),0,0,0,fb).castShadow=false;
-  mesh(new T.SphereGeometry(.36,8,6),new T.MeshBasicMaterial({color:'#ffe46b'}),0,0,0,fb).castShadow=false;
-  fb.position.set(16,1.8,33.2);u.rn.add(fb);tone(280,100,.35,'sawtooth',.18);
-  await tw(fb.position,'x',0.2,360);
-  SH=.65;spawnRing(V(0,0,33.2),3.2,'#ff6a1a',.5);fb.removeFromParent();
-  ringP.forEach(rp=>rp.o.removeFromParent());u.cutSoul.visible=false;
+  // Blazing FIREBALL knocks Flowey away & restores Ruins background!
+  const fb=mesh(new T.SphereGeometry(.62,10,8),new T.MeshBasicMaterial({color:'#ff4a10'}),16,1.8,33.2,u.rn);
+  tone(280,100,.35,'sawtooth',.18);await tw(fb.position,'x',0.2,360);
+  SH=.65;spawnRing(V(0,0,33.2),3.2,'#ff6a1a',.5);fb.removeFromParent();u.cutSoul.visible=false;
+  u.rn.background=oldBg;u.rn.fog=oldFog;
   tw(u.flowey.g.position,'x',-18,650);tw(u.flowey.g.position,'y',4.5,650);await tw(u.flowey.g.rotation,'z',8,650);
-  u.flowey.g.visible=false;hp=maxHP();ex(Ma,'n');
+  u.flowey.g.visible=false;
 
-  // Toriel steps gracefully into the spotlight!
-  u.toriel.g.visible=true;u.toriel.g.position.set(10,0,33.0);u.toriel.g.rotation.y=-Math.PI/2;
-  cc([3.6,3.4,41.6],[0,2.2,33.0],4.5);
-  u.toriel.walk=1;await tw(u.toriel.g.position,'x',0,1300);u.toriel.walk=0;
-  u.toriel.g.rotation.y=0;
-  await u2Say('Toriel',"What a terrible creature, torturing such a poor, innocent youth... Do not be afraid, my child. I am TORIEL, caretaker of the RUINS. I pass through this place every day to see if anyone has fallen down.",'kind');
-  await u2Say('Toriel',"Come! I will guide you through the catacombs, and teach you how to defend yourself against the monsters ahead.",'kind');
+  // Toriel enters!
+  u.toriel.g.visible=true;u.toriel.setFace('kind');u.toriel.g.position.set(10,0,33.0);u.toriel.g.rotation.y=-Math.PI/2;
+  cc([3.6,3.4,41.6],[0,2.2,33.0],4.5);u.toriel.walk=1;await tw(u.toriel.g.position,'x',0,1200);u.toriel.walk=0;u.toriel.g.rotation.y=0;
+  await u2Say('Toriel',"What a terrible creature, torturing such a poor, innocent youth...",'kind');
+  await u2Say('Toriel',"Ah, do not be afraid, my child. I am Toriel, caretaker of the Ruins.",'kind');
+  await u2Say('Mahus',"hi!",'h');
+  await u2Say('Toriel',"I pass through this place every day to see if anyone has fallen down.\n* You guys are the first, and fourth human to come here in a long time.",'kind');
+  await u2Say('Toriel',"Im going to be busy, so, here a phone for you, my childs",'kind');
+  st.hasPhone=1;await u2Say(null,'u got an phone','happy','* ');
+  await u2Say('Toriel',"Call me if u need anything. Lets go to the door first.",'kind');
 
-  // After cutscene: Ruins.mp3 STARTS and loops forever! Toriel walks into main Ruins hall with [!] marker!
-  st.introDone=1;save();backup();
-  u2MusicStart();
-  u.toriel.walk=1;
-  await tw(u.toriel.g.position,'z',17.5,1400);
-  u.toriel.g.position.set(0,0,6);u.toriel.g.rotation.y=0;u.toriel.walk=0;
-  u.toriel.setMarker('!');
-  initMonsters();
-  U2CAM.yaw=0;U2CAM.pit=.36;U2CAM.d=U2CAM.dd=13.5;u2CamFollow(1);
-  hud.classList.add('show');roam=1;refreshHUD();
-  u2Toast('* Ruins.mp3 playing — Talk to TORIEL [!] ahead!',2600);
+  // Toriel walks to the puzzle plate, solves the puzzle herself, door opens, everyone walks in!
+  u.toriel.walk=1;await tw(u.toriel.g.position,'x',7.5,750);await tw(u.toriel.g.position,'z',24.5,750);u.toriel.walk=0;
+  tone(660,990,.25,'square',.12);u.puzPlate.material.color.set('#00FF66');
+  await tw(u.puzDoor.position,'y',-6,700);u.puzDoor.visible=false;
+  u.toriel.walk=1;await Promise.all([tw(u.toriel.g.position,'x',0,600),tw(u.toriel.g.position,'z',14,900),...G.map(async(c,i)=>{c.sv=5.5;await tw(c.g.position,'z',16+i*1.2,1100);c.sv=0})]);
+  u.toriel.walk=0;u.toriel.g.rotation.y=0;
+  await u2Say('Toriel',"tell me if you guys need me, im going to be busy from now.",'kind');
+  u.toriel.walk=1;await tw(u.toriel.g.position,'z',-18,1200);u.toriel.walk=0;
+  u.toriel.g.position.set(0,0,6);u.toriel.g.rotation.y=0;
+
+  st.introDone=1;save();backup();u2MusicStart();initMonsters();
+  U2CAM.yaw=0;U2CAM.pit=.36;U2CAM.d=U2CAM.dd=13.5;u2CamFollow(1);hud.classList.add('show');roam=1;refreshHUD();
  };
 
- const startTorielBoss=async()=>{
-  roam=0;await fade(1,600);area='boss';
-  goScene(u.bs,'boss',0,14,Math.PI);
-  G.slice(1).forEach((c,i)=>put(c,[-8,8,0][i],20+(i===2?1:0),Math.PI));
-  u.bs.add(u.toriel.g);u.toriel.g.visible=true;u.toriel.g.position.set(0,0,-10);u.toriel.g.rotation.y=0;
-  u.toriel.fireGrp.visible=true;u.toriel.setMarker(null);
-  u.doorL.position.x=-2.75;u.doorR.position.x=2.75;u.doorLight.material.opacity=0;u.runeDoor.visible=true;
-  boss={active:1,hp:1200,mhp:1200,timer:1.5,pat:0,phase:0,defeated:0};hp=maxHP();sp=maxSP();
-  cc([0,6.5,24],[0,3.2,-10],4,1);await fade(0,600);
-  await u2Say('Toriel',"Prove to me! Prove to me you are strong enough to survive!",'stern');
-  U2CAM.yaw=0;U2CAM.pit=.38;U2CAM.d=U2CAM.dd=16;u2CamFollow(1);roam=1;refreshHUD();
+ /* ==== Basement Long Dark Purple Halls -> Toriel Warnings -> Boss Fight! ==== */
+ const startBasementSequence=async()=>{
+  roam=0;hud.classList.remove('show');await fade(1,500);area='boss';
+  goScene(u.bs,'boss',0,60,Math.PI);u.bs.add(u.toriel.g);u.toriel.g.visible=true;u.toriel.g.position.set(0,0,46);u.toriel.g.rotation.y=Math.PI;u.toriel.setFace('sad');
+  cc([0,6,72],[0,2.5,46],4,1);await fade(0,500);
+  // Walk down long dark purple hall with warnings!
+  for(const [tz,msg] of [[24,"I do not want to lose you, my children..."],[-4,"If you go beyond this hall, ASGORE will destroy you..."]]){
+   u.toriel.walk=1;await Promise.all([tw(u.toriel.g.position,'z',tz,1200),...G.map(async(c,i)=>{c.sv=5;await tw(c.g.position,'z',tz+12+i*1.5,1200);c.sv=0})]);
+   u.toriel.walk=0;await u2Say('Toriel',msg,'sad');
+  }
+  // Enter Big Boss Room!
+  u.toriel.walk=1;await Promise.all([tw(u.toriel.g.position,'z',-52,1300),...G.map(async(c,i)=>{c.sv=5;await tw(c.g.position,'z',-28+i*1.5,1300);c.sv=0})]);
+  u.toriel.walk=0;u.toriel.g.rotation.y=0;u.toriel.setFace('stern');
+  await u2Say('Toriel',"Fine, you wanna leave so bad?",'stern');
+  await u2Say('Toriel',"You are just the same as the other",'stern');
+  // Boss fight starts! Background flashes black every 0.5s!
+  u.toriel.fireGrp.visible=true;
+  boss={active:1,hp:2100,mhp:2100,timer:1.5,pat:0,ultUsed:0,shield:0,defeated:0,flashT:0,flashBlack:0};
+  PSTATE.forEach(ps=>{ps.hp=maxHP();ps.dead=0;ps.rev=0;ps.c.u.lie=0});actIdx=0;sp=maxSP();
+  U2CAM.yaw=0;U2CAM.pit=.38;U2CAM.d=U2CAM.dd=16;u2CamFollow(1);hud.classList.add('show');roam=1;refreshHUD();
  };
 
  const onBossDefeated=async()=>{
-  boss.active=0;roam=0;u.toriel.fireGrp.visible=false;
-  eProjs.forEach(p=>p.o.removeFromParent());eProjs.length=0;
-  bossbar.classList.remove('on');SH=.6;tone(520,1040,.5,'triangle',.16);
-  cc([0,4.2,2],[0,2.6,-10],4);
-  await u2Say('Toriel',"You are truly strong, my child... My heart can rest easy knowing you can protect yourself. Beyond these doors lies the rest of the Underground. Go now — and stay determined.",'sad');
+  boss.active=0;roam=0;u.toriel.fireGrp.visible=false;u.bs.background=new T.Color('#12061c');
+  eProjs.forEach(p=>p.o.removeFromParent());eProjs.length=0;bossbar.classList.remove('on');
+  cc([0,4.2,-38],[0,2.6,-52],4);u.toriel.setFace('sad');
+  for(const line of ["Urgh...","You are stronger than I thought...","Listen to me, small one...","If you go beyond this door,","Keep walking as far as you can.","Eventually you will reach an exit.",".......","...ASGORE...","Do not let ASGORE take your soul.","His plan cannot be allowed to succeed..","......","Be good, won't you? My child."]){
+   await u2Say('Toriel',line,'sad');
+  }
+  // Dissolve to ashes + White glowing SOUL heart shatters with Universe 1 DEATH sound!
+  await tw(u.toriel.g.scale,'y',0.02,800);u.toriel.g.visible=false;spawnRing(u.toriel.g.position,4,'#cccccc',.7);
+  await shatterWhiteHeart();
   st.done=1;save();backup();
-  // Heavy purple exit doors swing open with bright light!
-  tw(u.doorL.position,'x',-8.2,1200);tw(u.doorR.position,'x',8.2,1200);
-  u.runeDoor.visible=false;await tw(u.doorLight.material,'opacity',.9,1200);
-  const pick=await u2Choice('Toriel',"The EXIT is now unlocked! What will you do?",['Return to Lab (Complete Universe 2)','Keep Exploring the Ruins'],'kind');
-  if(pick===0)exitFlag=9;else{U2CAM.yaw=0;U2CAM.pit=.36;u2CamFollow(1);roam=1;refreshHUD();u2Toast('* EXIT unlocked in top-right!')}
+  u.bs.background=new T.Color('#1a0c24');
+  U2CAM.yaw=0;U2CAM.pit=.36;u2CamFollow(1);hud.classList.add('show');roam=1;refreshHUD();
+  u2Toast('* Walk up to the Exit Door!',2600);
  };
 
- /* ==== Main Real-Time Loop (runs inside engine loop via POSE) ==== */
+ /* ==== Main Real-Time Loop ==== */
  let lastT=performance.now()/1000,uiAcc=0;
  POSE=tNow=>{
   const dt=Math.min(.05,Math.max(.001,tNow-lastT));lastT=tNow;
-  // Ambient animations
-  if(area==='mt'){u.mist.material.opacity=.22+Math.sin(tNow*2)*.07}
+  // Dust motes drifting in Ruins light shafts
+  if(area==='ruins'&&u.dustPts){const arr=u.dustPts.geometry.attributes.position.array;for(let i=0;i<arr.length;i+=3){arr[i+1]+=dt*.35;if(arr[i+1]>11)arr[i+1]=1}u.dustPts.geometry.attributes.position.needsUpdate=true}
+  if(area==='mt')u.mist.material.opacity=.22+Math.sin(tNow*2)*.07;
   if(area==='cave'){u.mark.rotation.y=tNow*2.2;u.mark.position.y=11.2+Math.sin(tNow*3)*.3;u.archGlow.material.opacity=.2+Math.sin(tNow*2.5)*.08}
   if(area==='ruins'){
    u.starHall.rotation.y=tNow*2;u.shrineStar.rotation.y=tNow*2.4;u.starYard.rotation.y=tNow*2;
    u.shrineOrbs.forEach((sp0,i)=>{const a=tNow*1.2+i*1.047;sp0.position.set(44+Math.cos(a)*2.8,2.6+Math.sin(tNow*2.5+i)*.35,-105+Math.sin(a)*2.8)});
-   u.fallLeaves.forEach(([lf,spd,ph])=>{lf.position.y-=spd*dt;lf.position.x+=Math.sin(tNow*1.5+ph)*.5*dt;lf.rotation.x+=dt*1.2;lf.rotation.y+=dt*1.8;if(lf.position.y<.12){lf.position.y=16+rnd(0,4);lf.position.x=rnd(-22,22)}});
+   u.fallLeaves.forEach(([lf,spd,ph])=>{lf.position.y-=spd*dt;lf.position.x+=Math.sin(tNow*1.5+ph)*.5*dt;if(lf.position.y<.12){lf.position.y=16+rnd(0,4);lf.position.x=rnd(-22,22)}});
    if(u.flowey.g.visible)u.flowey.head.rotation.z=Math.sin(tNow*2.6)*.07;
-   if(u.cutSoul.visible)u.cutSoul.scale.set(1.1+Math.sin(tNow*6)*.08,1.0+Math.sin(tNow*6)*.08,1);
   }
-  if(area==='house'){
-   u.fireMesh.scale.setScalar(.9+Math.sin(tNow*15)*.16);u.fireLight.intensity=2.3+Math.sin(tNow*12)*.5;
-  }
-  // Toriel idle/walk/ear/fireball animation
+  if(area==='house'){u.fireMesh.scale.setScalar(.9+Math.sin(tNow*15)*.16);u.fireLight.intensity=2.1+Math.sin(tNow*12)*.4}
   const tor=u.toriel;
   if(tor.g.visible){
-   const b=Math.sin(tNow*(tor.walk?8:2.2));
-   tor.body.position.y=tor.walk?Math.abs(b)*.12:Math.sin(tNow*2.1)*.04;
-   tor.armL.rotation.x=tor.walk?b*.45:Math.sin(tNow*2)*.06;
-   tor.armR.rotation.x=tor.walk?-b*.45:-Math.sin(tNow*2)*.06;
-   tor.earL.rotation.z=Math.sin(tNow*2.2)*.05;tor.earR.rotation.z=-Math.sin(tNow*2.2)*.05;
+   const b=Math.sin(tNow*(tor.walk?8:2.2));tor.body.position.y=tor.walk?Math.abs(b)*.12:Math.sin(tNow*2.1)*.04;
+   tor.armL.rotation.x=tor.walk?b*.45:Math.sin(tNow*2)*.06;tor.armR.rotation.x=tor.walk?-b*.45:-Math.sin(tNow*2)*.06;
    tor.marker.position.y=5.25+Math.sin(tNow*4)*.24;
    if(tor.fireGrp.visible)tor.fballs.forEach((f,i)=>{const a=tNow*3+i*1.047;f.position.set(Math.cos(a)*2.2,2.4+Math.sin(tNow*4+i)*.4,Math.sin(a)*1.4+.8)});
   }
 
-  // Cooldowns & timers
+  // Cooldowns & 1-min Revive Timers
   atkCD=Math.max(0,atkCD-dt);hitCD=Math.max(0,hitCD-dt);shieldT=Math.max(0,shieldT-dt);
   cds.forEach((v,i)=>{cds[i]=Math.max(0,v-dt);const cdEl=slotEls[i+1].querySelector('.u2cd');if(cds[i]>0){cdEl.classList.add('on');cdEl.textContent=cds[i].toFixed(1)}else cdEl.classList.remove('on')});
+  PSTATE.forEach(ps=>{if(ps.dead){ps.rev-=dt;if(ps.rev<=0){ps.dead=0;ps.rev=0;ps.hp=maxHP();ps.c.u.lie=0;u2Toast(`* ${ps.nm} is back!`)}}});
 
-  // Update VFX
-  for(let i=vfx.length;i--;){const v=vfx[i];v.t+=dt;const p=cl(v.t/v.d,0,1);v.upd(p);if(p>=1){v.o.removeFromParent();vfx.splice(i,1)}}
-  // Update player projectiles
+  // Update & Dispose VFX
+  for(let i=vfx.length;i--;){const v=vfx[i];v.t+=dt;const p=cl(v.t/v.d,0,1);v.upd(p);if(p>=1){v.o.removeFromParent();if(v.disp)v.disp();vfx.splice(i,1)}}
   for(let i=projs.length;i--;){
-   const pr=projs[i];pr.o.position.x+=pr.dx*pr.sp*dt;pr.o.position.z+=pr.dz*pr.sp*dt;pr.life-=dt;
-   let rm=pr.life<=0;
-   if(!rm&&area==='boss'&&boss.active&&Math.hypot(pr.o.position.x-u.toriel.g.position.x,pr.o.position.z-u.toriel.g.position.z)<2.2){hitTarget('boss',pr.dmg,pr.col);if(!pr.pierce)rm=1}
+   const pr=projs[i];pr.o.position.x+=pr.dx*pr.sp*dt;pr.o.position.z+=pr.dz*pr.sp*dt;pr.life-=dt;let rm=pr.life<=0;
+   if(!rm&&area==='boss'&&boss.active&&Math.hypot(pr.o.position.x-u.toriel.g.position.x,pr.o.position.z-u.toriel.g.position.z)<2.3){hitTarget('boss',pr.dmg,pr.col);if(!pr.pierce)rm=1}
    if(!rm&&area==='ruins')for(const m of monsters){if(m.dead)continue;if(Math.hypot(pr.o.position.x-m.m.g.position.x,pr.o.position.z-m.m.g.position.z)<1.9){hitTarget(m,pr.dmg,pr.col);if(!pr.pierce){rm=1;break}}}
-   if(rm){pr.o.removeFromParent();projs.splice(i,1)}
+   if(rm){pr.o.removeFromParent();if(pr.bm)pr.bm.dispose();projs.splice(i,1)}
   }
-  // Update enemy/boss projectiles
   for(let i=eProjs.length;i--;){
-   const ep=eProjs[i];ep.o.position.x+=ep.dx*ep.sp*dt;ep.o.position.z+=ep.dz*ep.sp*dt;
-   if(ep.hom){const tx=Ma.g.position.x-ep.o.position.x,tz=Ma.g.position.z-ep.o.position.z,d=Math.hypot(tx,tz)||1;ep.dx+=(tx/d-ep.dx)*dt*.6;ep.dz+=(tz/d-ep.dz)*dt*.6}
-   ep.life-=dt;
-   if(roam&&hitCD<=0&&Math.hypot(ep.o.position.x-Ma.g.position.x,ep.o.position.z-Ma.g.position.z)<(ep.rad||1.1)){
-    hitCD=.65;const mult=shieldT>0?.25:1;const raw=Math.max(1,Math.round(ep.dmg*(1-dmgReduce())*mult));
-    hp=Math.max(0,hp-raw);spawnFnum(Ma.g.position,`-${raw}`,'#FF0000');SH=.3;tone(150,55,.16,'sawtooth',.14);ep.life=0;
-    if(hp<=0){hp=maxHP();sp=maxSP();u2Toast('* Stay determined! HP restored at last checkpoint.',2600);if(area==='boss'){Ma.g.position.set(0,0,15);boss.timer=2}}
-   }
-   if(ep.life<=0){ep.o.removeFromParent();eProjs.splice(i,1)}
+   const ep=eProjs[i];ep.o.position.x+=ep.dx*ep.sp*dt;ep.o.position.z+=ep.dz*ep.sp*dt;ep.life-=dt;
+   if(ep.ember&&ep.life>0){if(Math.hypot(ep.o.position.x-activeChar().g.position.x,ep.o.position.z-activeChar().g.position.z)<2.0)damageActive(ep.dmg)}
+   else if(roam&&Math.hypot(ep.o.position.x-activeChar().g.position.x,ep.o.position.z-activeChar().g.position.z)<(ep.rad||1.1)){damageActive(ep.dmg);ep.life=0}
+   if(ep.life<=0){ep.o.removeFromParent();if(ep.bm)ep.bm.dispose();eProjs.splice(i,1)}
   }
-  // Floating damage numbers projected to screen
-  for(let i=fnums.length;i--;){
-   const f=fnums[i];f.life-=dt;f.p.y+=f.vy*dt;f.vy-=6.5*dt;
-   const scP=f.p.clone().project(cam);
-   f.el.style.left=((scP.x*.5+.5)*innerWidth)+'px';f.el.style.top=((-scP.y*.5+.5)*innerHeight)+'px';
-   f.el.style.opacity=cl(f.life/f.max*1.4,0,1);
-   if(f.life<=0){f.el.remove();fnums.splice(i,1)}
-  }
+  for(let i=fnums.length;i--;){const f=fnums[i];f.life-=dt;f.p.y+=f.vy*dt;f.vy-=6.5*dt;const scP=f.p.clone().project(cam);f.el.style.left=((scP.x*.5+.5)*innerWidth)+'px';f.el.style.top=((-scP.y*.5+.5)*innerHeight)+'px';f.el.style.opacity=cl(f.life/f.max*1.4,0,1);if(f.life<=0){f.el.remove();fnums.splice(i,1)}}
 
-  // Interactive dodge control during Flowey cutscene!
-  if(dodgeMode){
-   const [ix,iz]=inp(),adx=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),mx=cl(ix+adx,-1,1);
-   Ma.g.position.x=cl(Ma.g.position.x+mx*9*dt,-7.5,7.5);
-   u.cutSoul.position.set(Ma.g.position.x,1.55,Ma.g.position.z-2.0);
-   return;
-  }
   if(!roam)return;
+  if(K.ArrowLeft)U2CAM.yaw+=2.1*dt;if(K.ArrowRight)U2CAM.yaw-=2.1*dt;
+  if(K.ArrowUp)U2CAM.pit=cl(U2CAM.pit-1.4*dt,-0.45,1.38);if(K.ArrowDown)U2CAM.pit=cl(U2CAM.pit+1.4*dt,-0.45,1.38);
 
-  // Keyboard camera look (Arrow keys) — NEVER blocked when touching walls!
-  if(K.ArrowLeft)U2CAM.yaw+=2.1*dt;
-  if(K.ArrowRight)U2CAM.yaw-=2.1*dt;
-  if(K.ArrowUp)U2CAM.pit=cl(U2CAM.pit-1.4*dt,-0.45,1.38);
-  if(K.ArrowDown)U2CAM.pit=cl(U2CAM.pit+1.4*dt,-0.45,1.38);
-
-  // Player movement
-  const p=Ma.g.position,[ix,iz]=inp(),len=Math.hypot(ix,iz),fast=run&&sp>1&&len>.1,mvSp=(fast?17.5:10.5)*Math.min(1,len);
+  const ac0=activeChar(),p=ac0.g.position,[ix,iz]=inp(),len=Math.hypot(ix,iz),fast=run&&sp>1&&len>.1,mvSp=(fast?17.5:10.5)*Math.min(1,len);
   sp=cl(sp+(fast?-18:16)*dt,0,maxSP());
   if(len>.1){
-   const cy0=Math.cos(U2CAM.yaw),sy0=Math.sin(U2CAM.yaw);
-   const dx=(ix*cy0+iz*sy0)/len,dz=(-ix*sy0+iz*cy0)/len;
-   p.x+=dx*mvSp*dt;p.z+=dz*mvSp*dt;Ma.g.rotation.y=Math.atan2(dx,dz);Ma.sv=mvSp;
-   clampPlayer();
-  }else Ma.sv=0;
+   const cy0=Math.cos(U2CAM.yaw),sy0=Math.sin(U2CAM.yaw),dx=(ix*cy0+iz*sy0)/len,dz=(-ix*sy0+iz*cy0)/len;
+   p.x+=dx*mvSp*dt;p.z+=dz*mvSp*dt;ac0.g.rotation.y=Math.atan2(dx,dz);ac0.sv=mvSp;clampPlayer();
+  }else ac0.sv=0;
 
-  // Party walks BESIDE Mahus (side-by-side wedge formation!)
-  const fAng=Ma.g.rotation.y,fx=Math.sin(fAng),fz=Math.cos(fAng),rx=Math.cos(fAng),rz=-Math.sin(fAng);
-  const forms=[[2.3,-.2],[-2.3,-.2],[-3.9,-1.4]];
-  G.slice(1).forEach((c,i)=>{
-   const q=c.g.position,tx=p.x+rx*forms[i][0]+fx*forms[i][1],tz=p.z+rz*forms[i][0]+fz*forms[i][1];
-   const dx=tx-q.x,dz=tz-q.z,d=Math.hypot(dx,dz);
+  // Followers walk beside active character & attack enemies for 50% damage!
+  const fAng=ac0.g.rotation.y,fx=Math.sin(fAng),fz=Math.cos(fAng),rx=Math.cos(fAng),rz=-Math.sin(fAng);
+  const forms=[[2.3,-.2],[-2.3,-.2],[-3.9,-1.4]];let fi=0;
+  PSTATE.forEach((ps,idx)=>{
+   if(idx===actIdx||ps.dead)return;
+   const c=ps.c,q=c.g.position,fm=forms[fi++%3];
+   let tgtM=null,bd=10;
+   if(area==='ruins')monsters.forEach(m=>{if(!m.dead){const d=Math.hypot(m.m.g.position.x-q.x,m.m.g.position.z-q.z);if(d<bd){bd=d;tgtM=m}}});
+   if(area==='boss'&&boss.active){const d=Math.hypot(u.toriel.g.position.x-q.x,u.toriel.g.position.z-q.z);if(d<14){tgtM='boss';bd=d}}
+   ps.acd=Math.max(0,ps.acd-dt);
+   if(tgtM&&bd<3.5&&ps.acd<=0){ps.acd=1.1;c.u.at=.4;hitTarget(tgtM,Math.max(1,Math.round(meleeDmg()*0.5)),'#aad8ff')}
+   const tx=p.x+rx*fm[0]+fx*fm[1],tz=p.z+rz*fm[0]+fz*fm[1],dx=tx-q.x,dz=tz-q.z,d=Math.hypot(dx,dz);
    if(d>.35){const v=Math.min(d*5.2,18);q.x+=dx/d*v*dt;q.z+=dz/d*v*dt;c.g.rotation.y=Math.atan2(dx,dz);c.sv=v}else{c.sv=0;c.g.rotation.y=fAng}
   });
 
-  // Area triggers
   if(area==='mt'&&Math.hypot(p.x-u.hx,p.z-u.hz)<u.hr+.7)exitFlag=3;
   if(area==='cave'&&Math.hypot(p.x,p.z+30)<3.6)exitFlag=4;
 
-  // Monster AI inside S.ruins
   if(area==='ruins'){
    monsters.forEach(m=>{
     if(m.dead){if((m.resp-=dt)<=0){m.dead=0;m.hp=m.mhp;m.m.g.position.copy(m.home);m.m.g.visible=true;m.m.setHP(m.hp,m.mhp,m.lv)}return}
     m.slow=Math.max(0,m.slow-dt);m.acd-=dt;m.hop+=dt;
-    const mp=m.m.g.position,d=Math.hypot(p.x-mp.x,p.z-mp.z),hd0=Math.hypot(m.home.x-mp.x,m.home.z-mp.z);
-    const spd=m.spd*(m.slow>0?.35:1);
-    if(m.type==='froggit'){mp.y=Math.max(0,Math.sin(m.hop*5)*.35)}
+    const mp=m.m.g.position,d=Math.hypot(p.x-mp.x,p.z-mp.z),hd0=Math.hypot(m.home.x-mp.x,m.home.z-mp.z),spd=m.spd*(m.slow>0?.35:1);
+    if(m.type==='froggit')mp.y=Math.max(0,Math.sin(m.hop*5)*.35);
     else if(m.type==='whimsun'){mp.y=Math.sin(m.hop*3)*.32;const wl=m.m.g.userData.wL,wr=m.m.g.userData.wR;if(wl){wl.rotation.z=Math.sin(tNow*12)*.42;wr.rotation.z=-Math.sin(tNow*12)*.42}}
     else if(m.m.g.userData.body){const sq=1+Math.sin(tNow*5+m.lv)*.12;m.m.g.userData.body.scale.set(1.12*sq,1.08/sq,1.08*sq)}
     if(d<16&&hd0<24){
      m.m.g.rotation.y=Math.atan2(p.x-mp.x,p.z-mp.z);
      if(d>2.4){mp.x+=(p.x-mp.x)/d*spd*dt;mp.z+=(p.z-mp.z)/d*spd*dt}
-     if(m.type==='whimsun'&&d<14&&m.acd<=0){
-      m.acd=2.1;const o=mesh(new T.SphereGeometry(.3,8,6),new T.MeshBasicMaterial({color:'#e5dbff'}),mp.x,1.9,mp.z,u.rn);
-      eProjs.push({o,dx:(p.x-mp.x)/d,dz:(p.z-mp.z)/d,sp:10.5,life:2.6,dmg:m.dmg,rad:1.0});
-     }else if(d<2.8&&m.acd<=0&&hitCD<=0){
-      m.acd=1.35;hitCD=.65;const mult=shieldT>0?.25:1,raw=Math.max(1,Math.round(m.dmg*(1-dmgReduce())*mult));
-      hp=Math.max(0,hp-raw);spawnFnum(p,`-${raw}`,'#FF0000');SH=.22;tone(150,70,.12,'square',.1);
-      if(hp<=0){hp=maxHP();sp=maxSP();Ma.g.position.set(0,0,12);u2Toast('* Stay determined! Restored at the Ruins Hall.',2400)}
-     }
+     if(m.type==='whimsun'&&d<14&&m.acd<=0){m.acd=2.1;const bm=new T.MeshBasicMaterial({color:'#e5dbff'});const o=mesh(sharedSphGeo,bm,mp.x,1.9,mp.z,u.rn);o.castShadow=false;eProjs.push({o,bm,dx:(p.x-mp.x)/d,dz:(p.z-mp.z)/d,sp:10.5,life:2.6,dmg:m.dmg,rad:1.0})}
+     else if(d<2.8&&m.acd<=0){m.acd=1.35;damageActive(m.dmg)}
     }else if(hd0>1.5){mp.x+=(m.home.x-mp.x)/hd0*spd*.6*dt;mp.z+=(m.home.z-mp.z)/hd0*spd*.6*dt}
    });
   }
 
-  // Toriel Boss Fight Attack Patterns!
+  /* ==== Toriel Boss AI (5 Abilities + 0.5s Black Background Flash!) ==== */
   if(area==='boss'&&boss.active){
-   boss.timer-=dt;u.toriel.g.rotation.y=Math.atan2(p.x-u.toriel.g.position.x,p.z-u.toriel.g.position.z);
+   boss.flashT+=dt;if(boss.flashT>=0.5){boss.flashT=0;boss.flashBlack^=1;u.bs.background=new T.Color(boss.flashBlack?'#000000':'#1b0b29')}
+   boss.shield=Math.max(0,boss.shield-dt);boss.timer-=dt;
+   const tp=u.toriel.g.position,d=Math.hypot(p.x-tp.x,p.z-tp.z)||1;
+   u.toriel.g.rotation.y=Math.atan2(p.x-tp.x,p.z-tp.z);
    if(boss.timer<=0){
-    const pat=boss.pat++%4,tp=u.toriel.g.position,fMat=new T.MeshBasicMaterial({color:'#ff5a14'});
-    tone(320,120,.22,'sawtooth',.12);
-    if(pat===0){ // Twin fireball streams
-     for(let i=0;i<7;i++){[-3.2,3.2].forEach(ox=>{const o=mesh(new T.SphereGeometry(.55,8,6),fMat,tp.x+ox,1.8,tp.z+1,u.bs);setTimeout(()=>{if(!U2ON||!boss.active){o.removeFromParent();return}eProjs.push({o,dx:(p.x-(tp.x+ox))*.06,dz:1,sp:14,life:3.2,dmg:14,rad:1.1})},i*140)})}
-     boss.timer=2.6;
-    }else if(pat===1){ // Wavy flame curtain with gaps
-     for(let x=-18;x<=18;x+=4.5){if(Math.abs(x-p.x)<3.5)continue;const o=mesh(new T.SphereGeometry(.62,8,6),fMat,x,1.8,-10,u.bs);eProjs.push({o,dx:0,dz:1,sp:11.5,life:3.8,dmg:16,rad:1.2})}
-     boss.timer=2.4;
-    }else if(pat===2){ // Spiral ember ring
-     for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const o=mesh(new T.SphereGeometry(.5,8,6),fMat,tp.x,1.8,tp.z,u.bs);eProjs.push({o,dx:Math.cos(a),dz:Math.sin(a),sp:11,life:3.2,dmg:13,rad:1.05})}
-     boss.timer=2.2;
-    }else{ // Guiding big flame
-     for(let i=0;i<2;i++){const o=mesh(new T.SphereGeometry(.95,10,8),new T.MeshBasicMaterial({color:'#ffaa1a'}),tp.x+(i?3:-3),2.0,tp.z+2,u.bs);eProjs.push({o,dx:0,dz:1,sp:9.5,life:4.2,dmg:20,rad:1.55,hom:1})}
+    const pat=boss.pat===99?4:(boss.pat++%4),fMat=new T.MeshBasicMaterial({color:'#ff5a14'});
+    if(pat===4){ // [V] Heartache — Spiraling Inferno (50% HP Ultimate, 6s)
+     u2Toast('* HEARTACHE — SPIRALING INFERNO!',3000);tone(240,90,.6,'sawtooth',.16);
+     for(let w=0;w<10;w++)setTimeout(()=>{if(!U2ON||!boss.active)return;for(let i=0;i<12;i++){const a=w*.45+i/12*Math.PI*2,bm=new T.MeshBasicMaterial({color:i%2?'#ffffff':'#ff6a1a'}),o=mesh(sharedSphGeo,bm,tp.x,2.0,tp.z,u.bs);o.castShadow=false;eProjs.push({o,bm,dx:Math.cos(a),dz:Math.sin(a),sp:12.5,life:3.2,dmg:Math.round(14*1.2),rad:1.05})}},w*550);
+     boss.timer=6.2;boss.pat=0;
+    }else if(pat===0){ // [M1] Paw Ember Combo (melee + slight pushback)
+     if(d<6.5){damageActive(Math.round(12*1.2));p.x+=(p.x-tp.x)/d*3.5;p.z+=(p.z-tp.z)/d*3.5;clampPlayer();spawnSlash(tp,u.toriel.g.rotation.y,'#ff7722',1.4)}
+     else{for(let i=0;i<5;i++){const bm=new T.MeshBasicMaterial({color:'#ff7722'}),o=mesh(sharedSphGeo,bm,tp.x+(i-2)*1.5,1.8,tp.z+1,u.bs);o.castShadow=false;eProjs.push({o,bm,dx:(p.x-tp.x)/d,dz:(p.z-tp.z)/d,sp:14,life:2.6,dmg:Math.round(11*1.2),rad:1.0})}}
+     boss.timer=2.0;
+    }else if(pat===1){ // [Z] Helical Fireballs
+     for(let i=0;i<6;i++)setTimeout(()=>{if(!U2ON||!boss.active)return;[-2.8,2.8].forEach(ox=>{const bm=new T.MeshBasicMaterial({color:i%2?'#ffffff':'#ff6a1a'}),o=mesh(sharedSphGeo,bm,tp.x+ox,1.8,tp.z+1,u.bs);o.castShadow=false;eProjs.push({o,bm,dx:Math.sin(i*.6)*.22,dz:1,sp:14.5,life:3.2,dmg:Math.round(13*1.2),rad:1.1})})},i*140);
      boss.timer=2.8;
+    }else if(pat===2){ // [X] Sweeping Flame Wave + 2s Embers
+     for(let x=-20;x<=20;x+=3.5){const bm=new T.MeshBasicMaterial({color:'#ff4a10'}),o=mesh(sharedSphGeo,bm,x,1.2,tp.z+2,u.bs);o.castShadow=false;eProjs.push({o,bm,dx:0,dz:1,sp:12.5,life:3.4,dmg:Math.round(15*1.2),rad:1.2})}
+     for(let x=-12;x<=12;x+=6){const bm=new T.MeshBasicMaterial({color:'#ffaa22'}),o=mesh(sharedSphGeo,bm,x,.35,p.z,u.bs);o.castShadow=false;eProjs.push({o,bm,dx:0,dz:0,sp:0,life:2.0,dmg:Math.round(6*1.2),ember:1})}
+     boss.timer=3.0;
+    }else{ // [C] Ring of Protection
+     boss.shield=2.5;spawnRing(tp,6.5,'#ff8800',.6);
+     if(d<7){p.x+=(p.x-tp.x)/d*6;p.z+=(p.z-tp.z)/d*6;clampPlayer()}
+     for(let i=0;i<14;i++){const a=i/14*Math.PI*2,bm=new T.MeshBasicMaterial({color:'#ff661a'}),o=mesh(sharedSphGeo,bm,tp.x,1.8,tp.z,u.bs);o.castShadow=false;eProjs.push({o,bm,dx:Math.cos(a),dz:Math.sin(a),sp:11,life:2.8,dmg:Math.round(12*1.2),rad:1.0})}
+     boss.timer=2.6;
     }
    }
   }
 
-  // Interact prompt
   activePrompt=findInteract();
   if(activePrompt){promptEl.textContent=activePrompt.txt;promptEl.classList.add('on')}else promptEl.classList.remove('on');
-
   u2CamFollow(0);
   if((uiAcc+=dt)>=.1){uiAcc=0;refreshHUD()}
  };
 
  /* ==== Launch Start Scene ==== */
  if(skipToRuins){
-  area='ruins';goScene(u.rn,'ruins',0,12,Math.PI);
+  area='ruins';goScene(u.rn,'ruins',0,42,Math.PI);
   u.rn.add(u.toriel.g);u.toriel.g.visible=true;u.toriel.fireGrp.visible=false;u.toriel.g.position.set(0,0,6);u.toriel.g.rotation.y=0;
-  u.flowey.g.visible=false;u.cutSoul.visible=false;
-  initMonsters();u2MusicStart();
-  U2CAM.yaw=0;U2CAM.pit=.36;u2CamFollow(1);
-  await fade(0,700);mode='u2';hud.classList.add('show');roam=1;refreshHUD();
+  u.flowey.g.visible=false;u.cutSoul.visible=false;u.puzDoor.visible=false;
+  initMonsters();u2MusicStart();U2CAM.yaw=0;U2CAM.pit=.36;u2CamFollow(1);
+  await fade(0,600);mode='u2';hud.classList.add('show');roam=1;refreshHUD();
  }else{
-  area='mt';goScene(u.m,'mt',0,18,Math.PI);
-  U2CAM.yaw=0;U2CAM.pit=.38;u2CamFollow(1);
-  await fade(0,900);
-  await u2Say('Mahus',"I shouldn't be up here... legends say no one ever returns from Mount Veyra. I need to find that hidden cavern entrance.",'sad');
-  await u2Say('Rayhun','Wait for us! We are coming too!','happy');
+  area='mt';goScene(u.m,'mt',0,18,Math.PI);U2CAM.yaw=0;U2CAM.pit=.38;u2CamFollow(1);await fade(0,700);
+  if(!isRejoin){
+   await u2Say('Mahus',"I shouldn't be up here... legends say no one ever returns from Mount Veyra. I need to find that hidden cavern entrance.",'sad');
+   await u2Say('Rayhun','Wait for us! We are coming too!','happy');
+  }
   mode='u2';hud.classList.add('show');roam=1;refreshHUD();
  }
 
@@ -3023,20 +2970,22 @@ async function u2Play(skipToRuins=false){
   if(!exitFlag)return;const e=exitFlag;exitFlag=0;
   if(e===3){mode='cut';await mountFall();await caveWake();return}
   if(e===4){mode='cut';await floweyCutscene();return}
-  if(e===9){clearInterval(tick);roam=0;mode='cut';await fade(1,600);doneResolve()}
+  if(e===9){clearInterval(tick);roam=0;mode='cut';await fade(1,500);doneResolve()}
  },100);
 
  await finished;
- /* ==== Clean Teardown (restores Universe 1 intact!) ==== */
- U2ON=0;POSE=null;u2MusicStop();
- removeEventListener('keydown',onU2Key);removeEventListener('wheel',onWheel);removeEventListener('blur',onBlur);
- [pad,hud,dlg,modal,cutban,bossbar,dmgLayer,toastEl,joyEl].forEach(el=>el.remove());
- projs.forEach(p=>p.o.removeFromParent());eProjs.forEach(p=>p.o.removeFromParent());vfx.forEach(v=>v.o.removeFromParent());
+ /* ==== Clean Teardown ==== */
+ U2ON=0;SV.u2Active=0;POSE=null;u2MusicStop();
+ R.toneMapping=prevTM;R.toneMappingExposure=prevExp;
+ removeEventListener('keydown',onU2Key);removeEventListener('wheel',onWheel);removeEventListener('blur',clearPtrs);
+ removeEventListener('pointermove',onWinMove);removeEventListener('pointerup',onWinUp);removeEventListener('pointercancel',onWinUp);
+ [pad,hud,fxEl,areaPop,dlg,modal,cutban,bossbar,dmgLayer,toastEl,joyEl,goEl].forEach(el=>el.remove());
+ projs.forEach(p=>{p.o.removeFromParent();if(p.bm)p.bm.dispose()});eProjs.forEach(p=>{p.o.removeFromParent();if(p.bm)p.bm.dispose()});vfx.forEach(v=>{v.o.removeFromParent();if(v.disp)v.disp()});
  J.x=J.y=0;cur=home;
  G.forEach((c,i)=>{S[home].add(c.g);put(c,0,0);c.g.position.copy(sv[i][0]);c.g.rotation.y=sv[i][1]});
- document.body.classList.remove('cine','u2on');setTK('menu');mode='play';save();backup();await fade(0,650);
+ document.body.classList.remove('cine','u2on');setTK('menu');mode='play';save();backup();await fade(0,600);
 }
-$('#play').onclick=async()=>{try{speechSynthesis.getVoices();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}try{Promise.resolve(document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}pm();$('#menu').classList.remove('on');await RESTORE;if(!SV.intro)await intro();if(SV.ended)await enterLab();else uniMenu()};
+$('#play').onclick=async()=>{try{speechSynthesis.getVoices();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}try{Promise.resolve(document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}pm();$('#menu').classList.remove('on');await RESTORE;if(!SV.intro)await intro();if(SV.u2Active){const s=u2State();await u2Play(!!s.inHole,true);return}if(SV.ended)await enterLab();else uniMenu()};
 applySet();$('#ulab').onclick=()=>{$('#uni').classList.remove('on');enterLab()};
 let last=performance.now();
 const PS=()=>document.querySelector('#stats.on,#set.on,#bag.on,#qp.on');
