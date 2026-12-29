@@ -1825,7 +1825,7 @@ function u2Build(){
  for(let i=0;i<36;i++){const a=i*2.4,r=.5+Math.sqrt(i)*.55,x=Math.cos(a)*r,z=Math.sin(a)*r;
   add(c,cyl(.07,.1,.35,5),'#d8e6ef',x,.17,z);add(c,new T.SphereGeometry(.28,7,4,0,6.3,0,1.6),M(i%3?'#3fd8ff':'#8a7bff',.8),x,.3,z);
  }
- const brickCave=new T.MeshStandardMaterial({map:u2BrickTex(4,2),roughnessMap:roughMap,roughness:.75,metalness:.05});
+ const brickCave=new T.MeshLambertMaterial({map:u2BrickTex(4,2)});
  add(c,Bx(11,14,2),brickCave,-10.5,7,-32);add(c,Bx(11,14,2),brickCave,10.5,7,-32);add(c,Bx(10,5,2),brickCave,0,11.5,-32);
  const archGlow=mesh(new T.PlaneGeometry(8.2,8.0),new T.MeshBasicMaterial({color:'#8b4fff',transparent:true,opacity:.26}),0,4.2,-31.8,c);
  const mark=add(c,new T.OctahedronGeometry(.65),M('#ffe25a',1),0,11.2,-29.6);
@@ -1835,9 +1835,9 @@ function u2Build(){
  rn.fog=new T.Fog('#160a20',65,175);
  const rSun=new T.DirectionalLight(0xf3defe,.72);rSun.position.set(18,36,24);rn.add(rSun);
  const wallCache={},floorCache={};
- const wallMat=(rx=4,ry=2)=>{const k=rx+'x'+ry;if(!wallCache[k])wallCache[k]=new T.MeshStandardMaterial({map:u2BrickTex(rx,ry),roughnessMap:roughMap,roughness:.76,metalness:.08});return wallCache[k]};
- const wallDark=new T.MeshStandardMaterial({map:u2BrickTex(3,2,'#361942'),roughnessMap:roughMap,roughness:.82,metalness:.08});
- const floorMat=(rx,ry)=>{const k=rx+'x'+ry;if(!floorCache[k])floorCache[k]=new T.MeshStandardMaterial({map:u2FloorTex(rx,ry),roughnessMap:roughMap,roughness:.68,metalness:.1});return floorCache[k]};
+ const wallMat=(rx=4,ry=2)=>{const k=rx+'x'+ry;if(!wallCache[k])wallCache[k]=new T.MeshLambertMaterial({map:u2BrickTex(rx,ry)});return wallCache[k]};
+ const wallDark=new T.MeshLambertMaterial({map:u2BrickTex(3,2,'#361942')});
+ const floorMat=(rx,ry)=>{const k=rx+'x'+ry;if(!floorCache[k])floorCache[k]=new T.MeshLambertMaterial({map:u2FloorTex(rx,ry)});return floorCache[k]};
  const haloTex=new T.CanvasTexture(cvs(64,64,x=>{const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,190,90,.72)');g.addColorStop(.5,'rgba(255,120,40,.2)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}));
  const haloMat=new T.SpriteMaterial({map:haloTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
  const leafMatArr=['#c92a2a','#e03131','#b0242b','#d9480f'].map(c=>new T.MeshLambertMaterial({color:c}));
@@ -1958,8 +1958,8 @@ function u2Build(){
 
  /* ==== 4. INTERIOR: TORIEL'S HOUSE (4 Spare Beds Bedroom + Living Room + Kitchen + Stairs) ==== */
  const hs=S.house=sc('#1a100c',.88,0xffdca8);
- const hFloor=new T.MeshStandardMaterial({map:u2WoodTex(8,6),roughnessMap:roughMap,roughness:.68});
- const hWall=new T.MeshStandardMaterial({map:u2WallPaperTex(8,2),roughness:.85});
+ const hFloor=new T.MeshLambertMaterial({map:u2WoodTex(8,6)});
+ const hWall=new T.MeshLambertMaterial({map:u2WallPaperTex(8,2)});
  // Main Living Room (x:-18..18, z:-14..14), Bedroom West (x:-44..-18), Kitchen East (x:18..44)
  add(hs,Bx(92,1,30),hFloor,0,-.5,0);
  add(hs,Bx(92,12,1.5),hWall,0,6,-15);add(hs,Bx(92,12,1.5),hWall,0,6,15);
@@ -2012,10 +2012,9 @@ function u2Build(){
 function wind(sec){const a=ac();if(!a||SV.set.sfx<=0)return;const b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(2200,t+sec);g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(SV.set.sfx*.8,t+sec*.7);g.gain.linearRampToValueAtTime(0,t+sec);n.connect(f).connect(g).connect(a.destination);n.start()}
 
 /* ---------- Spaceship Warp Cutscene into Universe 2 ---------- */
-async function u2ShipWarp(G){
+async function u2ShipWarp(){
  mode='cut';setTK('none');await fade(1,450);
  const spSc=S.space,oldCur=cur;cur='space';
- const shp=mesh(new T.Group?new T.BoxGeometry(1,1,1):Bx(1,1,1),M('#556'),0,0,-999,spSc);
  const sg=new T.Group();spSc.add(sg);
  mesh(new T.CylinderGeometry(.5,1.4,6,8),M('#cfd8e8',.2),0,0,0,sg).rotation.x=Math.PI/2;
  mesh(new T.BoxGeometry(4.8,.22,1.6),M('#4a6cff',.25),0,0,0,sg);
@@ -2031,9 +2030,9 @@ async function u2ShipWarp(G){
   sg.position.z=12-p*56;sg.rotation.z=Math.sin(p*12)*.14;portal.rotation.z+=.08;
   flm.scale.setScalar(.85+Math.sin(p*40)*.25);
   cc([5*(1-p)+2,3.5*(1-p)+1,sg.position.z+9],[0,0,-48],5);
-  await wait(30);
+  await new Promise(r=>requestAnimationFrame(r));
  }
- await fade(1,450);sg.removeFromParent();portal.removeFromParent();shp.removeFromParent();cur=oldCur;
+ await fade(1,450);sg.removeFromParent();portal.removeFromParent();cur=oldCur;
 }
 
 /* ---------- Ganzz Entry Talk ---------- */
@@ -2050,14 +2049,13 @@ async function u2Talk(){
 
 /* ---------- Main Universe 2 Gameplay Loop ---------- */
 async function u2Play(skipToRuins=false,isRejoin=false){
- const home=cur,u=u2Build(),st=u2State();
+ const home=cur==='space'?(SV.ended?'lab':'isl'):cur,st=u2State();
  const G=['Mahus','Rayhun','Asma','Alif'].map(n=>PARTY.find(c=>c.nm==n)||NM[n]).filter(Boolean);
  const sv=G.map(c=>[c.g.position.clone(),c.g.rotation.y]);
- if(!isRejoin&&!skipToRuins)await u2ShipWarp(G);
+ if(!isRejoin&&!skipToRuins)await u2ShipWarp();
+ const u=u2Build();
  U2ON=1;SV.u2Active=1;save();backup();
  mode='cut';document.body.classList.add('cine','u2on');setTK('none');u2MusicStop();
- const prevTM=R.toneMapping,prevExp=R.toneMappingExposure;
- R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.14;
  await fade(1,450);
 
  const mkEl=(tag,cls,css='',html='',parent=document.body)=>{const d=document.createElement(tag);d.className='cx u2el '+cls;if(css)d.style.cssText=css;if(html)d.innerHTML=html;parent.appendChild(d);return d};
@@ -2219,7 +2217,7 @@ async function u2Play(skipToRuins=false,isRejoin=false){
   PSTATE.forEach((ps,i)=>{
    const b=document.createElement('button');b.className='u2pbtn'+(i===actIdx?' act':'')+(ps.dead?' dead':'');
    b.textContent=ps.dead?`${ps.nm} (${Math.ceil(ps.rev)}s)`:`${ps.nm}`;
-   b.onclick=e=>{e.stopPropagation();switchParty(i)};ptEl.appendChild(b);
+   b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();switchParty(i)};ptEl.appendChild(b);
   });
   const pieB=hud.querySelector('#u2piebtn');
   if(st.pies>0){pieB.classList.add('on');pieB.textContent=`PIE (${st.pies})`}else pieB.classList.remove('on');
@@ -2441,8 +2439,7 @@ async function u2Play(skipToRuins=false,isRejoin=false){
   refreshHUD();
  };
  const shatterWhiteHeart=async()=>{
-  const dh=$('#dh'),x=dh.getContext('2d'),a=new Audio(DEATH);
-  a.volume=SV.set.sfx;a.muted=SV.set.sfx==0;a.play().catch(()=>{});dh.style.display='block';
+  const dh=$('#dh'),x=dh.getContext('2d');let a=null;try{a=new Audio(DEATH);a.volume=SV.set.sfx;a.muted=SV.set.sfx==0;a.play().catch(()=>{})}catch(e){}dh.style.display='block';
   const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'],U=22,ox=11,oy=12,t0=performance.now(),sh=[];let burst=0;
   await new Promise(done=>{const dr=()=>{const el=performance.now()-t0,t=el/1000;x.clearRect(0,0,220,200);
    if(t<2.2){const cr=t>=1.1;rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch=='#'){x.fillStyle='#ffffff';x.fillRect(ox+xx*U+(cr?(xx<4.5?-4:4):0),oy+yy*U,U-1,U-1)}}));
@@ -2458,7 +2455,7 @@ async function u2Play(skipToRuins=false,isRejoin=false){
   goEl.classList.add('on');
   const cvG=goEl.querySelector('#u2gocv'),gx=cvG.getContext('2d'),txtG=goEl.querySelector('#u2gotxt'),btnG=goEl.querySelector('#u2gocont');
   btnG.style.display='none';txtG.textContent='';
-  const a=new Audio(DEATH);a.volume=SV.set.sfx;a.muted=SV.set.sfx==0;a.play().catch(()=>{});
+  let a=null;try{a=new Audio(DEATH);a.volume=SV.set.sfx;a.muted=SV.set.sfx==0;a.play().catch(()=>{})}catch(e){}
   const rows=['.##...##.','#########','#########','#########','.#######.','..#####..','...###...','....#....'],U=22,ox=11,oy=12,t0=performance.now(),sh=[];let burst=0;
   await new Promise(done=>{const dr=()=>{const el=performance.now()-t0,t=el/1000;gx.clearRect(0,0,220,200);
    if(t<2.2){const cr=t>=1.1;rows.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch=='#'){gx.fillStyle='#FF0000';gx.fillRect(ox+xx*U+(cr?(xx<4.5?-4:4):0),oy+yy*U,U-1,U-1)}}));
@@ -2722,7 +2719,7 @@ async function u2Play(skipToRuins=false,isRejoin=false){
    G[0].g.position.x=Math.sin(p0*Math.PI*.65)*1.45;G[0].g.position.z=38.8-p0*1.35;
    u.cutSoul.position.set(G[0].g.position.x,1.55,G[0].g.position.z-1.9);
    wp.forEach(o=>{const dx=u.cutSoul.position.x-o.position.x,dz=u.cutSoul.position.z-o.position.z,d=Math.hypot(dx,dz)||1;o.position.x+=dx/d*8.4*dt;o.position.z+=dz/d*8.4*dt;o.position.y=1.6;if(d<.82)gotHit=1});
-   await wait(30);
+   await new Promise(r=>requestAnimationFrame(r));
   }
   G[0].sv=0;wp.forEach(o=>o.removeFromParent());
   PSTATE[0].hp=1;SH=.55;ex(G[0],'o');tone(160,40,.42,'sawtooth',.2);spawnFnum(G[0].g.position,'-19','#FF0000');
@@ -2743,7 +2740,7 @@ async function u2Play(skipToRuins=false,isRejoin=false){
   while(performance.now()-ringT0<1600){
    const prog=cl((performance.now()-ringT0)/1600,0,1),rad=6.8-prog*5.2,spin=prog*4.8;
    ringP.forEach(rp=>{const a=rp.a+spin;rp.o.position.set(G[0].g.position.x+Math.cos(a)*rad,1.65,G[0].g.position.z+Math.sin(a)*rad)});
-   await wait(30);
+   await new Promise(r=>requestAnimationFrame(r));
   }
   // Pellets HEAL you! Flowey turns CONFUSED!
   ringP.forEach(rp=>rp.o.removeFromParent());
@@ -2976,7 +2973,7 @@ async function u2Play(skipToRuins=false,isRejoin=false){
  await finished;
  /* ==== Clean Teardown ==== */
  U2ON=0;SV.u2Active=0;POSE=null;u2MusicStop();
- R.toneMapping=prevTM;R.toneMappingExposure=prevExp;
+ 
  removeEventListener('keydown',onU2Key);removeEventListener('wheel',onWheel);removeEventListener('blur',clearPtrs);
  removeEventListener('pointermove',onWinMove);removeEventListener('pointerup',onWinUp);removeEventListener('pointercancel',onWinUp);
  [pad,hud,fxEl,areaPop,dlg,modal,cutban,bossbar,dmgLayer,toastEl,joyEl,goEl].forEach(el=>el.remove());
