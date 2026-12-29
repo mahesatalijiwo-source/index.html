@@ -2736,38 +2736,44 @@ async function u2Play(skipToRuins=false){
   cc([5.8,2.95,39.8],[0,1.45,35.2],5);
   await u2Say('Flowey',"See that heart? That is your SOUL, the very culmination of your being! It starts off weak, but can grow strong if you gain a lot of LV... What's LV stand for? Why, LOVE, of course! Down here, LOVE is shared through little white... 'friendliness pellets.' Move around! Get as many as you can!",'smug');
 
-  // Interactive dodge / touch friendliness pellets (time-based inside POSE-safe loop, guaranteed to finish!)
-  dodgeMode=1;dodgeHit=0;dodgeProj=[];
-  u2Toast('* Move left/right (A/D or drag) to dodge or touch the pellets!',2800);
+  // Player cannot move — Mahus moves by himself toward the friendliness pellets and gets hit!
   cc([6.4,4.2,40.5],[0,1.3,35.6],5);
   const pelGeo=new T.SphereGeometry(.28,8,6),pelMat=new T.MeshBasicMaterial({color:'#FFFFFF'});
-  for(let wave=0;wave<2&&!dodgeHit;wave++){
-   const wp=[];
-   for(let i=0;i<5;i++){
-    const o=mesh(pelGeo,pelMat,(i-2)*1.65,2.05,34.1,u.rn);o.castShadow=false;wp.push(o);dodgeProj.push(o);
-   }
-   tone(580,780,.14,'square',.09);await wait(450);
-   const start=performance.now();let prevT=start;
-   while(performance.now()-start<1500&&!dodgeHit){
-    const nowT=performance.now(),dt=Math.min(.08,(nowT-prevT)/1000||.033);prevT=nowT;
-    const tx=u.cutSoul.position.x,tz=u.cutSoul.position.z;
-    wp.forEach(o=>{
-     const dx=tx-o.position.x,dz=tz-o.position.z,d=Math.hypot(dx,dz)||1;
-     o.position.x+=dx/d*7.5*dt;o.position.z+=dz/d*7.5*dt;o.position.y=1.6;
-     if(Math.hypot(o.position.x-tx,o.position.z-tz)<.75){dodgeHit=1;hp=1;SH=.5;tone(160,40,.4,'sawtooth',.2);spawnFnum(Ma.g.position,'-19','#FF0000')}
-    });
-    await wait(30);
-   }
-   wp.forEach(o=>o.removeFromParent());
+  const wp=[];
+  for(let i=0;i<5;i++){
+   const o=mesh(pelGeo,pelMat,(i-2)*1.55,2.05,34.1,u.rn);o.castShadow=false;wp.push(o);
   }
-  dodgeMode=0;dodgeProj.forEach(o=>o.removeFromParent());dodgeProj=[];
+  tone(580,780,.14,'square',.09);await wait(450);
+
+  // Mahus steps forward & slightly right by himself to "catch" a friendliness pellet, and gets hit!
+  Ma.sv=5.5;
+  const hitT0=performance.now();let prevT=hitT0,gotHit=0;
+  while(performance.now()-hitT0<1450&&!gotHit){
+   const nowT=performance.now(),dt=Math.min(.08,(nowT-prevT)/1000||.033);prevT=nowT;
+   const prog=cl((nowT-hitT0)/1450,0,1);
+   Ma.g.position.x=Math.sin(prog*Math.PI*.65)*1.45;
+   Ma.g.position.z=38.8-prog*1.35;
+   u.cutSoul.position.set(Ma.g.position.x,1.55,Ma.g.position.z-1.9);
+   const tx=u.cutSoul.position.x,tz=u.cutSoul.position.z;
+   wp.forEach(o=>{
+    const dx=tx-o.position.x,dz=tz-o.position.z,d=Math.hypot(dx,dz)||1;
+    o.position.x+=dx/d*8.2*dt;o.position.z+=dz/d*8.2*dt;o.position.y=1.6;
+    if(Math.hypot(o.position.x-tx,o.position.z-tz)<.82)gotHit=1;
+   });
+   await wait(30);
+  }
+  Ma.sv=0;
+  wp.forEach(o=>o.removeFromParent());
+  hp=1;SH=.55;ex(Ma,'o');tone(160,40,.42,'sawtooth',.2);
+  spawnFnum(Ma.g.position,'-19','#FF0000');
+  await tw(Ma.u,'lie',-.35,180);await tw(Ma.u,'lie',0,220);
 
   // Dramatic unobstructed close-up of Flowey's twisted evil grinning face!
   u.flowey.drawFace('evil');SH=.42;tone(120,60,.45,'sawtooth',.18);
   cc([0.4,1.88,35.65],[0,1.52,33.2],9);
   await u2Say('Flowey',"You idiot. In this world, it's KILL or BE KILLED!",'evil');
 
-  // Time-based shrinking ring of white pellets trapping the player!
+  // Time-based shrinking ring of white pellets trapping Mahus!
   cc([0.0,7.2,44.2],[0,1.25,36.2],5);
   const ringP=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;const o=mesh(pelGeo,pelMat,Ma.g.position.x+Math.cos(a)*5.6,1.65,Ma.g.position.z+Math.sin(a)*5.6,u.rn);o.castShadow=false;ringP.push({a,o})}
   const ringT0=performance.now();let lastBeep=0;
@@ -2789,7 +2795,7 @@ async function u2Play(skipToRuins=false){
   SH=.65;spawnRing(V(0,0,33.2),3.2,'#ff6a1a',.5);fb.removeFromParent();
   ringP.forEach(rp=>rp.o.removeFromParent());u.cutSoul.visible=false;
   tw(u.flowey.g.position,'x',-18,650);tw(u.flowey.g.position,'y',4.5,650);await tw(u.flowey.g.rotation,'z',8,650);
-  u.flowey.g.visible=false;hp=maxHP();
+  u.flowey.g.visible=false;hp=maxHP();ex(Ma,'n');
 
   // Toriel steps gracefully into the spotlight!
   u.toriel.g.visible=true;u.toriel.g.position.set(10,0,33.0);u.toriel.g.rotation.y=-Math.PI/2;
