@@ -1007,8 +1007,8 @@ async function story(){const G=['Mahus','Rayhun','Asma','Alif'].map(n=>PARTY.fin
  await Promise.all(G.map((c,i)=>walk(c,gp.x-3.5,gp.z-3+i*2,1100+i*150,13)));await wait(900);await fade(1,700);
  POSE=null;G.forEach((c,i)=>{put(c,0,0);c.g.position.copy(sv[i][0]);c.g.rotation.y=sv[i][1];ex(c,'n')});Gn.g.rotation.y=gr;document.body.classList.remove('cine');setTK('menu');mode='play';await fade(0,700)}
 async function ganzzTalk(){const ok=ISL.slice(0,7).map((s,i)=>SV.mat[i]>=20&&SV.dna[i]>=1?i:-1).filter(i=>i>=0),
- ch=await popS('Ganzz','Bring me 20 materials and 1 DNA from the same island and I will research them. Kill monsters to collect them.',['Hand in research','Just chatting','What so I do now?','Universe 2','Leave']);
- if(ch==2){await story();return}if(ch==3){await u2Talk();return}
+ ch=await popS('Ganzz','Bring me 20 materials and 1 DNA from the same island and I will research them. Kill monsters to collect them.',['Hand in research','Just chatting','What so I do now?','Leave']);
+ if(ch==2){await story();return}
  if(ch==0){if(!ok.length){await say('Ganzz','You do not have enough yet! 20 materials and 1 DNA from the same island. Check your BAG.');return}const i=ok[0];SV.mat[i]-=20;SV.dna[i]-=1;const k=rollKey();SV.pw[k]=(SV.pw[k]||0)+1;SV.money+=2000*(i+1);save();await say('Ganzz',`Excellent data from ${ISL[i].n}! Here is $${2000*(i+1)} and a power fruit.`);await say('',`You received: ${k}!`)}
  else if(ch==1)await say('Ganzz',['There is nothing here yet. I am still working on the next experiment.','Hmm? You fixed the ship? Not bad. Now stop touching my machines.','Go back to the universe and bring me more research!'][Math.floor(Math.random()*3)])}
 /* tracker: active quest, or the nearest NEW quest on another island, with a closeness meter */
@@ -1422,8 +1422,10 @@ async function intro(){mode='cut';TTS=1;SK=0;$('#skip').classList.add('on');cur=
 $('#skip').onclick=()=>{SK=1};
 function uniMenu(){hd();pm();mode='menu';cur='space';setTK('menu');FL.sp=25;ship3.eng.visible=true;ship3.el.intensity=2;ship3.position.set(0,0,0);ship3.rotation.set(0,0,0);cam.fov=60;$('#uni').classList.add('on');$('#hud').classList.remove('on');hb2.classList.remove('on');$('#ab').classList.remove('on');$('#ulab').style.display=SV.ended?'block':'none';document.querySelector('.orb.rb').classList.toggle('dd',!!SV.ended)}
 const UP=[[44,40,17],[10,26,11],[76,22,12],[22,68,9],[70,64,14],[58,12,8],[8,54,8]],orbs=$('#orbs');
-UP.forEach(([x,y,s],i)=>{const d=document.createElement('div');d.className='u';d.style.cssText=`left:${x}%;top:${y}%;--s:${s}vh;animation-delay:${-i*1.1}s`;d.innerHTML=`<button class="orb${i?'':' rb'}" aria-label="Universe ${i+1}"></button><span>${i?'Unfinished':'Chapter 1'}</span>`;
- d.firstChild.onclick=async()=>{if(await pop('Go to this universe?',['Yes','No'])==0){if(i)loadErr();else if(SV.ended)toast('WE CAN’T GO TO THE UNIVERSE ONE now');else launch()}};orbs.append(d)});
+UP.forEach(([x,y,s],i)=>{const d=document.createElement('div');d.className='u';d.style.cssText=`left:${x}%;top:${y}%;--s:${s}vh;animation-delay:${-i*1.1}s`;
+ const lbl=i===0?'Chapter 1':i===1?'Universe 2: The Ruins':'Unfinished';
+ d.innerHTML=`<button class="orb${i===0?' rb':''}" style="${i===1?'background:radial-gradient(circle at 35% 30%,#e8c2ff,#7a36b8 60%,#25083d);box-shadow:0 0 28px #b05cff':''}" aria-label="Universe ${i+1}"></button><span>${lbl}</span>`;
+ d.firstChild.onclick=async()=>{if(await pop('Go to this universe?',['Yes','No'])==0){if(i===1){$('#uni').classList.remove('on');SV.u2=1;await u2Play(!!u2State().inHole,false)}else if(i)loadErr();else if(SV.ended)toast('WE CAN’T GO TO THE UNIVERSE ONE now');else launch()}};orbs.append(d)});
 async function loadErr(){const p=$('#load'),o={v:0},lf=$('#lf'),lb=$('#lbk');p.classList.add('on');$('#lt').textContent='LOADING...';lf.style.width='0';lb.style.display='none';const iv=setInterval(()=>lf.style.width=o.v+'%',50);await tw(o,'v',100,2400);clearInterval(iv);lf.style.width='100%';await wait(500);$('#lt').textContent='ERROR\nCannot detect coordinates';lb.style.display='inline-block';lb.onclick=()=>p.classList.remove('on')}
 async function launch(){$('#uni').classList.remove('on');setTK('none');mode='cut';TTS=0;SK=0;
  if(SV.warped){await fade(1,500);ban('Traveling...',800);await wait(900);await arrive();return}
@@ -2052,7 +2054,6 @@ async function u2Play(skipToRuins=false,isRejoin=false){
  const home=cur==='space'?(SV.ended?'lab':'isl'):cur,st=u2State();
  const G=['Mahus','Rayhun','Asma','Alif'].map(n=>PARTY.find(c=>c.nm==n)||NM[n]).filter(Boolean);
  const sv=G.map(c=>[c.g.position.clone(),c.g.rotation.y]);
- if(!isRejoin&&!skipToRuins)await u2ShipWarp();
  const u=u2Build();
  U2ON=1;SV.u2Active=1;save();backup();
  mode='cut';document.body.classList.add('cine','u2on');setTK('none');u2MusicStop();
